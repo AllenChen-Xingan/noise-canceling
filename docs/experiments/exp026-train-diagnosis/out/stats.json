@@ -1,0 +1,4152 @@
+{
+ "meta": {
+  "tool": "docs/experiments/exp026-train-diagnosis/dist.py",
+  "train_side": {
+   "build": "df759bb8d606a209",
+   "recipe": "docs/experiments/exp025-gtcrn-train/data/recipe.json",
+   "n_samples": 20000,
+   "seed": 0,
+   "note": "旋钮由 mix.plan 抽 · 场景由 loader.pick_scene 抽 · 成员表由切分表复刻（与 build.json counts 对拍）"
+  },
+  "eval_side": {
+   "build": "20261124165427-6323",
+   "n_clips": 480,
+   "clips": "docs/experiments/exp013-scene-suite/builds/20261124165427-6323/clips.jsonl",
+   "audio_root": "/Users/allenchen/xingan-chen/B-MyCreate/5-App/noise_canceling"
+  },
+  "definitions": {
+   "speech_level_db": "评测：gated_level_db(owner.wav)（exp013 dsp，与 mix.render 同一个函数）；训练：配方 level_dbfs",
+   "snr_noise_only_db": "人声电平 − 非语音噪声整段功率（noise.wav，含 floor）",
+   "snr_db": "人声电平 − 全部非主人声整段功率（mix − owner）",
+   "noise_level_db": "训练侧 = level_dbfs − snr_db（峰值缩放与削波之前，推导值）",
+   "measured_*": "评测清单里 exp013 labels.py 的口径（P.56 电平 · 稳态干扰）"
+  },
+  "elapsed_s": 10.9
+ },
+ "train": {
+  "n": 20000,
+  "seed": 0,
+  "snr_db": {
+   "n": 20000,
+   "median": 4.84,
+   "p10": -3.19,
+   "p90": 12.94,
+   "min": -9.97,
+   "max": 15.0,
+   "mean": 4.846
+  },
+  "level_dbfs": {
+   "n": 20000,
+   "median": -27.91,
+   "p10": -40.721,
+   "p90": -15.09,
+   "min": -60.0,
+   "max": -10.0,
+   "mean": -28.052
+  },
+  "noise_level_db": {
+   "n": 20000,
+   "median": -32.835,
+   "p10": -47.541,
+   "p90": -18.34,
+   "min": -71.63,
+   "max": -1.93,
+   "mean": -32.898
+  },
+  "n_noises": {
+   "n": 20000,
+   "median": 2.0,
+   "p10": 2.0,
+   "p90": 3.0,
+   "min": 2.0,
+   "max": 3.0,
+   "mean": 2.499
+  },
+  "snr_wind_db": {
+   "n": 737,
+   "median": 2.0,
+   "p10": -7.69,
+   "p90": 12.324,
+   "min": -9.97,
+   "max": 15.0,
+   "mean": 2.254
+  },
+  "snr_nowind_db": {
+   "n": 19263,
+   "median": 4.94,
+   "p10": -3.07,
+   "p90": 12.97,
+   "min": -5.0,
+   "max": 15.0,
+   "mean": 4.945
+  },
+  "shares": {
+   "target_scene": 0.664,
+   "replay": 0.336,
+   "wind": 0.037,
+   "clip": 0.748,
+   "eq_speech": 1.0,
+   "high_snr": 0.0,
+   "clean_input": 0.0,
+   "near_silent": 0.0
+  },
+  "n_noises_counts": {
+   "2": {
+    "n": 10010,
+    "share": 0.5005
+   },
+   "3": {
+    "n": 9990,
+    "share": 0.4995
+   }
+  },
+  "clip_u": {
+   "n": 14966,
+   "median": 0.924,
+   "p10": 0.865,
+   "p90": 0.986,
+   "min": 0.85,
+   "max": 1.0,
+   "mean": 0.925
+  },
+  "scene_share": {
+   "canteen": {
+    "n": 3361,
+    "share": 0.1681
+   },
+   "transit-hub": {
+    "n": 3340,
+    "share": 0.167
+   },
+   "meeting-room": {
+    "n": 3333,
+    "share": 0.1666
+   },
+   "rail-air-cabin": {
+    "n": 3255,
+    "share": 0.1628
+   },
+   "car-passenger": {
+    "n": 874,
+    "share": 0.0437
+   },
+   "hotel-room": {
+    "n": 856,
+    "share": 0.0428
+   },
+   "cowork": {
+    "n": 853,
+    "share": 0.0427
+   },
+   "street-outdoor": {
+    "n": 843,
+    "share": 0.0421
+   },
+   "library-classroom": {
+    "n": 830,
+    "share": 0.0415
+   },
+   "home-family": {
+    "n": 821,
+    "share": 0.0411
+   },
+   "cafe": {
+    "n": 820,
+    "share": 0.041
+   },
+   "bus-metro-cabin": {
+    "n": 814,
+    "share": 0.0407
+   }
+  },
+  "noise_source_share": {
+   "cochlscene": {
+    "n": 18606,
+    "share": 0.3722
+   },
+   "demand-train": {
+    "n": 12465,
+    "share": 0.2493
+   },
+   "but-reverbdb-silence-b5": {
+    "n": 10464,
+    "share": 0.2093
+   },
+   "qut-noise": {
+    "n": 7245,
+    "share": 0.1449
+   },
+   "tum-wind": {
+    "n": 1210,
+    "share": 0.0242
+   }
+  },
+  "rir_category": {
+   "n": 42210,
+   "counts": {
+    "实测（openSLR 28 真实 RIR）": 210,
+    "模拟·大房间": 14300,
+    "模拟·中房间": 13400,
+    "模拟·小房间": 14300
+   },
+   "shares": {
+    "实测（openSLR 28 真实 RIR）": 0.004975124378109453,
+    "模拟·大房间": 0.33878227908078656,
+    "模拟·中房间": 0.31746031746031744,
+    "模拟·小房间": 0.33878227908078656
+   },
+   "note": "筛选前候选池（切分表），不是实际训练成员"
+  },
+  "rir_real_corpus": {
+   "n": 210,
+   "counts": {
+    "REVERB2014": 28,
+    "RWCP": 182
+   }
+  },
+  "pool_wind": {
+   "street-outdoor": {
+    "scene": "street-outdoor",
+    "n": 619,
+    "n_wind": 367,
+    "share": 0.592891760904685
+   }
+  },
+  "count_check": {
+   "but-reverbdb-silence-b5": {
+    "reproduced": 412,
+    "build_json": 412,
+    "same": true
+   },
+   "cochlscene": {
+    "reproduced": 16193,
+    "build_json": 16193,
+    "same": true
+   },
+   "demand-train": {
+    "reproduced": 480,
+    "build_json": 480,
+    "same": true
+   },
+   "librispeech-train-clean-100": {
+    "reproduced": 22952,
+    "build_json": 22952,
+    "same": true
+   },
+   "openslr28-rir": {
+    "reproduced": 42210,
+    "build_json": 39354,
+    "same": false
+   },
+   "qut-noise": {
+    "reproduced": 830,
+    "build_json": 830,
+    "same": true
+   },
+   "tum-wind": {
+    "reproduced": 367,
+    "build_json": 367,
+    "same": true
+   }
+  },
+  "n_speech_members": 22952,
+  "n_rir_members": 39354,
+  "pool_sizes": {
+   "bus-metro-cabin": 80,
+   "cafe": 312,
+   "canteen": 160,
+   "car-passenger": 257,
+   "cowork": 5335,
+   "home-family": 247,
+   "hotel-room": 159,
+   "library-classroom": 158,
+   "meeting-room": 253,
+   "open-office": 5335,
+   "rail-air-cabin": 5505,
+   "street-outdoor": 619,
+   "transit-hub": 5353
+  },
+  "rir_overlap": {
+   "n_eval_files": 80,
+   "n_in_train_pool": 0,
+   "hits": []
+  }
+ },
+ "eval": {
+  "all": {
+   "n_clips": 480,
+   "speech_level_db": {
+    "n": 480,
+    "median": -28.743,
+    "p10": -36.539,
+    "p90": -22.881,
+    "min": -40.0,
+    "max": -17.254,
+    "mean": -29.23
+   },
+   "snr_db": {
+    "n": 480,
+    "median": 4.482,
+    "p10": -3.559,
+    "p90": 18.109,
+    "min": -6.631,
+    "max": 29.721,
+    "mean": 5.907
+   },
+   "snr_noise_only_db": {
+    "n": 480,
+    "median": 5.244,
+    "p10": -2.674,
+    "p90": 18.38,
+    "min": -5.814,
+    "max": 29.721,
+    "mean": 6.953
+   },
+   "nonowner_level_db": {
+    "n": 480,
+    "median": -33.116,
+    "p10": -49.658,
+    "p90": -23.866,
+    "min": -65.124,
+    "max": -16.077,
+    "mean": -35.137
+   },
+   "noise_only_level_db": {
+    "n": 480,
+    "median": -34.376,
+    "p10": -50.685,
+    "p90": -24.909,
+    "min": -65.124,
+    "max": -16.6,
+    "mean": -36.183
+   },
+   "interf_level_db": {
+    "n": 284,
+    "median": -38.131,
+    "p10": -49.44,
+    "p90": -28.49,
+    "min": -70.179,
+    "max": -23.797,
+    "mean": -38.985
+   },
+   "measured_snr_db": {
+    "n": 480,
+    "median": 6.764,
+    "p10": -2.796,
+    "p90": 24.214,
+    "min": -5.808,
+    "max": 29.557,
+    "mean": 8.967
+   },
+   "measured_snr_all_db": {
+    "n": 480,
+    "median": 5.066,
+    "p10": -3.137,
+    "p90": 18.245,
+    "min": -6.177,
+    "max": 29.557,
+    "mean": 6.686
+   },
+   "measured_sir_db": {
+    "n": 284,
+    "median": 6.194,
+    "p10": -2.019,
+    "p90": 14.651,
+    "min": -5.799,
+    "max": 33.014,
+    "mean": 6.367
+   },
+   "measured_owner_level_db": {
+    "n": 480,
+    "median": -28.945,
+    "p10": -36.575,
+    "p90": -23.303,
+    "min": -40.67,
+    "max": -17.58,
+    "mean": -29.497
+   },
+   "nominal_snr_db": {
+    "n": 480,
+    "median": 6.947,
+    "p10": -2.386,
+    "p90": 24.048,
+    "min": -5.458,
+    "max": 29.721,
+    "mean": 9.234
+   },
+   "t60_s": {
+    "n": 480,
+    "median": 0.395,
+    "p10": 0.135,
+    "p90": 0.99,
+    "min": 0.087,
+    "max": 1.969,
+    "mean": 0.524
+   },
+   "drr_db": {
+    "n": 480,
+    "median": 11.445,
+    "p10": -1.343,
+    "p90": 20.628,
+    "min": -11.73,
+    "max": 28.23,
+    "mean": 10.915
+   },
+   "speech_kind": {
+    "librispeech": {
+     "n": 420,
+     "share": 0.875
+    },
+    "commons-zh": {
+     "n": 60,
+     "share": 0.125
+    }
+   },
+   "lang": {
+    "en": {
+     "n": 420,
+     "share": 0.875
+    },
+    "zh": {
+     "n": 60,
+     "share": 0.125
+    }
+   },
+   "rir_dataset": {
+    "mit": {
+     "n": 300,
+     "share": 0.625
+    },
+    "ace": {
+     "n": 148,
+     "share": 0.3083
+    },
+    "mcvampire": {
+     "n": 32,
+     "share": 0.0667
+    }
+   },
+   "rir_kind": {
+    "rir": {
+     "n": 480,
+     "share": 1.0
+    }
+   },
+   "sound_groups": {
+    "event": {
+     "n": 564,
+     "share": 0.3398
+    },
+    "bed": {
+     "n": 480,
+     "share": 0.2892
+    },
+    "speech": {
+     "n": 398,
+     "share": 0.2398
+    },
+    "pattern": {
+     "n": 218,
+     "share": 0.1313
+    }
+   },
+   "sound_cls": {
+    "talker": {
+     "n": 214,
+     "share": 0.1289
+    },
+    "bed-ace": {
+     "n": 148,
+     "share": 0.0892
+    },
+    "dishes": {
+     "n": 66,
+     "share": 0.0398
+    },
+    "bed-room": {
+     "n": 66,
+     "share": 0.0398
+    },
+    "babble": {
+     "n": 62,
+     "share": 0.0373
+    },
+    "hvac": {
+     "n": 62,
+     "share": 0.0373
+    },
+    "pa-chime": {
+     "n": 60,
+     "share": 0.0361
+    },
+    "announce": {
+     "n": 60,
+     "share": 0.0361
+    },
+    "footsteps": {
+     "n": 58,
+     "share": 0.0349
+    },
+    "keyboard": {
+     "n": 54,
+     "share": 0.0325
+    },
+    "bed-restaurant": {
+     "n": 52,
+     "share": 0.0313
+    },
+    "fan": {
+     "n": 50,
+     "share": 0.0301
+    },
+    "coffee-machine": {
+     "n": 36,
+     "share": 0.0217
+    },
+    "bed-car-mcv": {
+     "n": 32,
+     "share": 0.0193
+    },
+    "bed-kitchen": {
+     "n": 32,
+     "share": 0.0193
+    },
+    "bed-cabin": {
+     "n": 32,
+     "share": 0.0193
+    },
+    "car-horn": {
+     "n": 30,
+     "share": 0.0181
+    },
+    "door": {
+     "n": 28,
+     "share": 0.0169
+    },
+    "music": {
+     "n": 26,
+     "share": 0.0157
+    },
+    "tv-voice": {
+     "n": 26,
+     "share": 0.0157
+    },
+    "hvac-cycle": {
+     "n": 26,
+     "share": 0.0157
+    },
+    "page-turn": {
+     "n": 26,
+     "share": 0.0157
+    },
+    "laugh": {
+     "n": 24,
+     "share": 0.0145
+    },
+    "muffled-talker": {
+     "n": 24,
+     "share": 0.0145
+    },
+    "bed-metro": {
+     "n": 22,
+     "share": 0.0133
+    },
+    "door-knock": {
+     "n": 22,
+     "share": 0.0133
+    },
+    "bed-street": {
+     "n": 22,
+     "share": 0.0133
+    },
+    "bed-station": {
+     "n": 22,
+     "share": 0.0133
+    },
+    "cough": {
+     "n": 20,
+     "share": 0.012
+    },
+    "mouse": {
+     "n": 18,
+     "share": 0.0108
+    },
+    "luggage": {
+     "n": 18,
+     "share": 0.0108
+    },
+    "bed-cafeteria": {
+     "n": 16,
+     "share": 0.0096
+    },
+    "bed-office": {
+     "n": 16,
+     "share": 0.0096
+    },
+    "chair": {
+     "n": 16,
+     "share": 0.0096
+    },
+    "trolley": {
+     "n": 16,
+     "share": 0.0096
+    },
+    "baby-cry": {
+     "n": 14,
+     "share": 0.0084
+    },
+    "brake": {
+     "n": 12,
+     "share": 0.0072
+    },
+    "door-pneumatic": {
+     "n": 12,
+     "share": 0.0072
+    },
+    "door-chime": {
+     "n": 12,
+     "share": 0.0072
+    },
+    "nav-voice": {
+     "n": 12,
+     "share": 0.0072
+    },
+    "bed-bus": {
+     "n": 10,
+     "share": 0.006
+    },
+    "turn-signal": {
+     "n": 10,
+     "share": 0.006
+    },
+    "doorbell": {
+     "n": 10,
+     "share": 0.006
+    },
+    "notify": {
+     "n": 10,
+     "share": 0.006
+    },
+    "bed-terrace": {
+     "n": 10,
+     "share": 0.006
+    },
+    "wind": {
+     "n": 10,
+     "share": 0.006
+    },
+    "pour": {
+     "n": 8,
+     "share": 0.0048
+    },
+    "dog-bark": {
+     "n": 8,
+     "share": 0.0048
+    },
+    "fridge-hum": {
+     "n": 8,
+     "share": 0.0048
+    },
+    "phone-ring": {
+     "n": 8,
+     "share": 0.0048
+    },
+    "jackhammer": {
+     "n": 4,
+     "share": 0.0024
+    }
+   },
+   "sound_src": {
+    "events": {
+     "n": 504,
+     "share": 0.3036
+    },
+    "synth": {
+     "n": 350,
+     "share": 0.2108
+    },
+    "librispeech": {
+     "n": 336,
+     "share": 0.2024
+    },
+    "ace-noise": {
+     "n": 148,
+     "share": 0.0892
+    },
+    "babble": {
+     "n": 62,
+     "share": 0.0373
+    },
+    "PRESTO": {
+     "n": 52,
+     "share": 0.0313
+    },
+    "mcv-noise": {
+     "n": 32,
+     "share": 0.0193
+    },
+    "DKITCHEN": {
+     "n": 32,
+     "share": 0.0193
+    },
+    "music": {
+     "n": 26,
+     "share": 0.0157
+    },
+    "TMETRO": {
+     "n": 22,
+     "share": 0.0133
+    },
+    "STRAFFIC": {
+     "n": 22,
+     "share": 0.0133
+    },
+    "PSTATION": {
+     "n": 22,
+     "share": 0.0133
+    },
+    "PCAFETER": {
+     "n": 16,
+     "share": 0.0096
+    },
+    "OOFFICE": {
+     "n": 16,
+     "share": 0.0096
+    },
+    "TBUS": {
+     "n": 10,
+     "share": 0.006
+    },
+    "SCAFE": {
+     "n": 10,
+     "share": 0.006
+    }
+   },
+   "n_sounds": {
+    "n": 480,
+    "median": 3.0,
+    "p10": 2.0,
+    "p90": 5.0,
+    "min": 1.0,
+    "max": 8.0,
+    "mean": 3.458
+   },
+   "interf_speech": {
+    "n": 284,
+    "share": 0.592
+   },
+   "additive": {
+    "n": 476,
+    "share": 0.992,
+    "resid_max_of_additive": 1.1920928955078125e-07,
+    "resid_max": 0.47259047627449036
+   },
+   "chain_vpio_db": {
+    "0.0": {
+     "n": 480,
+     "share": 1.0
+    }
+   },
+   "chain_clip_drive_notnull": {
+    "n": 4,
+    "share": 0.008
+   },
+   "chain_floor_clamped": {
+    "n": 3,
+    "share": 0.006
+   },
+   "mic_mode": {
+    "unknown": {
+     "n": 240,
+     "share": 0.5
+    },
+    "standard": {
+     "n": 240,
+     "share": 0.5
+    }
+   },
+   "scene_share": {
+    "bus-metro-cabin": {
+     "n": 32,
+     "share": 0.0667
+    },
+    "cafe": {
+     "n": 32,
+     "share": 0.0667
+    },
+    "canteen": {
+     "n": 32,
+     "share": 0.0667
+    },
+    "car-passenger": {
+     "n": 32,
+     "share": 0.0667
+    },
+    "cowork": {
+     "n": 32,
+     "share": 0.0667
+    },
+    "home-family": {
+     "n": 32,
+     "share": 0.0667
+    },
+    "home-quiet": {
+     "n": 32,
+     "share": 0.0667
+    },
+    "hotel-room": {
+     "n": 32,
+     "share": 0.0667
+    },
+    "library-classroom": {
+     "n": 32,
+     "share": 0.0667
+    },
+    "meeting-room": {
+     "n": 32,
+     "share": 0.0667
+    },
+    "open-office": {
+     "n": 32,
+     "share": 0.0667
+    },
+    "phone-booth": {
+     "n": 32,
+     "share": 0.0667
+    },
+    "rail-air-cabin": {
+     "n": 32,
+     "share": 0.0667
+    },
+    "street-outdoor": {
+     "n": 32,
+     "share": 0.0667
+    },
+    "transit-hub": {
+     "n": 32,
+     "share": 0.0667
+    }
+   },
+   "device_share": {
+    "external-mic": {
+     "n": 240,
+     "share": 0.5
+    },
+    "mba-builtin": {
+     "n": 240,
+     "share": 0.5
+    }
+   }
+  },
+  "groups": {
+   "评测集全部": {
+    "n_clips": 480,
+    "speech_level_db": {
+     "n": 480,
+     "median": -28.743,
+     "p10": -36.539,
+     "p90": -22.881,
+     "min": -40.0,
+     "max": -17.254,
+     "mean": -29.23
+    },
+    "snr_db": {
+     "n": 480,
+     "median": 4.482,
+     "p10": -3.559,
+     "p90": 18.109,
+     "min": -6.631,
+     "max": 29.721,
+     "mean": 5.907
+    },
+    "snr_noise_only_db": {
+     "n": 480,
+     "median": 5.244,
+     "p10": -2.674,
+     "p90": 18.38,
+     "min": -5.814,
+     "max": 29.721,
+     "mean": 6.953
+    },
+    "nonowner_level_db": {
+     "n": 480,
+     "median": -33.116,
+     "p10": -49.658,
+     "p90": -23.866,
+     "min": -65.124,
+     "max": -16.077,
+     "mean": -35.137
+    },
+    "noise_only_level_db": {
+     "n": 480,
+     "median": -34.376,
+     "p10": -50.685,
+     "p90": -24.909,
+     "min": -65.124,
+     "max": -16.6,
+     "mean": -36.183
+    },
+    "interf_level_db": {
+     "n": 284,
+     "median": -38.131,
+     "p10": -49.44,
+     "p90": -28.49,
+     "min": -70.179,
+     "max": -23.797,
+     "mean": -38.985
+    },
+    "measured_snr_db": {
+     "n": 480,
+     "median": 6.764,
+     "p10": -2.796,
+     "p90": 24.214,
+     "min": -5.808,
+     "max": 29.557,
+     "mean": 8.967
+    },
+    "measured_snr_all_db": {
+     "n": 480,
+     "median": 5.066,
+     "p10": -3.137,
+     "p90": 18.245,
+     "min": -6.177,
+     "max": 29.557,
+     "mean": 6.686
+    },
+    "measured_sir_db": {
+     "n": 284,
+     "median": 6.194,
+     "p10": -2.019,
+     "p90": 14.651,
+     "min": -5.799,
+     "max": 33.014,
+     "mean": 6.367
+    },
+    "measured_owner_level_db": {
+     "n": 480,
+     "median": -28.945,
+     "p10": -36.575,
+     "p90": -23.303,
+     "min": -40.67,
+     "max": -17.58,
+     "mean": -29.497
+    },
+    "nominal_snr_db": {
+     "n": 480,
+     "median": 6.947,
+     "p10": -2.386,
+     "p90": 24.048,
+     "min": -5.458,
+     "max": 29.721,
+     "mean": 9.234
+    },
+    "t60_s": {
+     "n": 480,
+     "median": 0.395,
+     "p10": 0.135,
+     "p90": 0.99,
+     "min": 0.087,
+     "max": 1.969,
+     "mean": 0.524
+    },
+    "drr_db": {
+     "n": 480,
+     "median": 11.445,
+     "p10": -1.343,
+     "p90": 20.628,
+     "min": -11.73,
+     "max": 28.23,
+     "mean": 10.915
+    },
+    "speech_kind": {
+     "librispeech": {
+      "n": 420,
+      "share": 0.875
+     },
+     "commons-zh": {
+      "n": 60,
+      "share": 0.125
+     }
+    },
+    "lang": {
+     "en": {
+      "n": 420,
+      "share": 0.875
+     },
+     "zh": {
+      "n": 60,
+      "share": 0.125
+     }
+    },
+    "rir_dataset": {
+     "mit": {
+      "n": 300,
+      "share": 0.625
+     },
+     "ace": {
+      "n": 148,
+      "share": 0.3083
+     },
+     "mcvampire": {
+      "n": 32,
+      "share": 0.0667
+     }
+    },
+    "rir_kind": {
+     "rir": {
+      "n": 480,
+      "share": 1.0
+     }
+    },
+    "sound_groups": {
+     "event": {
+      "n": 564,
+      "share": 0.3398
+     },
+     "bed": {
+      "n": 480,
+      "share": 0.2892
+     },
+     "speech": {
+      "n": 398,
+      "share": 0.2398
+     },
+     "pattern": {
+      "n": 218,
+      "share": 0.1313
+     }
+    },
+    "sound_cls": {
+     "talker": {
+      "n": 214,
+      "share": 0.1289
+     },
+     "bed-ace": {
+      "n": 148,
+      "share": 0.0892
+     },
+     "dishes": {
+      "n": 66,
+      "share": 0.0398
+     },
+     "bed-room": {
+      "n": 66,
+      "share": 0.0398
+     },
+     "babble": {
+      "n": 62,
+      "share": 0.0373
+     },
+     "hvac": {
+      "n": 62,
+      "share": 0.0373
+     },
+     "pa-chime": {
+      "n": 60,
+      "share": 0.0361
+     },
+     "announce": {
+      "n": 60,
+      "share": 0.0361
+     },
+     "footsteps": {
+      "n": 58,
+      "share": 0.0349
+     },
+     "keyboard": {
+      "n": 54,
+      "share": 0.0325
+     },
+     "bed-restaurant": {
+      "n": 52,
+      "share": 0.0313
+     },
+     "fan": {
+      "n": 50,
+      "share": 0.0301
+     },
+     "coffee-machine": {
+      "n": 36,
+      "share": 0.0217
+     },
+     "bed-car-mcv": {
+      "n": 32,
+      "share": 0.0193
+     },
+     "bed-kitchen": {
+      "n": 32,
+      "share": 0.0193
+     },
+     "bed-cabin": {
+      "n": 32,
+      "share": 0.0193
+     },
+     "car-horn": {
+      "n": 30,
+      "share": 0.0181
+     },
+     "door": {
+      "n": 28,
+      "share": 0.0169
+     },
+     "music": {
+      "n": 26,
+      "share": 0.0157
+     },
+     "tv-voice": {
+      "n": 26,
+      "share": 0.0157
+     },
+     "hvac-cycle": {
+      "n": 26,
+      "share": 0.0157
+     },
+     "page-turn": {
+      "n": 26,
+      "share": 0.0157
+     },
+     "laugh": {
+      "n": 24,
+      "share": 0.0145
+     },
+     "muffled-talker": {
+      "n": 24,
+      "share": 0.0145
+     },
+     "bed-metro": {
+      "n": 22,
+      "share": 0.0133
+     },
+     "door-knock": {
+      "n": 22,
+      "share": 0.0133
+     },
+     "bed-street": {
+      "n": 22,
+      "share": 0.0133
+     },
+     "bed-station": {
+      "n": 22,
+      "share": 0.0133
+     },
+     "cough": {
+      "n": 20,
+      "share": 0.012
+     },
+     "mouse": {
+      "n": 18,
+      "share": 0.0108
+     },
+     "luggage": {
+      "n": 18,
+      "share": 0.0108
+     },
+     "bed-cafeteria": {
+      "n": 16,
+      "share": 0.0096
+     },
+     "bed-office": {
+      "n": 16,
+      "share": 0.0096
+     },
+     "chair": {
+      "n": 16,
+      "share": 0.0096
+     },
+     "trolley": {
+      "n": 16,
+      "share": 0.0096
+     },
+     "baby-cry": {
+      "n": 14,
+      "share": 0.0084
+     },
+     "brake": {
+      "n": 12,
+      "share": 0.0072
+     },
+     "door-pneumatic": {
+      "n": 12,
+      "share": 0.0072
+     },
+     "door-chime": {
+      "n": 12,
+      "share": 0.0072
+     },
+     "nav-voice": {
+      "n": 12,
+      "share": 0.0072
+     },
+     "bed-bus": {
+      "n": 10,
+      "share": 0.006
+     },
+     "turn-signal": {
+      "n": 10,
+      "share": 0.006
+     },
+     "doorbell": {
+      "n": 10,
+      "share": 0.006
+     },
+     "notify": {
+      "n": 10,
+      "share": 0.006
+     },
+     "bed-terrace": {
+      "n": 10,
+      "share": 0.006
+     },
+     "wind": {
+      "n": 10,
+      "share": 0.006
+     },
+     "pour": {
+      "n": 8,
+      "share": 0.0048
+     },
+     "dog-bark": {
+      "n": 8,
+      "share": 0.0048
+     },
+     "fridge-hum": {
+      "n": 8,
+      "share": 0.0048
+     },
+     "phone-ring": {
+      "n": 8,
+      "share": 0.0048
+     },
+     "jackhammer": {
+      "n": 4,
+      "share": 0.0024
+     }
+    },
+    "sound_src": {
+     "events": {
+      "n": 504,
+      "share": 0.3036
+     },
+     "synth": {
+      "n": 350,
+      "share": 0.2108
+     },
+     "librispeech": {
+      "n": 336,
+      "share": 0.2024
+     },
+     "ace-noise": {
+      "n": 148,
+      "share": 0.0892
+     },
+     "babble": {
+      "n": 62,
+      "share": 0.0373
+     },
+     "PRESTO": {
+      "n": 52,
+      "share": 0.0313
+     },
+     "mcv-noise": {
+      "n": 32,
+      "share": 0.0193
+     },
+     "DKITCHEN": {
+      "n": 32,
+      "share": 0.0193
+     },
+     "music": {
+      "n": 26,
+      "share": 0.0157
+     },
+     "TMETRO": {
+      "n": 22,
+      "share": 0.0133
+     },
+     "STRAFFIC": {
+      "n": 22,
+      "share": 0.0133
+     },
+     "PSTATION": {
+      "n": 22,
+      "share": 0.0133
+     },
+     "PCAFETER": {
+      "n": 16,
+      "share": 0.0096
+     },
+     "OOFFICE": {
+      "n": 16,
+      "share": 0.0096
+     },
+     "TBUS": {
+      "n": 10,
+      "share": 0.006
+     },
+     "SCAFE": {
+      "n": 10,
+      "share": 0.006
+     }
+    },
+    "n_sounds": {
+     "n": 480,
+     "median": 3.0,
+     "p10": 2.0,
+     "p90": 5.0,
+     "min": 1.0,
+     "max": 8.0,
+     "mean": 3.458
+    },
+    "interf_speech": {
+     "n": 284,
+     "share": 0.592
+    },
+    "additive": {
+     "n": 476,
+     "share": 0.992,
+     "resid_max_of_additive": 1.1920928955078125e-07,
+     "resid_max": 0.47259047627449036
+    },
+    "chain_vpio_db": {
+     "0.0": {
+      "n": 480,
+      "share": 1.0
+     }
+    },
+    "chain_clip_drive_notnull": {
+     "n": 4,
+     "share": 0.008
+    },
+    "chain_floor_clamped": {
+     "n": 3,
+     "share": 0.006
+    },
+    "mic_mode": {
+     "unknown": {
+      "n": 240,
+      "share": 0.5
+     },
+     "standard": {
+      "n": 240,
+      "share": 0.5
+     }
+    },
+    "scene_share": {
+     "bus-metro-cabin": {
+      "n": 32,
+      "share": 0.0667
+     },
+     "cafe": {
+      "n": 32,
+      "share": 0.0667
+     },
+     "canteen": {
+      "n": 32,
+      "share": 0.0667
+     },
+     "car-passenger": {
+      "n": 32,
+      "share": 0.0667
+     },
+     "cowork": {
+      "n": 32,
+      "share": 0.0667
+     },
+     "home-family": {
+      "n": 32,
+      "share": 0.0667
+     },
+     "home-quiet": {
+      "n": 32,
+      "share": 0.0667
+     },
+     "hotel-room": {
+      "n": 32,
+      "share": 0.0667
+     },
+     "library-classroom": {
+      "n": 32,
+      "share": 0.0667
+     },
+     "meeting-room": {
+      "n": 32,
+      "share": 0.0667
+     },
+     "open-office": {
+      "n": 32,
+      "share": 0.0667
+     },
+     "phone-booth": {
+      "n": 32,
+      "share": 0.0667
+     },
+     "rail-air-cabin": {
+      "n": 32,
+      "share": 0.0667
+     },
+     "street-outdoor": {
+      "n": 32,
+      "share": 0.0667
+     },
+     "transit-hub": {
+      "n": 32,
+      "share": 0.0667
+     }
+    },
+    "device_share": {
+     "external-mic": {
+      "n": 240,
+      "share": 0.5
+     },
+     "mba-builtin": {
+      "n": 240,
+      "share": 0.5
+     }
+    }
+   },
+   "评测·mba-builtin": {
+    "n_clips": 240,
+    "speech_level_db": {
+     "n": 240,
+     "median": -28.743,
+     "p10": -36.539,
+     "p90": -22.868,
+     "min": -40.0,
+     "max": -17.254,
+     "mean": -29.229
+    },
+    "snr_db": {
+     "n": 240,
+     "median": 4.482,
+     "p10": -3.51,
+     "p90": 18.109,
+     "min": -6.618,
+     "max": 29.715,
+     "mean": 5.914
+    },
+    "snr_noise_only_db": {
+     "n": 240,
+     "median": 5.223,
+     "p10": -2.674,
+     "p90": 18.378,
+     "min": -5.814,
+     "max": 29.715,
+     "mean": 6.96
+    },
+    "nonowner_level_db": {
+     "n": 240,
+     "median": -33.079,
+     "p10": -49.684,
+     "p90": -23.871,
+     "min": -65.118,
+     "max": -16.077,
+     "mean": -35.143
+    },
+    "noise_only_level_db": {
+     "n": 240,
+     "median": -34.433,
+     "p10": -50.685,
+     "p90": -24.962,
+     "min": -65.118,
+     "max": -16.6,
+     "mean": -36.189
+    },
+    "interf_level_db": {
+     "n": 142,
+     "median": -38.15,
+     "p10": -49.452,
+     "p90": -28.732,
+     "min": -70.179,
+     "max": -23.797,
+     "mean": -38.988
+    },
+    "measured_snr_db": {
+     "n": 240,
+     "median": 6.745,
+     "p10": -2.772,
+     "p90": 24.216,
+     "min": -5.808,
+     "max": 29.552,
+     "mean": 8.941
+    },
+    "measured_snr_all_db": {
+     "n": 240,
+     "median": 5.023,
+     "p10": -3.137,
+     "p90": 18.246,
+     "min": -6.147,
+     "max": 29.552,
+     "mean": 6.668
+    },
+    "measured_sir_db": {
+     "n": 142,
+     "median": 6.031,
+     "p10": -1.935,
+     "p90": 14.414,
+     "min": -5.799,
+     "max": 33.005,
+     "mean": 6.345
+    },
+    "measured_owner_level_db": {
+     "n": 240,
+     "median": -28.955,
+     "p10": -36.575,
+     "p90": -23.303,
+     "min": -40.67,
+     "max": -17.58,
+     "mean": -29.522
+    },
+    "nominal_snr_db": {
+     "n": 240,
+     "median": 6.947,
+     "p10": -2.386,
+     "p90": 24.048,
+     "min": -5.458,
+     "max": 29.721,
+     "mean": 9.234
+    },
+    "t60_s": {
+     "n": 240,
+     "median": 0.395,
+     "p10": 0.135,
+     "p90": 0.99,
+     "min": 0.087,
+     "max": 1.969,
+     "mean": 0.524
+    },
+    "drr_db": {
+     "n": 240,
+     "median": 11.445,
+     "p10": -1.343,
+     "p90": 20.628,
+     "min": -11.73,
+     "max": 28.23,
+     "mean": 10.915
+    },
+    "speech_kind": {
+     "librispeech": {
+      "n": 210,
+      "share": 0.875
+     },
+     "commons-zh": {
+      "n": 30,
+      "share": 0.125
+     }
+    },
+    "lang": {
+     "en": {
+      "n": 210,
+      "share": 0.875
+     },
+     "zh": {
+      "n": 30,
+      "share": 0.125
+     }
+    },
+    "rir_dataset": {
+     "mit": {
+      "n": 150,
+      "share": 0.625
+     },
+     "ace": {
+      "n": 74,
+      "share": 0.3083
+     },
+     "mcvampire": {
+      "n": 16,
+      "share": 0.0667
+     }
+    },
+    "rir_kind": {
+     "rir": {
+      "n": 240,
+      "share": 1.0
+     }
+    },
+    "sound_groups": {
+     "event": {
+      "n": 282,
+      "share": 0.3398
+     },
+     "bed": {
+      "n": 240,
+      "share": 0.2892
+     },
+     "speech": {
+      "n": 199,
+      "share": 0.2398
+     },
+     "pattern": {
+      "n": 109,
+      "share": 0.1313
+     }
+    },
+    "sound_cls": {
+     "talker": {
+      "n": 107,
+      "share": 0.1289
+     },
+     "bed-ace": {
+      "n": 74,
+      "share": 0.0892
+     },
+     "dishes": {
+      "n": 33,
+      "share": 0.0398
+     },
+     "bed-room": {
+      "n": 33,
+      "share": 0.0398
+     },
+     "babble": {
+      "n": 31,
+      "share": 0.0373
+     },
+     "hvac": {
+      "n": 31,
+      "share": 0.0373
+     },
+     "pa-chime": {
+      "n": 30,
+      "share": 0.0361
+     },
+     "announce": {
+      "n": 30,
+      "share": 0.0361
+     },
+     "footsteps": {
+      "n": 29,
+      "share": 0.0349
+     },
+     "keyboard": {
+      "n": 27,
+      "share": 0.0325
+     },
+     "bed-restaurant": {
+      "n": 26,
+      "share": 0.0313
+     },
+     "fan": {
+      "n": 25,
+      "share": 0.0301
+     },
+     "coffee-machine": {
+      "n": 18,
+      "share": 0.0217
+     },
+     "bed-car-mcv": {
+      "n": 16,
+      "share": 0.0193
+     },
+     "bed-kitchen": {
+      "n": 16,
+      "share": 0.0193
+     },
+     "bed-cabin": {
+      "n": 16,
+      "share": 0.0193
+     },
+     "car-horn": {
+      "n": 15,
+      "share": 0.0181
+     },
+     "door": {
+      "n": 14,
+      "share": 0.0169
+     },
+     "music": {
+      "n": 13,
+      "share": 0.0157
+     },
+     "tv-voice": {
+      "n": 13,
+      "share": 0.0157
+     },
+     "hvac-cycle": {
+      "n": 13,
+      "share": 0.0157
+     },
+     "page-turn": {
+      "n": 13,
+      "share": 0.0157
+     },
+     "laugh": {
+      "n": 12,
+      "share": 0.0145
+     },
+     "muffled-talker": {
+      "n": 12,
+      "share": 0.0145
+     },
+     "bed-metro": {
+      "n": 11,
+      "share": 0.0133
+     },
+     "door-knock": {
+      "n": 11,
+      "share": 0.0133
+     },
+     "bed-street": {
+      "n": 11,
+      "share": 0.0133
+     },
+     "bed-station": {
+      "n": 11,
+      "share": 0.0133
+     },
+     "cough": {
+      "n": 10,
+      "share": 0.012
+     },
+     "mouse": {
+      "n": 9,
+      "share": 0.0108
+     },
+     "luggage": {
+      "n": 9,
+      "share": 0.0108
+     },
+     "bed-cafeteria": {
+      "n": 8,
+      "share": 0.0096
+     },
+     "bed-office": {
+      "n": 8,
+      "share": 0.0096
+     },
+     "chair": {
+      "n": 8,
+      "share": 0.0096
+     },
+     "trolley": {
+      "n": 8,
+      "share": 0.0096
+     },
+     "baby-cry": {
+      "n": 7,
+      "share": 0.0084
+     },
+     "brake": {
+      "n": 6,
+      "share": 0.0072
+     },
+     "door-pneumatic": {
+      "n": 6,
+      "share": 0.0072
+     },
+     "door-chime": {
+      "n": 6,
+      "share": 0.0072
+     },
+     "nav-voice": {
+      "n": 6,
+      "share": 0.0072
+     },
+     "bed-bus": {
+      "n": 5,
+      "share": 0.006
+     },
+     "turn-signal": {
+      "n": 5,
+      "share": 0.006
+     },
+     "doorbell": {
+      "n": 5,
+      "share": 0.006
+     },
+     "notify": {
+      "n": 5,
+      "share": 0.006
+     },
+     "bed-terrace": {
+      "n": 5,
+      "share": 0.006
+     },
+     "wind": {
+      "n": 5,
+      "share": 0.006
+     },
+     "pour": {
+      "n": 4,
+      "share": 0.0048
+     },
+     "dog-bark": {
+      "n": 4,
+      "share": 0.0048
+     },
+     "fridge-hum": {
+      "n": 4,
+      "share": 0.0048
+     },
+     "phone-ring": {
+      "n": 4,
+      "share": 0.0048
+     },
+     "jackhammer": {
+      "n": 2,
+      "share": 0.0024
+     }
+    },
+    "sound_src": {
+     "events": {
+      "n": 252,
+      "share": 0.3036
+     },
+     "synth": {
+      "n": 175,
+      "share": 0.2108
+     },
+     "librispeech": {
+      "n": 168,
+      "share": 0.2024
+     },
+     "ace-noise": {
+      "n": 74,
+      "share": 0.0892
+     },
+     "babble": {
+      "n": 31,
+      "share": 0.0373
+     },
+     "PRESTO": {
+      "n": 26,
+      "share": 0.0313
+     },
+     "mcv-noise": {
+      "n": 16,
+      "share": 0.0193
+     },
+     "DKITCHEN": {
+      "n": 16,
+      "share": 0.0193
+     },
+     "music": {
+      "n": 13,
+      "share": 0.0157
+     },
+     "TMETRO": {
+      "n": 11,
+      "share": 0.0133
+     },
+     "STRAFFIC": {
+      "n": 11,
+      "share": 0.0133
+     },
+     "PSTATION": {
+      "n": 11,
+      "share": 0.0133
+     },
+     "PCAFETER": {
+      "n": 8,
+      "share": 0.0096
+     },
+     "OOFFICE": {
+      "n": 8,
+      "share": 0.0096
+     },
+     "TBUS": {
+      "n": 5,
+      "share": 0.006
+     },
+     "SCAFE": {
+      "n": 5,
+      "share": 0.006
+     }
+    },
+    "n_sounds": {
+     "n": 240,
+     "median": 3.0,
+     "p10": 2.0,
+     "p90": 5.0,
+     "min": 1.0,
+     "max": 8.0,
+     "mean": 3.458
+    },
+    "interf_speech": {
+     "n": 142,
+     "share": 0.592
+    },
+    "additive": {
+     "n": 236,
+     "share": 0.983,
+     "resid_max_of_additive": 1.1920928955078125e-07,
+     "resid_max": 0.47259047627449036
+    },
+    "chain_vpio_db": {
+     "0.0": {
+      "n": 240,
+      "share": 1.0
+     }
+    },
+    "chain_clip_drive_notnull": {
+     "n": 4,
+     "share": 0.017
+    },
+    "chain_floor_clamped": {
+     "n": 3,
+     "share": 0.013
+    },
+    "mic_mode": {
+     "standard": {
+      "n": 240,
+      "share": 1.0
+     }
+    },
+    "scene_share": {
+     "bus-metro-cabin": {
+      "n": 16,
+      "share": 0.0667
+     },
+     "cafe": {
+      "n": 16,
+      "share": 0.0667
+     },
+     "canteen": {
+      "n": 16,
+      "share": 0.0667
+     },
+     "car-passenger": {
+      "n": 16,
+      "share": 0.0667
+     },
+     "cowork": {
+      "n": 16,
+      "share": 0.0667
+     },
+     "home-family": {
+      "n": 16,
+      "share": 0.0667
+     },
+     "home-quiet": {
+      "n": 16,
+      "share": 0.0667
+     },
+     "hotel-room": {
+      "n": 16,
+      "share": 0.0667
+     },
+     "library-classroom": {
+      "n": 16,
+      "share": 0.0667
+     },
+     "meeting-room": {
+      "n": 16,
+      "share": 0.0667
+     },
+     "open-office": {
+      "n": 16,
+      "share": 0.0667
+     },
+     "phone-booth": {
+      "n": 16,
+      "share": 0.0667
+     },
+     "rail-air-cabin": {
+      "n": 16,
+      "share": 0.0667
+     },
+     "street-outdoor": {
+      "n": 16,
+      "share": 0.0667
+     },
+     "transit-hub": {
+      "n": 16,
+      "share": 0.0667
+     }
+    },
+    "device_share": {
+     "mba-builtin": {
+      "n": 240,
+      "share": 1.0
+     }
+    }
+   },
+   "评测·external-mic": {
+    "n_clips": 240,
+    "speech_level_db": {
+     "n": 240,
+     "median": -28.743,
+     "p10": -36.539,
+     "p90": -22.949,
+     "min": -40.0,
+     "max": -17.469,
+     "mean": -29.232
+    },
+    "snr_db": {
+     "n": 240,
+     "median": 4.48,
+     "p10": -3.559,
+     "p90": 18.065,
+     "min": -6.631,
+     "max": 29.721,
+     "mean": 5.899
+    },
+    "snr_noise_only_db": {
+     "n": 240,
+     "median": 5.281,
+     "p10": -2.667,
+     "p90": 18.38,
+     "min": -5.806,
+     "max": 29.721,
+     "mean": 6.946
+    },
+    "nonowner_level_db": {
+     "n": 240,
+     "median": -33.133,
+     "p10": -49.278,
+     "p90": -23.861,
+     "min": -65.124,
+     "max": -16.684,
+     "mean": -35.131
+    },
+    "noise_only_level_db": {
+     "n": 240,
+     "median": -34.37,
+     "p10": -50.507,
+     "p90": -24.909,
+     "min": -65.124,
+     "max": -17.214,
+     "mean": -36.177
+    },
+    "interf_level_db": {
+     "n": 142,
+     "median": -38.124,
+     "p10": -49.336,
+     "p90": -28.379,
+     "min": -70.112,
+     "max": -24.19,
+     "mean": -38.982
+    },
+    "measured_snr_db": {
+     "n": 240,
+     "median": 6.836,
+     "p10": -2.798,
+     "p90": 24.2,
+     "min": -5.76,
+     "max": 29.557,
+     "mean": 8.993
+    },
+    "measured_snr_all_db": {
+     "n": 240,
+     "median": 5.068,
+     "p10": -3.11,
+     "p90": 18.213,
+     "min": -6.177,
+     "max": 29.557,
+     "mean": 6.705
+    },
+    "measured_sir_db": {
+     "n": 142,
+     "median": 6.29,
+     "p10": -2.022,
+     "p90": 14.664,
+     "min": -5.783,
+     "max": 33.014,
+     "mean": 6.388
+    },
+    "measured_owner_level_db": {
+     "n": 240,
+     "median": -28.905,
+     "p10": -36.521,
+     "p90": -23.312,
+     "min": -40.64,
+     "max": -17.82,
+     "mean": -29.472
+    },
+    "nominal_snr_db": {
+     "n": 240,
+     "median": 6.947,
+     "p10": -2.386,
+     "p90": 24.048,
+     "min": -5.458,
+     "max": 29.721,
+     "mean": 9.234
+    },
+    "t60_s": {
+     "n": 240,
+     "median": 0.395,
+     "p10": 0.135,
+     "p90": 0.99,
+     "min": 0.087,
+     "max": 1.969,
+     "mean": 0.524
+    },
+    "drr_db": {
+     "n": 240,
+     "median": 11.445,
+     "p10": -1.343,
+     "p90": 20.628,
+     "min": -11.73,
+     "max": 28.23,
+     "mean": 10.915
+    },
+    "speech_kind": {
+     "librispeech": {
+      "n": 210,
+      "share": 0.875
+     },
+     "commons-zh": {
+      "n": 30,
+      "share": 0.125
+     }
+    },
+    "lang": {
+     "en": {
+      "n": 210,
+      "share": 0.875
+     },
+     "zh": {
+      "n": 30,
+      "share": 0.125
+     }
+    },
+    "rir_dataset": {
+     "mit": {
+      "n": 150,
+      "share": 0.625
+     },
+     "ace": {
+      "n": 74,
+      "share": 0.3083
+     },
+     "mcvampire": {
+      "n": 16,
+      "share": 0.0667
+     }
+    },
+    "rir_kind": {
+     "rir": {
+      "n": 240,
+      "share": 1.0
+     }
+    },
+    "sound_groups": {
+     "event": {
+      "n": 282,
+      "share": 0.3398
+     },
+     "bed": {
+      "n": 240,
+      "share": 0.2892
+     },
+     "speech": {
+      "n": 199,
+      "share": 0.2398
+     },
+     "pattern": {
+      "n": 109,
+      "share": 0.1313
+     }
+    },
+    "sound_cls": {
+     "talker": {
+      "n": 107,
+      "share": 0.1289
+     },
+     "bed-ace": {
+      "n": 74,
+      "share": 0.0892
+     },
+     "dishes": {
+      "n": 33,
+      "share": 0.0398
+     },
+     "bed-room": {
+      "n": 33,
+      "share": 0.0398
+     },
+     "babble": {
+      "n": 31,
+      "share": 0.0373
+     },
+     "hvac": {
+      "n": 31,
+      "share": 0.0373
+     },
+     "pa-chime": {
+      "n": 30,
+      "share": 0.0361
+     },
+     "announce": {
+      "n": 30,
+      "share": 0.0361
+     },
+     "footsteps": {
+      "n": 29,
+      "share": 0.0349
+     },
+     "keyboard": {
+      "n": 27,
+      "share": 0.0325
+     },
+     "bed-restaurant": {
+      "n": 26,
+      "share": 0.0313
+     },
+     "fan": {
+      "n": 25,
+      "share": 0.0301
+     },
+     "coffee-machine": {
+      "n": 18,
+      "share": 0.0217
+     },
+     "bed-car-mcv": {
+      "n": 16,
+      "share": 0.0193
+     },
+     "bed-kitchen": {
+      "n": 16,
+      "share": 0.0193
+     },
+     "bed-cabin": {
+      "n": 16,
+      "share": 0.0193
+     },
+     "car-horn": {
+      "n": 15,
+      "share": 0.0181
+     },
+     "door": {
+      "n": 14,
+      "share": 0.0169
+     },
+     "music": {
+      "n": 13,
+      "share": 0.0157
+     },
+     "tv-voice": {
+      "n": 13,
+      "share": 0.0157
+     },
+     "hvac-cycle": {
+      "n": 13,
+      "share": 0.0157
+     },
+     "page-turn": {
+      "n": 13,
+      "share": 0.0157
+     },
+     "laugh": {
+      "n": 12,
+      "share": 0.0145
+     },
+     "muffled-talker": {
+      "n": 12,
+      "share": 0.0145
+     },
+     "bed-metro": {
+      "n": 11,
+      "share": 0.0133
+     },
+     "door-knock": {
+      "n": 11,
+      "share": 0.0133
+     },
+     "bed-street": {
+      "n": 11,
+      "share": 0.0133
+     },
+     "bed-station": {
+      "n": 11,
+      "share": 0.0133
+     },
+     "cough": {
+      "n": 10,
+      "share": 0.012
+     },
+     "mouse": {
+      "n": 9,
+      "share": 0.0108
+     },
+     "luggage": {
+      "n": 9,
+      "share": 0.0108
+     },
+     "bed-cafeteria": {
+      "n": 8,
+      "share": 0.0096
+     },
+     "bed-office": {
+      "n": 8,
+      "share": 0.0096
+     },
+     "chair": {
+      "n": 8,
+      "share": 0.0096
+     },
+     "trolley": {
+      "n": 8,
+      "share": 0.0096
+     },
+     "baby-cry": {
+      "n": 7,
+      "share": 0.0084
+     },
+     "brake": {
+      "n": 6,
+      "share": 0.0072
+     },
+     "door-pneumatic": {
+      "n": 6,
+      "share": 0.0072
+     },
+     "door-chime": {
+      "n": 6,
+      "share": 0.0072
+     },
+     "nav-voice": {
+      "n": 6,
+      "share": 0.0072
+     },
+     "bed-bus": {
+      "n": 5,
+      "share": 0.006
+     },
+     "turn-signal": {
+      "n": 5,
+      "share": 0.006
+     },
+     "doorbell": {
+      "n": 5,
+      "share": 0.006
+     },
+     "notify": {
+      "n": 5,
+      "share": 0.006
+     },
+     "bed-terrace": {
+      "n": 5,
+      "share": 0.006
+     },
+     "wind": {
+      "n": 5,
+      "share": 0.006
+     },
+     "pour": {
+      "n": 4,
+      "share": 0.0048
+     },
+     "dog-bark": {
+      "n": 4,
+      "share": 0.0048
+     },
+     "fridge-hum": {
+      "n": 4,
+      "share": 0.0048
+     },
+     "phone-ring": {
+      "n": 4,
+      "share": 0.0048
+     },
+     "jackhammer": {
+      "n": 2,
+      "share": 0.0024
+     }
+    },
+    "sound_src": {
+     "events": {
+      "n": 252,
+      "share": 0.3036
+     },
+     "synth": {
+      "n": 175,
+      "share": 0.2108
+     },
+     "librispeech": {
+      "n": 168,
+      "share": 0.2024
+     },
+     "ace-noise": {
+      "n": 74,
+      "share": 0.0892
+     },
+     "babble": {
+      "n": 31,
+      "share": 0.0373
+     },
+     "PRESTO": {
+      "n": 26,
+      "share": 0.0313
+     },
+     "mcv-noise": {
+      "n": 16,
+      "share": 0.0193
+     },
+     "DKITCHEN": {
+      "n": 16,
+      "share": 0.0193
+     },
+     "music": {
+      "n": 13,
+      "share": 0.0157
+     },
+     "TMETRO": {
+      "n": 11,
+      "share": 0.0133
+     },
+     "STRAFFIC": {
+      "n": 11,
+      "share": 0.0133
+     },
+     "PSTATION": {
+      "n": 11,
+      "share": 0.0133
+     },
+     "PCAFETER": {
+      "n": 8,
+      "share": 0.0096
+     },
+     "OOFFICE": {
+      "n": 8,
+      "share": 0.0096
+     },
+     "TBUS": {
+      "n": 5,
+      "share": 0.006
+     },
+     "SCAFE": {
+      "n": 5,
+      "share": 0.006
+     }
+    },
+    "n_sounds": {
+     "n": 240,
+     "median": 3.0,
+     "p10": 2.0,
+     "p90": 5.0,
+     "min": 1.0,
+     "max": 8.0,
+     "mean": 3.458
+    },
+    "interf_speech": {
+     "n": 142,
+     "share": 0.592
+    },
+    "additive": {
+     "n": 240,
+     "share": 1.0,
+     "resid_max_of_additive": 5.960464477539063e-08,
+     "resid_max": 5.960464477539063e-08
+    },
+    "chain_vpio_db": {
+     "0.0": {
+      "n": 240,
+      "share": 1.0
+     }
+    },
+    "chain_clip_drive_notnull": {
+     "n": 0,
+     "share": 0.0
+    },
+    "chain_floor_clamped": {
+     "n": 0,
+     "share": 0.0
+    },
+    "mic_mode": {
+     "unknown": {
+      "n": 240,
+      "share": 1.0
+     }
+    },
+    "scene_share": {
+     "bus-metro-cabin": {
+      "n": 16,
+      "share": 0.0667
+     },
+     "cafe": {
+      "n": 16,
+      "share": 0.0667
+     },
+     "canteen": {
+      "n": 16,
+      "share": 0.0667
+     },
+     "car-passenger": {
+      "n": 16,
+      "share": 0.0667
+     },
+     "cowork": {
+      "n": 16,
+      "share": 0.0667
+     },
+     "home-family": {
+      "n": 16,
+      "share": 0.0667
+     },
+     "home-quiet": {
+      "n": 16,
+      "share": 0.0667
+     },
+     "hotel-room": {
+      "n": 16,
+      "share": 0.0667
+     },
+     "library-classroom": {
+      "n": 16,
+      "share": 0.0667
+     },
+     "meeting-room": {
+      "n": 16,
+      "share": 0.0667
+     },
+     "open-office": {
+      "n": 16,
+      "share": 0.0667
+     },
+     "phone-booth": {
+      "n": 16,
+      "share": 0.0667
+     },
+     "rail-air-cabin": {
+      "n": 16,
+      "share": 0.0667
+     },
+     "street-outdoor": {
+      "n": 16,
+      "share": 0.0667
+     },
+     "transit-hub": {
+      "n": 16,
+      "share": 0.0667
+     }
+    },
+    "device_share": {
+     "external-mic": {
+      "n": 240,
+      "share": 1.0
+     }
+    }
+   },
+   "评测·rail-air-cabin": {
+    "n_clips": 32,
+    "speech_level_db": {
+     "n": 32,
+     "median": -27.547,
+     "p10": -38.561,
+     "p90": -22.918,
+     "min": -40.0,
+     "max": -22.027,
+     "mean": -29.252
+    },
+    "snr_db": {
+     "n": 32,
+     "median": -0.62,
+     "p10": -6.457,
+     "p90": 2.102,
+     "min": -6.631,
+     "max": 2.668,
+     "mean": -1.895
+    },
+    "snr_noise_only_db": {
+     "n": 32,
+     "median": 0.002,
+     "p10": -5.592,
+     "p90": 3.644,
+     "min": -5.74,
+     "max": 4.54,
+     "mean": -0.912
+    },
+    "nonowner_level_db": {
+     "n": 32,
+     "median": -27.942,
+     "p10": -34.2,
+     "p90": -17.63,
+     "min": -38.818,
+     "max": -16.077,
+     "mean": -27.357
+    },
+    "noise_only_level_db": {
+     "n": 32,
+     "median": -28.425,
+     "p10": -35.655,
+     "p90": -18.502,
+     "min": -39.315,
+     "max": -16.6,
+     "mean": -28.34
+    },
+    "interf_level_db": {
+     "n": 30,
+     "median": -34.782,
+     "p10": -45.14,
+     "p90": -25.183,
+     "min": -48.38,
+     "max": -24.465,
+     "mean": -34.937
+    },
+    "measured_snr_db": {
+     "n": 32,
+     "median": 0.017,
+     "p10": -5.434,
+     "p90": 3.134,
+     "min": -5.808,
+     "max": 4.085,
+     "mean": -0.985
+    },
+    "measured_snr_all_db": {
+     "n": 32,
+     "median": -0.27,
+     "p10": -5.716,
+     "p90": 3.108,
+     "min": -6.097,
+     "max": 4.085,
+     "mean": -1.182
+    },
+    "measured_sir_db": {
+     "n": 30,
+     "median": 3.13,
+     "p10": -3.247,
+     "p90": 8.646,
+     "min": -5.796,
+     "max": 9.193,
+     "mean": 2.383
+    },
+    "measured_owner_level_db": {
+     "n": 32,
+     "median": -27.85,
+     "p10": -38.893,
+     "p90": -23.218,
+     "min": -40.14,
+     "max": -22.24,
+     "mean": -29.522
+    },
+    "nominal_snr_db": {
+     "n": 32,
+     "median": 0.298,
+     "p10": -5.423,
+     "p90": 3.67,
+     "min": -5.458,
+     "max": 4.539,
+     "mean": -0.715
+    },
+    "t60_s": {
+     "n": 32,
+     "median": 0.357,
+     "p10": 0.328,
+     "p90": 0.385,
+     "min": 0.328,
+     "max": 0.385,
+     "mean": 0.357
+    },
+    "drr_db": {
+     "n": 32,
+     "median": -1.925,
+     "p10": -4.107,
+     "p90": 2.212,
+     "min": -5.15,
+     "max": 2.4,
+     "mean": -1.381
+    },
+    "speech_kind": {
+     "librispeech": {
+      "n": 28,
+      "share": 0.875
+     },
+     "commons-zh": {
+      "n": 4,
+      "share": 0.125
+     }
+    },
+    "lang": {
+     "en": {
+      "n": 28,
+      "share": 0.875
+     },
+     "zh": {
+      "n": 4,
+      "share": 0.125
+     }
+    },
+    "rir_dataset": {
+     "mit": {
+      "n": 32,
+      "share": 1.0
+     }
+    },
+    "rir_kind": {
+     "rir": {
+      "n": 32,
+      "share": 1.0
+     }
+    },
+    "sound_groups": {
+     "speech": {
+      "n": 44,
+      "share": 0.3729
+     },
+     "event": {
+      "n": 42,
+      "share": 0.3559
+     },
+     "bed": {
+      "n": 32,
+      "share": 0.2712
+     }
+    },
+    "sound_cls": {
+     "bed-cabin": {
+      "n": 32,
+      "share": 0.2712
+     },
+     "talker": {
+      "n": 30,
+      "share": 0.2542
+     },
+     "trolley": {
+      "n": 16,
+      "share": 0.1356
+     },
+     "pa-chime": {
+      "n": 14,
+      "share": 0.1186
+     },
+     "announce": {
+      "n": 14,
+      "share": 0.1186
+     },
+     "cough": {
+      "n": 8,
+      "share": 0.0678
+     },
+     "dishes": {
+      "n": 4,
+      "share": 0.0339
+     }
+    },
+    "sound_src": {
+     "synth": {
+      "n": 46,
+      "share": 0.3898
+     },
+     "librispeech": {
+      "n": 44,
+      "share": 0.3729
+     },
+     "events": {
+      "n": 28,
+      "share": 0.2373
+     }
+    },
+    "n_sounds": {
+     "n": 32,
+     "median": 4.0,
+     "p10": 2.0,
+     "p90": 5.0,
+     "min": 1.0,
+     "max": 6.0,
+     "mean": 3.688
+    },
+    "interf_speech": {
+     "n": 30,
+     "share": 0.938
+    },
+    "additive": {
+     "n": 32,
+     "share": 1.0,
+     "resid_max_of_additive": 1.1920928955078125e-07,
+     "resid_max": 1.1920928955078125e-07
+    },
+    "chain_vpio_db": {
+     "0.0": {
+      "n": 32,
+      "share": 1.0
+     }
+    },
+    "chain_clip_drive_notnull": {
+     "n": 0,
+     "share": 0.0
+    },
+    "chain_floor_clamped": {
+     "n": 0,
+     "share": 0.0
+    },
+    "mic_mode": {
+     "unknown": {
+      "n": 16,
+      "share": 0.5
+     },
+     "standard": {
+      "n": 16,
+      "share": 0.5
+     }
+    },
+    "scene_share": {
+     "rail-air-cabin": {
+      "n": 32,
+      "share": 1.0
+     }
+    },
+    "device_share": {
+     "external-mic": {
+      "n": 16,
+      "share": 0.5
+     },
+     "mba-builtin": {
+      "n": 16,
+      "share": 0.5
+     }
+    }
+   },
+   "评测·canteen": {
+    "n_clips": 32,
+    "speech_level_db": {
+     "n": 32,
+     "median": -31.221,
+     "p10": -37.664,
+     "p90": -22.854,
+     "min": -40.0,
+     "max": -20.599,
+     "mean": -31.355
+    },
+    "snr_db": {
+     "n": 32,
+     "median": 0.034,
+     "p10": -5.519,
+     "p90": 2.746,
+     "min": -5.719,
+     "max": 4.006,
+     "mean": -0.638
+    },
+    "snr_noise_only_db": {
+     "n": 32,
+     "median": 0.899,
+     "p10": -4.411,
+     "p90": 3.831,
+     "min": -4.951,
+     "max": 4.432,
+     "mean": 0.191
+    },
+    "nonowner_level_db": {
+     "n": 32,
+     "median": -30.726,
+     "p10": -39.075,
+     "p90": -25.111,
+     "min": -40.032,
+     "max": -21.874,
+     "mean": -30.717
+    },
+    "noise_only_level_db": {
+     "n": 32,
+     "median": -31.026,
+     "p10": -39.075,
+     "p90": -25.211,
+     "min": -40.822,
+     "max": -21.874,
+     "mean": -31.546
+    },
+    "interf_level_db": {
+     "n": 22,
+     "median": -37.19,
+     "p10": -41.767,
+     "p90": -32.159,
+     "min": -48.013,
+     "max": -31.281,
+     "mean": -37.193
+    },
+    "measured_snr_db": {
+     "n": 32,
+     "median": 0.548,
+     "p10": -4.535,
+     "p90": 3.988,
+     "min": -5.034,
+     "max": 4.412,
+     "mean": 0.003
+    },
+    "measured_snr_all_db": {
+     "n": 32,
+     "median": 0.534,
+     "p10": -4.573,
+     "p90": 3.702,
+     "min": -5.137,
+     "max": 4.317,
+     "mean": -0.112
+    },
+    "measured_sir_db": {
+     "n": 22,
+     "median": 1.653,
+     "p10": -2.629,
+     "p90": 7.856,
+     "min": -3.09,
+     "max": 9.748,
+     "mean": 2.136
+    },
+    "measured_owner_level_db": {
+     "n": 32,
+     "median": -31.355,
+     "p10": -37.931,
+     "p90": -22.957,
+     "min": -40.46,
+     "max": -21.07,
+     "mean": -31.658
+    },
+    "nominal_snr_db": {
+     "n": 32,
+     "median": 0.899,
+     "p10": -4.373,
+     "p90": 4.094,
+     "min": -4.841,
+     "max": 4.527,
+     "mean": 0.306
+    },
+    "t60_s": {
+     "n": 32,
+     "median": 0.768,
+     "p10": 0.402,
+     "p90": 1.28,
+     "min": 0.402,
+     "max": 1.292,
+     "mean": 0.748
+    },
+    "drr_db": {
+     "n": 32,
+     "median": 15.13,
+     "p10": 0.328,
+     "p90": 26.561,
+     "min": -3.18,
+     "max": 28.04,
+     "mean": 15.371
+    },
+    "speech_kind": {
+     "librispeech": {
+      "n": 28,
+      "share": 0.875
+     },
+     "commons-zh": {
+      "n": 4,
+      "share": 0.125
+     }
+    },
+    "lang": {
+     "en": {
+      "n": 28,
+      "share": 0.875
+     },
+     "zh": {
+      "n": 4,
+      "share": 0.125
+     }
+    },
+    "rir_dataset": {
+     "mit": {
+      "n": 32,
+      "share": 1.0
+     }
+    },
+    "rir_kind": {
+     "rir": {
+      "n": 32,
+      "share": 1.0
+     }
+    },
+    "sound_groups": {
+     "speech": {
+      "n": 48,
+      "share": 0.4211
+     },
+     "event": {
+      "n": 34,
+      "share": 0.2982
+     },
+     "bed": {
+      "n": 32,
+      "share": 0.2807
+     }
+    },
+    "sound_cls": {
+     "dishes": {
+      "n": 28,
+      "share": 0.2456
+     },
+     "babble": {
+      "n": 26,
+      "share": 0.2281
+     },
+     "talker": {
+      "n": 22,
+      "share": 0.193
+     },
+     "bed-restaurant": {
+      "n": 20,
+      "share": 0.1754
+     },
+     "bed-cafeteria": {
+      "n": 12,
+      "share": 0.1053
+     },
+     "laugh": {
+      "n": 6,
+      "share": 0.0526
+     }
+    },
+    "sound_src": {
+     "events": {
+      "n": 34,
+      "share": 0.2982
+     },
+     "babble": {
+      "n": 26,
+      "share": 0.2281
+     },
+     "librispeech": {
+      "n": 22,
+      "share": 0.193
+     },
+     "PRESTO": {
+      "n": 20,
+      "share": 0.1754
+     },
+     "PCAFETER": {
+      "n": 12,
+      "share": 0.1053
+     }
+    },
+    "n_sounds": {
+     "n": 32,
+     "median": 3.5,
+     "p10": 3.0,
+     "p90": 4.9,
+     "min": 2.0,
+     "max": 5.0,
+     "mean": 3.562
+    },
+    "interf_speech": {
+     "n": 22,
+     "share": 0.688
+    },
+    "additive": {
+     "n": 32,
+     "share": 1.0,
+     "resid_max_of_additive": 5.960464477539063e-08,
+     "resid_max": 5.960464477539063e-08
+    },
+    "chain_vpio_db": {
+     "0.0": {
+      "n": 32,
+      "share": 1.0
+     }
+    },
+    "chain_clip_drive_notnull": {
+     "n": 0,
+     "share": 0.0
+    },
+    "chain_floor_clamped": {
+     "n": 0,
+     "share": 0.0
+    },
+    "mic_mode": {
+     "unknown": {
+      "n": 16,
+      "share": 0.5
+     },
+     "standard": {
+      "n": 16,
+      "share": 0.5
+     }
+    },
+    "scene_share": {
+     "canteen": {
+      "n": 32,
+      "share": 1.0
+     }
+    },
+    "device_share": {
+     "external-mic": {
+      "n": 16,
+      "share": 0.5
+     },
+     "mba-builtin": {
+      "n": 16,
+      "share": 0.5
+     }
+    }
+   },
+   "评测·meeting-room": {
+    "n_clips": 32,
+    "speech_level_db": {
+     "n": 32,
+     "median": -29.63,
+     "p10": -37.155,
+     "p90": -23.043,
+     "min": -37.645,
+     "max": -19.939,
+     "mean": -29.584
+    },
+    "snr_db": {
+     "n": 32,
+     "median": 9.699,
+     "p10": 5.21,
+     "p90": 17.345,
+     "min": 2.635,
+     "max": 18.359,
+     "mean": 10.753
+    },
+    "snr_noise_only_db": {
+     "n": 32,
+     "median": 9.699,
+     "p10": 5.21,
+     "p90": 17.345,
+     "min": 2.635,
+     "max": 18.359,
+     "mean": 10.753
+    },
+    "nonowner_level_db": {
+     "n": 32,
+     "median": -40.978,
+     "p10": -47.661,
+     "p90": -31.318,
+     "min": -55.142,
+     "max": -22.574,
+     "mean": -40.337
+    },
+    "noise_only_level_db": {
+     "n": 32,
+     "median": -40.978,
+     "p10": -47.661,
+     "p90": -31.318,
+     "min": -55.142,
+     "max": -22.574,
+     "mean": -40.337
+    },
+    "interf_level_db": {
+     "n": 0
+    },
+    "measured_snr_db": {
+     "n": 32,
+     "median": 17.391,
+     "p10": 9.015,
+     "p90": 21.143,
+     "min": 8.848,
+     "max": 24.349,
+     "mean": 15.972
+    },
+    "measured_snr_all_db": {
+     "n": 32,
+     "median": 9.685,
+     "p10": 5.241,
+     "p90": 17.176,
+     "min": 2.629,
+     "max": 18.249,
+     "mean": 10.733
+    },
+    "measured_sir_db": {
+     "n": 0
+    },
+    "measured_owner_level_db": {
+     "n": 32,
+     "median": -29.56,
+     "p10": -37.172,
+     "p90": -22.969,
+     "min": -37.83,
+     "max": -19.94,
+     "mean": -29.604
+    },
+    "nominal_snr_db": {
+     "n": 32,
+     "median": 17.474,
+     "p10": 9.001,
+     "p90": 21.175,
+     "min": 8.818,
+     "max": 24.208,
+     "mean": 15.994
+    },
+    "t60_s": {
+     "n": 32,
+     "median": 0.463,
+     "p10": 0.236,
+     "p90": 1.447,
+     "min": 0.215,
+     "max": 1.447,
+     "mean": 0.627
+    },
+    "drr_db": {
+     "n": 32,
+     "median": 12.24,
+     "p10": 8.359,
+     "p90": 16.953,
+     "min": 6.08,
+     "max": 17.46,
+     "mean": 11.926
+    },
+    "speech_kind": {
+     "librispeech": {
+      "n": 28,
+      "share": 0.875
+     },
+     "commons-zh": {
+      "n": 4,
+      "share": 0.125
+     }
+    },
+    "lang": {
+     "en": {
+      "n": 28,
+      "share": 0.875
+     },
+     "zh": {
+      "n": 4,
+      "share": 0.125
+     }
+    },
+    "rir_dataset": {
+     "mit": {
+      "n": 16,
+      "share": 0.5
+     },
+     "ace": {
+      "n": 16,
+      "share": 0.5
+     }
+    },
+    "rir_kind": {
+     "rir": {
+      "n": 32,
+      "share": 1.0
+     }
+    },
+    "sound_groups": {
+     "event": {
+      "n": 52,
+      "share": 0.4561
+     },
+     "bed": {
+      "n": 32,
+      "share": 0.2807
+     },
+     "pattern": {
+      "n": 30,
+      "share": 0.2632
+     }
+    },
+    "sound_cls": {
+     "hvac": {
+      "n": 30,
+      "share": 0.2632
+     },
+     "bed-room": {
+      "n": 16,
+      "share": 0.1404
+     },
+     "chair": {
+      "n": 16,
+      "share": 0.1404
+     },
+     "bed-ace": {
+      "n": 16,
+      "share": 0.1404
+     },
+     "laugh": {
+      "n": 14,
+      "share": 0.1228
+     },
+     "door": {
+      "n": 12,
+      "share": 0.1053
+     },
+     "cough": {
+      "n": 6,
+      "share": 0.0526
+     },
+     "keyboard": {
+      "n": 4,
+      "share": 0.0351
+     }
+    },
+    "sound_src": {
+     "events": {
+      "n": 52,
+      "share": 0.4561
+     },
+     "synth": {
+      "n": 46,
+      "share": 0.4035
+     },
+     "ace-noise": {
+      "n": 16,
+      "share": 0.1404
+     }
+    },
+    "n_sounds": {
+     "n": 32,
+     "median": 3.0,
+     "p10": 3.0,
+     "p90": 4.9,
+     "min": 2.0,
+     "max": 6.0,
+     "mean": 3.562
+    },
+    "interf_speech": {
+     "n": 0,
+     "share": 0.0
+    },
+    "additive": {
+     "n": 32,
+     "share": 1.0,
+     "resid_max_of_additive": 5.960464477539063e-08,
+     "resid_max": 5.960464477539063e-08
+    },
+    "chain_vpio_db": {
+     "0.0": {
+      "n": 32,
+      "share": 1.0
+     }
+    },
+    "chain_clip_drive_notnull": {
+     "n": 0,
+     "share": 0.0
+    },
+    "chain_floor_clamped": {
+     "n": 0,
+     "share": 0.0
+    },
+    "mic_mode": {
+     "unknown": {
+      "n": 16,
+      "share": 0.5
+     },
+     "standard": {
+      "n": 16,
+      "share": 0.5
+     }
+    },
+    "scene_share": {
+     "meeting-room": {
+      "n": 32,
+      "share": 1.0
+     }
+    },
+    "device_share": {
+     "external-mic": {
+      "n": 16,
+      "share": 0.5
+     },
+     "mba-builtin": {
+      "n": 16,
+      "share": 0.5
+     }
+    }
+   },
+   "评测·transit-hub": {
+    "n_clips": 32,
+    "speech_level_db": {
+     "n": 32,
+     "median": -26.251,
+     "p10": -33.937,
+     "p90": -23.6,
+     "min": -33.945,
+     "max": -19.861,
+     "mean": -27.95
+    },
+    "snr_db": {
+     "n": 32,
+     "median": 2.992,
+     "p10": -3.237,
+     "p90": 5.834,
+     "min": -3.556,
+     "max": 6.877,
+     "mean": 2.13
+    },
+    "snr_noise_only_db": {
+     "n": 32,
+     "median": 3.153,
+     "p10": -2.086,
+     "p90": 6.943,
+     "min": -2.646,
+     "max": 7.138,
+     "mean": 2.819
+    },
+    "nonowner_level_db": {
+     "n": 32,
+     "median": -29.747,
+     "p10": -38.709,
+     "p90": -23.178,
+     "min": -38.964,
+     "max": -21.051,
+     "mean": -30.081
+    },
+    "noise_only_level_db": {
+     "n": 32,
+     "median": -30.13,
+     "p10": -39.898,
+     "p90": -24.236,
+     "min": -40.315,
+     "max": -21.961,
+     "mean": -30.769
+    },
+    "interf_level_db": {
+     "n": 24,
+     "median": -37.928,
+     "p10": -44.83,
+     "p90": -29.633,
+     "min": -48.008,
+     "max": -28.343,
+     "mean": -37.483
+    },
+    "measured_snr_db": {
+     "n": 32,
+     "median": 2.891,
+     "p10": -1.257,
+     "p90": 8.456,
+     "min": -1.673,
+     "max": 8.806,
+     "mean": 3.594
+    },
+    "measured_snr_all_db": {
+     "n": 32,
+     "median": 2.714,
+     "p10": -2.413,
+     "p90": 6.696,
+     "min": -2.866,
+     "max": 7.038,
+     "mean": 2.539
+    },
+    "measured_sir_db": {
+     "n": 24,
+     "median": 4.559,
+     "p10": -1.235,
+     "p90": 9.235,
+     "min": -1.396,
+     "max": 10.409,
+     "mean": 4.335
+    },
+    "measured_owner_level_db": {
+     "n": 32,
+     "median": -26.505,
+     "p10": -34.192,
+     "p90": -23.744,
+     "min": -34.36,
+     "max": -20.0,
+     "mean": -28.23
+    },
+    "nominal_snr_db": {
+     "n": 32,
+     "median": 3.267,
+     "p10": -1.013,
+     "p90": 8.703,
+     "min": -1.404,
+     "max": 9.027,
+     "mean": 3.873
+    },
+    "t60_s": {
+     "n": 32,
+     "median": 0.952,
+     "p10": 0.635,
+     "p90": 1.969,
+     "min": 0.536,
+     "max": 1.969,
+     "mean": 1.176
+    },
+    "drr_db": {
+     "n": 32,
+     "median": 17.995,
+     "p10": 12.995,
+     "p90": 22.562,
+     "min": -1.42,
+     "max": 23.51,
+     "mean": 16.69
+    },
+    "speech_kind": {
+     "librispeech": {
+      "n": 28,
+      "share": 0.875
+     },
+     "commons-zh": {
+      "n": 4,
+      "share": 0.125
+     }
+    },
+    "lang": {
+     "en": {
+      "n": 28,
+      "share": 0.875
+     },
+     "zh": {
+      "n": 4,
+      "share": 0.125
+     }
+    },
+    "rir_dataset": {
+     "mit": {
+      "n": 22,
+      "share": 0.6875
+     },
+     "ace": {
+      "n": 10,
+      "share": 0.3125
+     }
+    },
+    "rir_kind": {
+     "rir": {
+      "n": 32,
+      "share": 1.0
+     }
+    },
+    "sound_groups": {
+     "event": {
+      "n": 50,
+      "share": 0.3906
+     },
+     "speech": {
+      "n": 46,
+      "share": 0.3594
+     },
+     "bed": {
+      "n": 32,
+      "share": 0.25
+     }
+    },
+    "sound_cls": {
+     "bed-station": {
+      "n": 22,
+      "share": 0.1719
+     },
+     "pa-chime": {
+      "n": 18,
+      "share": 0.1406
+     },
+     "announce": {
+      "n": 18,
+      "share": 0.1406
+     },
+     "luggage": {
+      "n": 18,
+      "share": 0.1406
+     },
+     "babble": {
+      "n": 18,
+      "share": 0.1406
+     },
+     "footsteps": {
+      "n": 14,
+      "share": 0.1094
+     },
+     "bed-ace": {
+      "n": 10,
+      "share": 0.0781
+     },
+     "talker": {
+      "n": 10,
+      "share": 0.0781
+     }
+    },
+    "sound_src": {
+     "events": {
+      "n": 32,
+      "share": 0.25
+     },
+     "librispeech": {
+      "n": 28,
+      "share": 0.2188
+     },
+     "PSTATION": {
+      "n": 22,
+      "share": 0.1719
+     },
+     "synth": {
+      "n": 18,
+      "share": 0.1406
+     },
+     "babble": {
+      "n": 18,
+      "share": 0.1406
+     },
+     "ace-noise": {
+      "n": 10,
+      "share": 0.0781
+     }
+    },
+    "n_sounds": {
+     "n": 32,
+     "median": 4.0,
+     "p10": 2.0,
+     "p90": 6.0,
+     "min": 1.0,
+     "max": 6.0,
+     "mean": 4.0
+    },
+    "interf_speech": {
+     "n": 24,
+     "share": 0.75
+    },
+    "additive": {
+     "n": 32,
+     "share": 1.0,
+     "resid_max_of_additive": 5.960464477539063e-08,
+     "resid_max": 5.960464477539063e-08
+    },
+    "chain_vpio_db": {
+     "0.0": {
+      "n": 32,
+      "share": 1.0
+     }
+    },
+    "chain_clip_drive_notnull": {
+     "n": 0,
+     "share": 0.0
+    },
+    "chain_floor_clamped": {
+     "n": 0,
+     "share": 0.0
+    },
+    "mic_mode": {
+     "unknown": {
+      "n": 16,
+      "share": 0.5
+     },
+     "standard": {
+      "n": 16,
+      "share": 0.5
+     }
+    },
+    "scene_share": {
+     "transit-hub": {
+      "n": 32,
+      "share": 1.0
+     }
+    },
+    "device_share": {
+     "external-mic": {
+      "n": 16,
+      "share": 0.5
+     },
+     "mba-builtin": {
+      "n": 16,
+      "share": 0.5
+     }
+    }
+   },
+   "评测·4 个目标场景": {
+    "n_clips": 128,
+    "speech_level_db": {
+     "n": 128,
+     "median": -29.097,
+     "p10": -37.204,
+     "p90": -22.873,
+     "min": -40.0,
+     "max": -19.861,
+     "mean": -29.535
+    },
+    "snr_db": {
+     "n": 128,
+     "median": 2.038,
+     "p10": -5.676,
+     "p90": 11.262,
+     "min": -6.631,
+     "max": 18.359,
+     "mean": 2.587
+    },
+    "snr_noise_only_db": {
+     "n": 128,
+     "median": 2.692,
+     "p10": -4.162,
+     "p90": 11.262,
+     "min": -5.74,
+     "max": 18.359,
+     "mean": 3.213
+    },
+    "nonowner_level_db": {
+     "n": 128,
+     "median": -31.235,
+     "p10": -42.789,
+     "p90": -22.972,
+     "min": -55.142,
+     "max": -16.077,
+     "mean": -32.123
+    },
+    "noise_only_level_db": {
+     "n": 128,
+     "median": -32.251,
+     "p10": -42.789,
+     "p90": -24.125,
+     "min": -55.142,
+     "max": -16.6,
+     "mean": -32.748
+    },
+    "interf_level_db": {
+     "n": 76,
+     "median": -37.406,
+     "p10": -44.998,
+     "p90": -28.161,
+     "min": -48.38,
+     "max": -24.465,
+     "mean": -36.394
+    },
+    "measured_snr_db": {
+     "n": 128,
+     "median": 2.752,
+     "p10": -4.092,
+     "p90": 18.48,
+     "min": -5.808,
+     "max": 24.349,
+     "mean": 4.646
+    },
+    "measured_snr_all_db": {
+     "n": 128,
+     "median": 2.495,
+     "p10": -4.293,
+     "p90": 10.953,
+     "min": -6.097,
+     "max": 18.249,
+     "mean": 2.995
+    },
+    "measured_sir_db": {
+     "n": 76,
+     "median": 2.814,
+     "p10": -2.465,
+     "p90": 9.075,
+     "min": -5.796,
+     "max": 10.409,
+     "mean": 2.928
+    },
+    "measured_owner_level_db": {
+     "n": 128,
+     "median": -29.34,
+     "p10": -37.223,
+     "p90": -23.03,
+     "min": -40.46,
+     "max": -19.94,
+     "mean": -29.753
+    },
+    "nominal_snr_db": {
+     "n": 128,
+     "median": 3.133,
+     "p10": -3.96,
+     "p90": 18.536,
+     "min": -5.458,
+     "max": 24.208,
+     "mean": 4.864
+    },
+    "t60_s": {
+     "n": 128,
+     "median": 0.464,
+     "p10": 0.328,
+     "p90": 1.447,
+     "min": 0.215,
+     "max": 1.969,
+     "mean": 0.727
+    },
+    "drr_db": {
+     "n": 128,
+     "median": 12.91,
+     "p10": -2.48,
+     "p90": 21.68,
+     "min": -5.15,
+     "max": 28.04,
+     "mean": 10.651
+    },
+    "speech_kind": {
+     "librispeech": {
+      "n": 112,
+      "share": 0.875
+     },
+     "commons-zh": {
+      "n": 16,
+      "share": 0.125
+     }
+    },
+    "lang": {
+     "en": {
+      "n": 112,
+      "share": 0.875
+     },
+     "zh": {
+      "n": 16,
+      "share": 0.125
+     }
+    },
+    "rir_dataset": {
+     "mit": {
+      "n": 102,
+      "share": 0.7969
+     },
+     "ace": {
+      "n": 26,
+      "share": 0.2031
+     }
+    },
+    "rir_kind": {
+     "rir": {
+      "n": 128,
+      "share": 1.0
+     }
+    },
+    "sound_groups": {
+     "event": {
+      "n": 178,
+      "share": 0.3755
+     },
+     "speech": {
+      "n": 138,
+      "share": 0.2911
+     },
+     "bed": {
+      "n": 128,
+      "share": 0.27
+     },
+     "pattern": {
+      "n": 30,
+      "share": 0.0633
+     }
+    },
+    "sound_cls": {
+     "talker": {
+      "n": 62,
+      "share": 0.1308
+     },
+     "babble": {
+      "n": 44,
+      "share": 0.0928
+     },
+     "dishes": {
+      "n": 32,
+      "share": 0.0675
+     },
+     "bed-cabin": {
+      "n": 32,
+      "share": 0.0675
+     },
+     "pa-chime": {
+      "n": 32,
+      "share": 0.0675
+     },
+     "announce": {
+      "n": 32,
+      "share": 0.0675
+     },
+     "hvac": {
+      "n": 30,
+      "share": 0.0633
+     },
+     "bed-ace": {
+      "n": 26,
+      "share": 0.0549
+     },
+     "bed-station": {
+      "n": 22,
+      "share": 0.0464
+     },
+     "bed-restaurant": {
+      "n": 20,
+      "share": 0.0422
+     },
+     "laugh": {
+      "n": 20,
+      "share": 0.0422
+     },
+     "luggage": {
+      "n": 18,
+      "share": 0.038
+     },
+     "bed-room": {
+      "n": 16,
+      "share": 0.0338
+     },
+     "chair": {
+      "n": 16,
+      "share": 0.0338
+     },
+     "trolley": {
+      "n": 16,
+      "share": 0.0338
+     },
+     "cough": {
+      "n": 14,
+      "share": 0.0295
+     },
+     "footsteps": {
+      "n": 14,
+      "share": 0.0295
+     },
+     "bed-cafeteria": {
+      "n": 12,
+      "share": 0.0253
+     },
+     "door": {
+      "n": 12,
+      "share": 0.0253
+     },
+     "keyboard": {
+      "n": 4,
+      "share": 0.0084
+     }
+    },
+    "sound_src": {
+     "events": {
+      "n": 146,
+      "share": 0.308
+     },
+     "synth": {
+      "n": 110,
+      "share": 0.2321
+     },
+     "librispeech": {
+      "n": 94,
+      "share": 0.1983
+     },
+     "babble": {
+      "n": 44,
+      "share": 0.0928
+     },
+     "ace-noise": {
+      "n": 26,
+      "share": 0.0549
+     },
+     "PSTATION": {
+      "n": 22,
+      "share": 0.0464
+     },
+     "PRESTO": {
+      "n": 20,
+      "share": 0.0422
+     },
+     "PCAFETER": {
+      "n": 12,
+      "share": 0.0253
+     }
+    },
+    "n_sounds": {
+     "n": 128,
+     "median": 4.0,
+     "p10": 2.0,
+     "p90": 5.0,
+     "min": 1.0,
+     "max": 6.0,
+     "mean": 3.703
+    },
+    "interf_speech": {
+     "n": 76,
+     "share": 0.594
+    },
+    "additive": {
+     "n": 128,
+     "share": 1.0,
+     "resid_max_of_additive": 1.1920928955078125e-07,
+     "resid_max": 1.1920928955078125e-07
+    },
+    "chain_vpio_db": {
+     "0.0": {
+      "n": 128,
+      "share": 1.0
+     }
+    },
+    "chain_clip_drive_notnull": {
+     "n": 0,
+     "share": 0.0
+    },
+    "chain_floor_clamped": {
+     "n": 0,
+     "share": 0.0
+    },
+    "mic_mode": {
+     "unknown": {
+      "n": 64,
+      "share": 0.5
+     },
+     "standard": {
+      "n": 64,
+      "share": 0.5
+     }
+    },
+    "scene_share": {
+     "canteen": {
+      "n": 32,
+      "share": 0.25
+     },
+     "meeting-room": {
+      "n": 32,
+      "share": 0.25
+     },
+     "rail-air-cabin": {
+      "n": 32,
+      "share": 0.25
+     },
+     "transit-hub": {
+      "n": 32,
+      "share": 0.25
+     }
+    },
+    "device_share": {
+     "external-mic": {
+      "n": 64,
+      "share": 0.5
+     },
+     "mba-builtin": {
+      "n": 64,
+      "share": 0.5
+     }
+    }
+   }
+  }
+ },
+ "gaps": [
+  {
+   "scalar": "SNR（只算非语音噪声，与训练侧噪声池同口径）",
+   "train": {
+    "n": 20000,
+    "median": 4.84,
+    "p10": -3.19,
+    "p90": 12.94,
+    "min": -9.97,
+    "max": 15.0,
+    "mean": 4.846
+   },
+   "eval_median": 5.244,
+   "delta_median": 0.404,
+   "eval_n": 480,
+   "outside_p10p90": {
+    "n": 480,
+    "outside": 147,
+    "share": 0.306
+   },
+   "outside_minmax": {
+    "n": 480,
+    "outside": 82,
+    "share": 0.171
+   }
+  },
+  {
+   "scalar": "SNR（全部非主人声，含旁人语音）",
+   "train": {
+    "n": 20000,
+    "median": 4.84,
+    "p10": -3.19,
+    "p90": 12.94,
+    "min": -9.97,
+    "max": 15.0,
+    "mean": 4.846
+   },
+   "eval_median": 4.482,
+   "delta_median": -0.358,
+   "eval_n": 480,
+   "outside_p10p90": {
+    "n": 480,
+    "outside": 144,
+    "share": 0.3
+   },
+   "outside_minmax": {
+    "n": 480,
+    "outside": 70,
+    "share": 0.146
+   }
+  },
+  {
+   "scalar": "人声电平（dBFS）",
+   "train": {
+    "n": 20000,
+    "median": -27.91,
+    "p10": -40.721,
+    "p90": -15.09,
+    "min": -60.0,
+    "max": -10.0,
+    "mean": -28.052
+   },
+   "eval_median": -28.743,
+   "delta_median": -0.833,
+   "eval_n": 480,
+   "outside_p10p90": {
+    "n": 480,
+    "outside": 0,
+    "share": 0.0
+   },
+   "outside_minmax": {
+    "n": 480,
+    "outside": 0,
+    "share": 0.0
+   }
+  },
+  {
+   "scalar": "噪声电平（dBFS，只算非语音）",
+   "train": {
+    "n": 20000,
+    "median": -32.835,
+    "p10": -47.541,
+    "p90": -18.34,
+    "min": -71.63,
+    "max": -1.93,
+    "mean": -32.898
+   },
+   "eval_median": -34.376,
+   "delta_median": -1.541,
+   "eval_n": 480,
+   "outside_p10p90": {
+    "n": 480,
+    "outside": 77,
+    "share": 0.16
+   },
+   "outside_minmax": {
+    "n": 480,
+    "outside": 0,
+    "share": 0.0
+   }
+  },
+  {
+   "scalar": "非主人声总电平（dBFS）",
+   "train": {
+    "n": 20000,
+    "median": -32.835,
+    "p10": -47.541,
+    "p90": -18.34,
+    "min": -71.63,
+    "max": -1.93,
+    "mean": -32.898
+   },
+   "eval_median": -33.116,
+   "delta_median": -0.281,
+   "eval_n": 480,
+   "outside_p10p90": {
+    "n": 480,
+    "outside": 69,
+    "share": 0.144
+   },
+   "outside_minmax": {
+    "n": 480,
+    "outside": 0,
+    "share": 0.0
+   }
+  }
+ ],
+ "crosscheck": {
+  "mine_all_minus_measured_snr": {
+   "n": 480,
+   "median": -1.463,
+   "p10": -8.806,
+   "p90": 0.208,
+   "min": -17.351,
+   "max": 1.071,
+   "mean": -3.061
+  },
+  "mine_all_minus_measured_snr_all": {
+   "n": 480,
+   "median": -0.172,
+   "p10": -2.539,
+   "p90": 0.415,
+   "min": -7.499,
+   "max": 1.071,
+   "mean": -0.78
+  },
+  "mine_noiseonly_minus_measured_snr_all": {
+   "n": 480,
+   "median": 0.257,
+   "p10": -0.035,
+   "p90": 0.597,
+   "min": -0.414,
+   "max": 1.084,
+   "mean": 0.266
+  },
+  "gated_minus_p56_owner_level": {
+   "n": 480,
+   "median": 0.257,
+   "p10": -0.037,
+   "p90": 0.6,
+   "min": -0.416,
+   "max": 1.08,
+   "mean": 0.266
+  },
+  "snr_offset_vs_train_median": 0.404
+ },
+ "figures": [
+  "fig_snr.svg",
+  "fig_speech_level.svg",
+  "fig_noise_level.svg",
+  "fig_scene_share.svg"
+ ]
+}

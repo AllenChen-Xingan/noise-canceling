@@ -41,6 +41,7 @@
 | 030 | 2026-11-06 | [exp021 混回重测结论 + 检查表脚本](030_exp021-mixretest-codex.md)（`findings-mixretest-20261106.md` · `checklist.py`，codex gpt-6-astra，中途评审 2 轮，第 2 轮无 P0/P1 即停） | 采纳 8 / 提出 8（P1×2 P2×6；无 issue） |
 | 205 | 2026-11-26 | [exp025 第四批训练数据（traindata）](../experiments/exp025-gtcrn-train/data/reviews/205_batch4-codex.md)（PR Closes #205，codex gpt-6-astra，3 轮；剩下的 P1 是 Room112 同一条重提 3 次，已由大总管裁决后停） | 采纳 9 / 提出 13（P1×5 P2×8；驳回 1；延期 → #221 #222） |
 | 221 | 2026-11-26 | [exp025 第五批训练数据（traindata）](../experiments/exp025-gtcrn-train/data/reviews/221_batch5-codex.md)（PR Closes #221，codex gpt-6-astra，2 轮；连续两轮无 P0/P1 停） | 采纳 4 / 提出 6（P2×6；延期 → #226） |
+| 244 | 2026-12-01 | [exp026 训练数据与评测集分布对比（traindata）](../experiments/exp026-train-diagnosis/reviews/244_data-vs-eval-codex.md)（PR Closes #244，codex gpt-6-astra，1 轮，大总管定 1 轮后开 PR） | 采纳 6 / 提出 6（P1×2 P2×4） |
 | 156 | 2026-11-25 | [exp025 训练数据管线（traindata）](../experiments/exp025-gtcrn-train/data/reviews/156_traindata-codex.md)（PR #177，codex gpt-6-astra，4 轮，第 3、4 轮无 P0/P1 即停；另多视角自审 1 轮） | 采纳 20 / 提出 20（P1×5 P2×15；残余 P2 → #174–#176） |
 | 158 | 2026-11-25 | [exp025 云训练机命令行（cloudrun）](../experiments/exp025-gtcrn-train/cloud/reviews/codex-review.md)（PR #172，codex gpt-6-astra，14 轮，第 13、14 轮无 P0/P1 即停；同主题逐轮加层按 P2 记） | 残余 P2 → #163–#167 #169 #171 |
 | 230 | 2026-11-26 | [evalcmp 评测上云执行单](../experiments/exp025-gtcrn-train/eval/reviews/cloud-run-codex.md)（PR #230，codex gpt-6-astra，6 轮，第 5、6 轮无 P0/P1 即停） | P1×10 P2×9：P1 全改，P2 改 8 驳 1；剩余 0 |

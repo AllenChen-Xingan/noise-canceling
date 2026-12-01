@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="760" height="298" viewBox="0 0 760 298" role="img">
+<title>人声电平分位（训练 vs 评测）</title>
+<style>text{font-family:-apple-system,"Segoe UI",Helvetica,Arial,sans-serif;font-size:11px;fill:#222}.ax{stroke:#999;stroke-width:1}.gr{stroke:#e6e6e6;stroke-width:1}.bx{fill:#9ec6e8;stroke:#2b6ca3;stroke-width:1}.md{stroke:#0b2e4a;stroke-width:2}.wh{stroke:#555;stroke-width:1}.lb{fill:#555}.ti{font-size:13px;font-weight:600}.b1{fill:#2b6ca3}.b2{fill:#e0913c}</style>
+<rect x="0" y="0" width="760" height="298" fill="#fff"/>
+<text class="ti" x="170" y="24">人声电平分位（训练 vs 评测）</text>
+<text class="lb" x="170" y="40">n 见每行右侧 · 盒子 = p10–p90 · 竖线 = 中位数 · 须 = min–max</text>
+<line class="gr" x1="188.3" y1="46" x2="188.3" y2="252"/>
+<text class="lb" x="188.3" y="266" text-anchor="middle">-60</text>
+<line class="gr" x1="279.8" y1="46" x2="279.8" y2="252"/>
+<text class="lb" x="279.8" y="266" text-anchor="middle">-50</text>
+<line class="gr" x1="371.3" y1="46" x2="371.3" y2="252"/>
+<text class="lb" x="371.3" y="266" text-anchor="middle">-40</text>
+<line class="gr" x1="462.7" y1="46" x2="462.7" y2="252"/>
+<text class="lb" x="462.7" y="266" text-anchor="middle">-30</text>
+<line class="gr" x1="554.2" y1="46" x2="554.2" y2="252"/>
+<text class="lb" x="554.2" y="266" text-anchor="middle">-20</text>
+<line class="gr" x1="645.7" y1="46" x2="645.7" y2="252"/>
+<text class="lb" x="645.7" y="266" text-anchor="middle">-10</text>
+<line class="ax" x1="170" y1="252" x2="664" y2="252"/>
+<text class="lb" x="664" y="284" text-anchor="end">dBFS</text>
+<text x="160" y="76.0" text-anchor="end">训练侧（抽样）</text>
+<line class="wh" x1="188.3" y1="72.0" x2="645.7" y2="72.0"/>
+<line class="wh" x1="188.3" y1="67.0" x2="188.3" y2="77.0"/>
+<line class="wh" x1="645.7" y1="67.0" x2="645.7" y2="77.0"/>
+<rect class="bx" x="364.7" y="63.0" width="234.5" height="18" rx="2"/>
+<line class="md" x1="481.9" y1="63.0" x2="481.9" y2="81.0"/>
+<text class="lb" x="672" y="76.0">n=20000 · 中位 -27.9</text>
+<text x="160" y="116.0" text-anchor="end">评测·全部</text>
+<line class="wh" x1="371.3" y1="112.0" x2="579.3" y2="112.0"/>
+<line class="wh" x1="371.3" y1="107.0" x2="371.3" y2="117.0"/>
+<line class="wh" x1="579.3" y1="107.0" x2="579.3" y2="117.0"/>
+<rect class="bx" x="402.9" y="103.0" width="124.9" height="18" rx="2"/>
+<line class="md" x1="474.2" y1="103.0" x2="474.2" y2="121.0"/>
+<text class="lb" x="672" y="116.0">n=480 · 中位 -28.7</text>
+<text x="160" y="156.0" text-anchor="end">评测·内置麦克风</text>
+<line class="wh" x1="371.3" y1="152.0" x2="579.3" y2="152.0"/>
+<line class="wh" x1="371.3" y1="147.0" x2="371.3" y2="157.0"/>
+<line class="wh" x1="579.3" y1="147.0" x2="579.3" y2="157.0"/>
+<rect class="bx" x="402.9" y="143.0" width="125.1" height="18" rx="2"/>
+<line class="md" x1="474.2" y1="143.0" x2="474.2" y2="161.0"/>
+<text class="lb" x="672" y="156.0">n=240 · 中位 -28.7</text>
+<text x="160" y="196.0" text-anchor="end">评测·外接麦克风</text>
+<line class="wh" x1="371.3" y1="192.0" x2="577.4" y2="192.0"/>
+<line class="wh" x1="371.3" y1="187.0" x2="371.3" y2="197.0"/>
+<line class="wh" x1="577.4" y1="187.0" x2="577.4" y2="197.0"/>
+<rect class="bx" x="402.9" y="183.0" width="124.3" height="18" rx="2"/>
+<line class="md" x1="474.2" y1="183.0" x2="474.2" y2="201.0"/>
+<text class="lb" x="672" y="196.0">n=240 · 中位 -28.7</text>
+<text x="160" y="236.0" text-anchor="end">评测·4 个目标场景</text>
+<line class="wh" x1="371.3" y1="232.0" x2="555.5" y2="232.0"/>
+<line class="wh" x1="371.3" y1="227.0" x2="371.3" y2="237.0"/>
+<line class="wh" x1="555.5" y1="227.0" x2="555.5" y2="237.0"/>
+<rect class="bx" x="396.8" y="223.0" width="131.1" height="18" rx="2"/>
+<line class="md" x1="471.0" y1="223.0" x2="471.0" y2="241.0"/>
+<text class="lb" x="672" y="236.0">n=128 · 中位 -29.1</text>
+</svg>
