@@ -1,0 +1,81 @@
+"""盲听包：每对恰好 3 个文件 · 文件名不带模型名或片段名 · 答案表不许放进听测目录。"""
+import hashlib
+import json
+
+import numpy as np
+import pytest
+import soundfile as sf
+
+import listen_pack as lpk
+
+CLIPS = ["c1", "c2"]
+MODELS = ["orig", "a_s1"]
+
+
+def _sha(p):
+    return hashlib.sha256(p.read_bytes()).hexdigest()
+
+
+def _src(tmp_path):
+    """level_probe 的输出目录布局：input/<片段>.wav 与 <模型>/<片段>.wav，每个文件内容不同。"""
+    src = tmp_path / "probe"
+    for clip in CLIPS:
+        for sub in [*MODELS, "input"]:
+            d = src / sub
+            d.mkdir(parents=True, exist_ok=True)
+            x = (0.01 if sub == "input" else 0.1) * np.random.default_rng(hash((sub, clip)) % 1000).standard_normal(1600)
+            sf.write(d / f"{clip}.wav", x.astype(np.float32), 16_000, subtype="PCM_16")
+    return src
+
+
+def test_three_files_per_pair_and_no_names(tmp_path):
+    src = _src(tmp_path)
+    listen, key = tmp_path / "listen", tmp_path / "key.json"
+    out = lpk.run(src, CLIPS, MODELS, seed=1, listen_dir=listen, key=key)
+    names = sorted(p.name for p in listen.iterdir())
+    assert names == sorted(f"pair{i}-{s}.wav" for i in (1, 2) for s in ("input", "X", "Y"))
+    for n in names:
+        assert "orig" not in n and "a_s1" not in n
+        assert "c1" not in n and "c2" not in n
+    assert out["pairs"][0]["x"] in MODELS
+
+
+def test_key_maps_x_and_y_by_sha(tmp_path):
+    src = _src(tmp_path)
+    listen, keyp = tmp_path / "listen", tmp_path / "key.json"
+    lpk.run(src, CLIPS, MODELS, seed=7, listen_dir=listen, key=keyp)
+    key = json.loads(keyp.read_text())
+    assert key["seed"] == 7
+    assert key["clips"] == CLIPS
+    for row in key["pairs"]:
+        i, clip = row["pair"], row["clip"]
+        for side, m in (("x", row["x"]), ("y", row["y"])):
+            assert _sha(listen / f"pair{i}-{side.upper()}.wav") == _sha(src / m / f"{clip}.wav")
+        assert _sha(listen / f"pair{i}-input.wav") == _sha(src / "input" / f"{clip}.wav")
+        assert row["files"][f"pair{i}-X.wav"] == _sha(listen / f"pair{i}-X.wav")
+    assert {r["x"] for r in key["pairs"]} | {r["y"] for r in key["pairs"]} <= set(MODELS)
+
+
+def test_order_is_reproducible_and_differs_by_seed(tmp_path):
+    src = _src(tmp_path)
+    a = lpk.run(src, CLIPS, MODELS, seed=1, listen_dir=tmp_path / "l1", key=tmp_path / "k1.json")
+    b = lpk.run(src, CLIPS, MODELS, seed=1, listen_dir=tmp_path / "l2", key=tmp_path / "k2.json")
+    assert [r["x"] for r in a["pairs"]] == [r["x"] for r in b["pairs"]]
+    xs = {tuple(r["x"] for r in lpk.run(src, CLIPS, MODELS, seed=s, listen_dir=tmp_path / f"l{s}",
+                                       key=tmp_path / f"k{s}.json")["pairs"]) for s in range(8)}
+    assert len(xs) > 1                    # 不总是同一个顺序（种子确实决定了抽取）
+
+
+def test_refuses_key_inside_listen_dir(tmp_path):
+    src = _src(tmp_path)
+    listen = tmp_path / "listen"
+    with pytest.raises(ValueError, match="听测目录"):
+        lpk.run(src, CLIPS, MODELS, seed=1, listen_dir=listen, key=listen / "key.json")
+    with pytest.raises(ValueError, match="听测目录"):
+        lpk.run(src, CLIPS, MODELS, seed=1, listen_dir=listen, key=listen / "sub" / "key.json")
+
+
+def test_requires_exactly_two_models(tmp_path):
+    src = _src(tmp_path)
+    with pytest.raises(ValueError, match="两个"):
+        lpk.run(src, CLIPS, ["orig"], seed=1, listen_dir=tmp_path / "l", key=tmp_path / "k.json")
