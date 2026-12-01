@@ -9,3 +9,4 @@
      - 第 1 片 meta.asr.halted='写不了识别费账本：No such file or directory (os error 2)（停发）'
      - 第 1 片 识别段数 checked=270 ≠ 360
 过  20261201-180546-exp025-b-s2：480 行，系统 exp025-b-s2，识别 1056 次
+过  20261201-192756-exp025-b-s1：480 行，系统 exp025-b-s1，识别 1049 次

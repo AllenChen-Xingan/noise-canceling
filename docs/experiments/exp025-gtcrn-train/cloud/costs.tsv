@@ -89,3 +89,4 @@ ts_utc	action	resource_id	gpu	data_center	usd_per_hr	started_utc	ended_utc	hours
 2026-12-01T18:51:24Z	pod_delete	q6xpwzjlf1cl8n	cpu3c x4	US-MO-1	0.1200	2026-12-01T14:30:07Z	2026-12-01T18:51:24Z	4.3547	0.5226		机 6：b-s0 完、b-s1 重跑完；日志已取回 jobs-m6
 2026-12-01T19:16:09Z	pod_delete	dsfi24oki0alb7	cpu3c x4	US-MO-1	0.1200	2026-12-01T17:54:10Z	2026-12-01T19:16:09Z	1.3664	0.1640		机 7：b-s2 完，账本补齐并合并，成绩单已取回
 2026-12-01T19:16:21Z	pod_create	xy17lra1ofmb5c	cpu3c x4	US-MO-1	0.1200	2026-12-01T19:16:21Z					max_hours=2.5
+2026-12-01T20:45:21Z	pod_delete	xy17lra1ofmb5c	cpu3c x4	US-MO-1	0.1200	2026-12-01T19:16:21Z	2026-12-01T20:45:21Z	1.4833	0.1780		b-s1 第三次跑完，成绩单与 /root/jobs 已取回（sha 6df1a640），完整性检查过
