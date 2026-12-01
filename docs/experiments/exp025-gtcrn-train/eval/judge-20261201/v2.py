@@ -3,12 +3,14 @@
 做法：
 - 语音段 = 干净人声参考（`owner.wav`）20 ms 帧能量高于本段最大帧 −40 dB 的帧；在这些帧上算输出的 RMS
 - 两个系统的输出都乘一个增益，使语音段 RMS = −26 dBFS；超过 0 dBFS 的峰按比例整段再压（记次数）
-- 原始输出和对齐后的输出都打分，另打带噪原声（打分值 = 输出分 − 原声分，和 clips.jsonl 同口径，用来核本机与云上是否一致）
+- SCOREQ 打原始输出和对齐后输出；Distill-MOS 只打原始输出：它在模型内逐段做峰值归一，整段乘增益不改分（4 段试跑实测差 ≤ 1e-6）
+- 不打带噪原声：系统之间比较时，原声分两边相同，会抵消；本机与云上是否一致，用「A − 原版」的差对照 clips.jsonl 核
+- 本机打分约 4.5 秒一次（实测），只跑 4 个目标场景（128 段），按 --shard k/N 分进程
 - 打分用 evalrun 里编译的 `vdn-eval nrmos <kind> <模型> <wav>…`（与成绩单同一实现、同一模型文件、sha256 由它自己核）
 
 用法（evalrun 根目录）：
-  python v2.py <主目录> <输出 json> [--limit N]
-输出：每段 {clip, scene, level_db: {orig, a}, raw: {...}, aligned: {...}, mix: {...}}。汇总由 v2_report.py 做。
+  python v2.py <主目录> <输出 json> [--shard k/N]
+输出：每段 {clip, scene, level_db: {orig, a}, gain_db, raw: {scoreq, distill}, aligned: {scoreq}}。
 """
 
 import json
@@ -21,6 +23,7 @@ import numpy as np
 import soundfile as sf
 
 TARGET_DB = -26.0
+TARGETS = {"rail-air-cabin", "canteen", "meeting-room", "transit-hub"}
 FRAME = 320  # 20 ms @ 16 kHz
 SYSTEMS = {"orig": "v2-orig", "a": "v2-a-s1"}
 MODELS = {
@@ -57,11 +60,12 @@ def score(kind, wavs):
     return [got[str(w)] for w in wavs]
 
 
-def main(main_root, out_json, limit=None):
+def main(main_root, out_json, shard=(0, 1)):
     main_root = Path(main_root)
-    clips = [json.loads(l) for l in open(BUILD) if l.strip()][:limit]
+    clips = [c for c in (json.loads(l) for l in open(BUILD) if l.strip()) if c["scene"] in TARGETS]
+    clips = clips[shard[0]::shard[1]]
     tmp = Path(tempfile.mkdtemp(prefix="v2-"))
-    rows, plan = [], {k: [] for k in ("raw", "aligned", "mix")}
+    rows, plan = [], {k: [] for k in ("raw", "aligned")}
     clipped = 0
     for c in clips:
         owner, _ = sf.read(main_root / c["audio"]["owner"], dtype="float32")
@@ -84,10 +88,11 @@ def main(main_root, out_json, limit=None):
             row["gain_db"][k] = round(float(20 * np.log10(g)), 3)
             plan["raw"].append((row, k, src))
             plan["aligned"].append((row, k, dst))
-        plan["mix"].append((row, "mix", main_root / c["audio"]["mix"]))
         rows.append(row)
     for kind in MODELS:
         for part, items in plan.items():
+            if kind == "distill" and part == "aligned":
+                continue
             vals = score(kind, [w for _, _, w in items])
             for (row, k, _), v in zip(items, vals):
                 row.setdefault(part, {}).setdefault(kind, {})[k] = v
@@ -97,5 +102,5 @@ def main(main_root, out_json, limit=None):
 
 
 if __name__ == "__main__":
-    lim = int(sys.argv[sys.argv.index("--limit") + 1]) if "--limit" in sys.argv else None
-    main(sys.argv[1], sys.argv[2], lim)
+    sh = sys.argv[sys.argv.index("--shard") + 1].split("/") if "--shard" in sys.argv else ("0", "1")
+    main(sys.argv[1], sys.argv[2], (int(sh[0]), int(sh[1])))
