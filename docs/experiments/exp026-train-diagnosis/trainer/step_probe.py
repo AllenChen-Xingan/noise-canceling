@@ -122,14 +122,21 @@ def _mean(xs) -> float | None:
     return sum(xs) / len(xs) if xs else None
 
 
-def run_config(cfg, spec: dict, batches: list[dict], warmup: int, crit, device) -> dict:
-    """一种配置跑完全部批次，返回这一步的读数汇总。模型每次都从同一个起点重建。"""
+def run_config(cfg, spec: dict, batches: list[dict], warmup: int, crit, device, progress=None) -> dict:
+    """一种配置跑完全部批次，返回这一步的读数汇总。模型每次都从同一个起点重建。
+
+    `progress(i, 读数)` 每步问一次（`main` 用它报进展；默认不报）。
+    """
     model = make_model(cfg, device)
     opt = torch.optim.Adam([p for p in model.parameters() if p.requires_grad], lr=spec["lr"],
                            betas=tuple(cfg.optim.betas))
     sched = torch.optim.lr_scheduler.LambdaLR(opt, train._lr_lambda(cfg.optim.warmup_steps))
     theta0 = flat_params(model)
-    rows = [step_once(model, crit, b, opt, sched, spec["clip"], device) for b in batches]
+    rows = []
+    for i, b in enumerate(batches):
+        rows.append(step_once(model, crit, b, opt, sched, spec["clip"], device))
+        if progress is not None:
+            progress(i, rows[-1])
     theta_n = flat_params(model)
     warm_rows = rows[warmup:] if len(rows) > warmup else rows  # warmup 超过步数时按全部步算
     gn = [r["grad_norm"] for r in rows]
@@ -150,7 +157,7 @@ def run_config(cfg, spec: dict, batches: list[dict], warmup: int, crit, device) 
 
 
 def probe(cfg, *, steps: int, specs=DEFAULT_CONFIGS, warmup: int = 50, seed: int = 0,
-          batch_list: list[dict] | None = None, calib=None, device="cpu") -> dict:
+          batch_list: list[dict] | None = None, calib=None, device="cpu", progress=None) -> dict:
     """跑全部配置。`batch_list` / `calib` 只给测试用（省一次取数与标定）。"""
     device = torch.device(device) if not isinstance(device, torch.device) else device
     cfg.run.seed = seed  # 同一个种子 = 同一个起点、同一批数据
@@ -178,7 +185,14 @@ def probe(cfg, *, steps: int, specs=DEFAULT_CONFIGS, warmup: int = 50, seed: int
            "optim": {"lr_warmup_steps": cfg.optim.warmup_steps, "betas": list(cfg.optim.betas)},
            "loss_weights": cal, "configs": {}}
     for spec in specs:
-        out["configs"][spec["name"]] = run_config(cfg, spec, batches, warmup, crit, device)
+        tick = None
+        if progress is not None:
+            step = max(1, len(batches) // 10)
+
+            def tick(i, row, _name=spec["name"], _step=step):
+                if i % _step == 0 or i + 1 == len(batches):
+                    progress(_name, i + 1, row)
+        out["configs"][spec["name"]] = run_config(cfg, spec, batches, warmup, crit, device, tick)
     return out
 
 
@@ -224,7 +238,9 @@ def main(argv=None) -> int:
     ap.add_argument("--cfg", action="append", default=None, help="自定义配置 名字:lr:clip（可多次）")
     a = ap.parse_args(argv)
     specs = parse_specs(a.cfg) if a.cfg else list(DEFAULT_CONFIGS)
-    out = probe(build_cfg(a), steps=a.steps, specs=specs, warmup=a.warmup, seed=a.seed, device=a.device)
+    out = probe(build_cfg(a), steps=a.steps, specs=specs, warmup=a.warmup, seed=a.seed, device=a.device,
+                progress=lambda name, i, r: print(f"  {name} 第 {i} 步：gn={r['grad_norm']:.3g}，"
+                                                  f"更新={r['update']:.3g}", flush=True))
     Path(a.out).write_text(json.dumps(out, ensure_ascii=False, indent=2))
     for name, r in out["configs"].items():
         print(f"{name}: 被裁 {r['clip_frac']}，gn p50={r['grad_norm']['p50']}，"
