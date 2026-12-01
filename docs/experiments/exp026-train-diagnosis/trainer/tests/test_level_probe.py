@@ -78,11 +78,115 @@ def test_enhance_clamps_and_keeps_length():
     assert np.max(np.abs(lp.clamp_audio(y))) <= 1.0
 
 
+# ---------- 背景泵动（研究 036 第 8 节 V1）：人声旁边放开、停顿里压低 ----------
+
+SPEECH_FRAMES = np.arange(30, 40)  # 60 帧里第 30–39 帧有人声
+
+
+def _pump_signals():
+    """owner 只在第 30–39 帧有人声；gain 在人声 200 ms 内 = 1.0，其余 = 0.1；噪声平稳。"""
+    n = 60 * lp.FRAME
+    owner = np.zeros(n)
+    owner[SPEECH_FRAMES[0] * lp.FRAME:(SPEECH_FRAMES[-1] + 1) * lp.FRAME] = 0.5
+    noise = 0.02 * np.random.default_rng(1).standard_normal(n)
+    mix = owner + noise
+    dist = np.abs(np.arange(60)[:, None] - SPEECH_FRAMES[None, :]).min(axis=1)
+    gain = np.where(dist <= 10, 1.0, 0.1)
+    return owner, mix, mix * np.repeat(gain, lp.FRAME)
+
+
+def test_pump_db_positive_when_gain_tracks_speech_distance():
+    owner, mix, out = _pump_signals()
+    r = lp.frame_metrics(owner, mix, out)
+    assert r["near_frames"] >= 5 and r["far_frames"] >= 5
+    assert r["pump_db"] == pytest.approx(20.0, abs=1.0)
+    assert r["gain_env_corr"] > 0
+
+
+def test_pump_db_zero_for_uniform_gain():
+    owner, mix, _ = _pump_signals()
+    r = lp.frame_metrics(owner, mix, mix * 0.1)
+    assert r["pump_db"] == pytest.approx(0.0, abs=0.5)
+    assert r["gain_env_corr"] is None  # 增益恒定：没有可相关的起伏
+
+
+def test_pump_null_when_too_few_near_or_far_frames():
+    """全部噪声帧都紧贴人声（没有远处弧）：不写一个大数字，写 null。"""
+    n = 16 * lp.FRAME
+    owner = np.zeros(n)
+    owner[: lp.FRAME] = 0.5  # 只有第 0 帧是人声，其余都紧贴（距离 ≤ 15）
+    mix = owner + 0.02 * np.random.default_rng(3).standard_normal(n)
+    r = lp.frame_metrics(owner, mix, mix * 0.5)
+    assert r["far_frames"] < 5
+    assert r["pump_db"] is None
+
+
+# ---------- 纯噪输入（V1b）：输出起伏比输入大多少 ----------
+
+def _noise_frames(n_frames):
+    return 0.02 * np.random.default_rng(2).standard_normal(n_frames * lp.FRAME)
+
+
+def test_std_ratio_zero_for_constant_gain():
+    x = _noise_frames(100)
+    r = lp.std_metrics(x, x * 0.5)
+    assert r["in_std_db"] == pytest.approx(r["out_std_db"], abs=1e-9)
+    assert r["std_ratio_db"] == pytest.approx(0.0, abs=1e-6)
+
+
+def test_std_ratio_positive_for_alternating_gain():
+    x = _noise_frames(100)
+    gain = np.where((np.arange(100) // 25) % 2 == 0, 1.0, 0.1)  # 每 0.5 s 跳一次
+    r = lp.std_metrics(x, x * np.repeat(gain, lp.FRAME))
+    assert r["std_ratio_db"] > 3.0
+
+
+def test_std_ignores_quiet_input_frames():
+    x = _noise_frames(100)
+    x[: 25 * lp.FRAME] = 0.0  # 前 0.5 s 是静音：低于 最大 − 60 dB，不进标准差
+    r = lp.std_metrics(x, x)
+    assert r["frames_used"] == 75
+    assert r["std_ratio_db"] == pytest.approx(0.0, abs=1e-6)
+
+
+# ---------- run() 的纯噪接线 ----------
+
+class _Atten:
+    """固定衰减 0.1 的假模型（频谱域）：只为把 run() 的纯噪流程走通，不建 GTCRN。"""
+
+    def eval(self):
+        return self
+
+    def __call__(self, spec, cond=None):
+        return spec * 0.1
+
+
+def test_run_noise_only_writes_wav_rows_and_means(tmp_path, monkeypatch):
+    monkeypatch.setattr(lp, "load_model", lambda spec, device: _Atten())
+    owner, mix, _ = _pump_signals()
+    audio = {"mix": mix, "owner": owner, "noise": _noise_frames(100)}
+    eval_dir = tmp_path / "eval"
+    for clip, files in (("mixc", ("mix", "owner")), ("n1", ("noise",))):
+        (eval_dir / clip).mkdir(parents=True)
+        for f in files:
+            lp.write_wav(eval_dir / clip / f"{f}.wav", audio[f])
+    out = lp.run(eval_dir, ["mixc"], ["m=x"], tmp_path / "o", device="cpu", noise_only_clips=["n1"])
+    assert (tmp_path / "o" / "m" / "n1-noiseonly.wav").exists()
+    by_clip = {r["clip"]: r for r in out["rows"]}
+    assert by_clip["n1"]["noise_only"] is True
+    assert by_clip["n1"]["std_ratio_db"] == pytest.approx(0.0, abs=1e-3)  # 恒定衰减
+    assert by_clip["mixc"]["noise_only"] is False
+    assert set(by_clip["mixc"]) >= {"pump_db", "gain_env_corr", "near_frames", "far_frames"}
+    m = out["means"]["m"]
+    assert m["clips"] == 1 and m["noise_only_clips"] == 1
+    assert m["std_ratio_db"] == pytest.approx(0.0, abs=1e-3)
+    assert m["pump_db"] is not None
+
+
 class _PassThrough:
     """把整段波形当频谱交回去：只为把 enhance 的流程走通（保留批维，与真模型的返回同形）。"""
 
-    def __init__(self, wav):
-        self.wav = wav
+    def __init__(self, wav):        self.wav = wav
 
     def eval(self):
         return self
