@@ -60,8 +60,9 @@ def test_key_maps_x_and_y_by_sha(tmp_path):
 
 def test_order_is_reproducible_and_differs_by_seed(tmp_path):
     src = _src(tmp_path)
-    a = lpk.run(src, CLIPS, MODELS, seed=1, listen_dir=tmp_path / "l1", key=tmp_path / "k1.json")
-    b = lpk.run(src, CLIPS, MODELS, seed=1, listen_dir=tmp_path / "l2", key=tmp_path / "k2.json")
+    # 每次跑一个**新**目录：同一个目录再跑会被拒绝（绝不覆盖）
+    a = lpk.run(src, CLIPS, MODELS, seed=1, listen_dir=tmp_path / "la", key=tmp_path / "ka.json")
+    b = lpk.run(src, CLIPS, MODELS, seed=1, listen_dir=tmp_path / "lb", key=tmp_path / "kb.json")
     assert [r["x"] for r in a["pairs"]] == [r["x"] for r in b["pairs"]]
     xs = {tuple(r["x"] for r in lpk.run(src, CLIPS, MODELS, seed=s, listen_dir=tmp_path / f"l{s}",
                                        key=tmp_path / f"k{s}.json")["pairs"]) for s in range(8)}
