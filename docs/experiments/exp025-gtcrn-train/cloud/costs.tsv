@@ -83,3 +83,6 @@ ts_utc	action	resource_id	gpu	data_center	usd_per_hr	started_utc	ended_utc	hours
 2026-12-01T12:07:49Z	pod_delete	53rshxix1mlg7s	cpu3c x4	US-MO-1	0.1200	2026-12-01T12:04:18Z	2026-12-01T12:07:49Z	0.0586	0.0070		开机检查不过，删机：[LOW_DISK] 网络盘剩 24 GB，少于 30 GB，不开训练（已用 176 GB，配额 200 GB）；先清盘
 2026-12-01T12:15:51Z	pod_create	o2y7aznhco2k57	cpu3c x4	US-MO-1	0.1200	2026-12-01T12:15:51Z					max_hours=5.5
 2026-12-01T14:30:07Z	pod_create	q6xpwzjlf1cl8n	cpu3c x4	US-MO-1	0.1200	2026-12-01T14:30:07Z					max_hours=5.5
+2026-12-01T16:32:27Z	pod_delete	o2y7aznhco2k57	cpu3c x4	US-MO-1	0.1200	2026-12-01T12:15:51Z	2026-12-01T16:32:27Z	4.2767	0.5132		phase2 orig a-s0 a-s1 a-s2 done; b-s2 stopped by volume-full ledger incident 16:23Z
+2026-12-01T17:44:55Z	volume_resize	bzpbedqdsi		US-MO-1	0.024306	2026-12-01T17:44:55Z					200 → 250 GB ≈ 17.5 USD/月
+2026-12-01T17:54:10Z	pod_create	dsfi24oki0alb7	cpu3c x4	US-MO-1	0.1200	2026-12-01T17:54:10Z					max_hours=2.5
