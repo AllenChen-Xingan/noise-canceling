@@ -65,7 +65,7 @@
 - 评测的两个设备：麦克风模拟（mba-builtin）和外接麦（external-mic）的电平、信噪比几乎相同。设备链把人声电平拉回了同一个目标【实测】。
 - 两个设备的频响不同，这次没有比，未量化。
 
-图：`out/fig_snr.svg` · `out/fig_speech_level.svg` · `out/fig_noise_level.svg` · `out/fig_scene_share.svg`。
+图：out 目录下 4 张 SVG（信噪比、人声电平、噪声电平、场景份额），盒子 = p10–p90，竖线 = 中位数。
 
 ### 表 2 · 成分
 
