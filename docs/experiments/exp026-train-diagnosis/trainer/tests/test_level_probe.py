@@ -43,6 +43,52 @@ def test_no_suppression_means_zero():
     assert r["speech_delta_db"] == pytest.approx(0.0, abs=0.5)  # 人声段 mix≈owner（噪声小得多）
 
 
+# ---------- 人声失真：SI-SNR 与对数谱距离（只看人声帧） ----------
+
+def _broadband_owner():
+    """后半段是宽带噪声（当「人声」）的白噪：频谱铺满，谱距离才可比（单音只有一根谱线）。
+
+    帧分类只看帧电平，不看音色，所以用宽带信号也能走到人声帧。
+    """
+    n = 6400
+    owner = np.zeros(n)
+    owner[n // 2:] = 0.5 * np.random.default_rng(5).standard_normal(n // 2)
+    return owner
+
+
+def test_si_snr_large_and_lsd_zero_for_identity():
+    owner = _broadband_owner()
+    r = lp.frame_metrics(owner, owner, owner)
+    assert r["speech_frames"] == 10
+    assert r["si_snr_db"] > 40
+    assert r["speech_lsd_db"] == pytest.approx(0.0, abs=1e-6)
+
+
+def test_si_snr_unchanged_but_lsd_shows_half_level():
+    """×0.5：SI-SNR 不变（尺度无关），对数谱距离直接读出 −6.02 dB（不归一化）。"""
+    owner = _broadband_owner()
+    ident = lp.frame_metrics(owner, owner, owner)
+    half = lp.frame_metrics(owner, owner, owner * 0.5)
+    assert half["si_snr_db"] == pytest.approx(ident["si_snr_db"], abs=1e-6)
+    assert half["si_snr_db"] > 40
+    assert half["speech_lsd_db"] == pytest.approx(20 * np.log10(2.0), abs=0.1)
+
+
+def test_lsd_positive_for_added_noise():
+    owner = _broadband_owner()
+    noise = 0.5 * 10 ** (-10 / 20) * np.random.default_rng(6).standard_normal(len(owner))
+    r = lp.frame_metrics(owner, owner, owner + noise)   # 噪声比人声低 10 dB
+    assert r["speech_lsd_db"] > 0.2
+
+
+def test_lsd_null_without_speech_frames():
+    owner = np.zeros(6400)
+    r = lp.frame_metrics(owner, owner, owner)
+    assert r["speech_frames"] == 0
+    assert r["speech_lsd_db"] is None
+    assert r["si_snr_db"] is None  # 两边都是 0：没有可比的信号
+
+
 def test_middle_frames_unused():
     """owner 有一半帧是中间电平（落在 max−50 与 max−30 dB 之间）：那些帧不计入任一类。"""
     owner = np.zeros(N)
