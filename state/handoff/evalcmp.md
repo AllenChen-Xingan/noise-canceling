@@ -1,6 +1,13 @@
 # 现状页 · 手下 evalcmp（批次 20261116-b19）
 
-## 当前：exp025 正式评测上云（2026-11-27 收工，人要求今晚停）
+## 当前：exp025 判读已交（2026-12-01，PR #251，等大总管验收）
+
+- 报告 `docs/experiments/exp025-gtcrn-train/eval/judge-20261201/README.md`：原版 vs A 不过 · B vs A 不过 · V2 · V3 · 识别翻转率；codex 4 轮满足停止线（`eval/reviews/judge-20261201-codex.md`）
+- 判读副本 `../noise_canceling-evalrun`（2a07e8ed，tracked 未改）；`_tmp/formal/` 是成绩单链接，`_tmp/flip/` 是翻转率的 5 遍
+- 本机识别独立账本 主目录 `_tmp/20261201-b20/asr-ledger-local/`（805 次 · 0.077280 美元）待 cloudrun 用 merge-alt 合进主账本
+- 下一步不归我：验收合并；人耳抽听（报告列了段）；账本合并
+
+## 旧：exp025 正式评测上云（2026-11-27 收工，人要求今晚停）
 
 状态：暂停在原版成绩单这一步，明天续。我向大总管 `noise-canceling-meta` 报告；云上的机器由 `cloudrun` 开、停、取回。
 
