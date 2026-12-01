@@ -19,6 +19,9 @@
   正值 = 人声旁边把背景放开、停顿里压低。另给 `gain_env_corr` = 帧增益 dB 与干净轨包络 dB 的相关系数。
 - 纯噪输入（V1b，`--noise-only`）：没有说话的片段（`noise.wav`）整段过一遍模型，看输出电平起伏比输入大多少
   （`std_ratio_db` = 输出帧 dB 的标准差 − 输入帧 dB 的标准差）。只取输入电平高于 最大 − 60 dB 的帧。
+- 人声电平两种读法：`speech_delta_db` 看人声帧的**总**输出功率（含残留噪声，会把「变小声」抬高）；
+  `speech_proj_delta_db` 先投影到干净轨再读（`alpha = <y, s> / <s, s>`，20·log10|alpha|），不受残留噪声抬升；
+  `residual_speech_frames_db` = 人声帧上非目标部分（`y − alpha·s`）相对目标本身有多响。
 """
 from __future__ import annotations
 
@@ -235,6 +238,29 @@ def std_metrics(noise_in, out) -> dict:
     return row | {"in_std_db": in_std, "out_std_db": out_std, "std_ratio_db": out_std - in_std}
 
 
+def speech_projection(owner, out, speech: np.ndarray) -> tuple[float | None, float | None]:
+    """人声帧的样本拼起来，把输出投影到干净轨上：返回（投影系数 dB，残留相对人声 dB）。
+
+    - `alpha = <y, s> / <s, s>`；`投影电平变化 = 20·log10|α|`：y = 0.5·s 时读 −6.02 dB，
+      不受残留噪声抬高（旧的总功率读数 `speech_delta_db` 会被抬）。
+    - `残留 = 10·log10(平均功率(y − α·s) / 平均功率(s))`：人声帧上非目标部分相对目标本身有多响。
+    - 人声帧是空的、或人声全是 0（`<s, s>` = 0）时两项都写 null：那时的数字没有意义。
+    """
+    if not speech.any():
+        return None, None
+    frames_s = np.asarray(owner, dtype=np.float64).reshape(-1, FRAME)[speech]
+    frames_y = np.asarray(out, dtype=np.float64).reshape(-1, FRAME)[speech]
+    s, y = frames_s.reshape(-1), frames_y.reshape(-1)
+    ss = float(s @ s)
+    if ss <= 0.0:
+        return None, None
+    alpha = float(y @ s) / ss
+    res = y - alpha * s
+    delta = 20.0 * float(np.log10(max(abs(alpha), DB_FLOOR)))
+    residual = float(power_db(float(res @ res) / res.size) - power_db(ss / s.size))
+    return delta, residual
+
+
 def frame_metrics(owner, mix, out) -> dict:
     """一个片段、一个模型的读数。owner / mix / out 同长（样本）。"""
     n = min(len(owner), len(mix), len(out)) // FRAME
@@ -248,11 +274,14 @@ def frame_metrics(owner, mix, out) -> dict:
     dist = noise_distance(n, speech)
     near = None if dist is None else noise & (dist <= NEAR_FRAMES)
     far = None if dist is None else noise & (dist >= FAR_FRAMES)
+    proj_delta, proj_residual = speech_projection(owner, out, speech)
     return {"n_frames": int(n), "speech_frames": int(speech.sum()), "noise_frames": int(noise.sum()),
             "unused_frames": int(n - speech.sum() - noise.sum()), "owner_max_db": omax,
             "noise_in_db": noise_in, "noise_out_db": noise_out,
             "suppression_db": None if None in (noise_in, noise_out) else noise_in - noise_out,
             "speech_delta_db": None if None in (speech_out, speech_own) else speech_out - speech_own,
+            "speech_proj_delta_db": proj_delta,
+            "residual_speech_frames_db": proj_residual,
             "speech_mix_delta_db": None if None in (speech_out, speech_mix) else speech_out - speech_mix,
             "near_frames": 0 if near is None else int(near.sum()),
             "far_frames": 0 if far is None else int(far.sum()),
@@ -300,7 +329,8 @@ def enhance(model, mix, device=None) -> np.ndarray:
 
 # ---------- 跑全部 ----------
 
-METRIC_KEYS = ("suppression_db", "speech_delta_db", "speech_mix_delta_db", "pump_db", "gain_env_corr",
+METRIC_KEYS = ("suppression_db", "speech_delta_db", "speech_proj_delta_db", "residual_speech_frames_db",
+               "speech_mix_delta_db", "pump_db", "gain_env_corr",
                "si_snr_db", "speech_lsd_db", "near_frames", "far_frames", "noise_in_db", "noise_out_db")
 NOISE_ONLY_KEYS = ("in_std_db", "out_std_db", "std_ratio_db")
 
@@ -371,7 +401,8 @@ def main(argv=None) -> int:
     out = run(a.eval_dir, clips, a.model, a.out_dir, a.device, noise_only_clips=noise_only)
     Path(a.json).write_text(json.dumps(out, ensure_ascii=False, indent=2))
     for name, m in out["means"].items():
-        print(f"{name}: 压低 {m['suppression_db']}，人声对干净轨 {m['speech_delta_db']} dB，"
+        print(f"{name}: 压低 {m['suppression_db']}，人声对干净轨 {m['speech_delta_db']} dB"
+              f"（投影 {m['speech_proj_delta_db']} dB，残留 {m['residual_speech_frames_db']} dB），"
               f"泵动 {m['pump_db']} dB（{m['clips']} 段）；纯噪起伏 {m['std_ratio_db']} dB"
               f"（{m['noise_only_clips']} 段）")
     return 0

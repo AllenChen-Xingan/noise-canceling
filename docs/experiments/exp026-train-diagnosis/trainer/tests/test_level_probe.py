@@ -86,10 +86,14 @@ def test_lsd_positive_for_added_noise():
 
 # ---------- 人声电平按投影读：残留噪声不许把「人声变小」这个读数抬高 ----------
 
-def _proj_case(gain=0.5, noise_rel_db=-6.0, seed=11):
-    """out = gain·owner + 与 owner 不相关的噪声（噪声功率 = 后半段人声 × 10^(rel/10)）。"""
-    owner = _broadband_owner()
-    n, half = len(owner), len(owner) // 2
+def _proj_case(gain=0.5, noise_rel_db=-6.0, seed=11, n=64_000):
+    """out = gain·owner + 与 owner 不相关的噪声（噪声功率 = 后半段人声 × 10^(rel/10)）。
+
+    2 秒（后半段 1 秒）才造：投影系数的抽样误差 ≈ 0.05 dB，±0.3 dB 的允差才稳。
+    """
+    half = n // 2
+    owner = np.zeros(n)
+    owner[half:] = 0.5 * np.random.default_rng(5).standard_normal(n - half)
     ps = float(np.mean(owner[half:] ** 2))
     noise = np.zeros(n)
     noise[half:] = np.random.default_rng(seed).standard_normal(n - half)
