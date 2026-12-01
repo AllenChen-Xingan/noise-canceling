@@ -65,13 +65,16 @@ def test_si_snr_large_and_lsd_zero_for_identity():
 
 
 def test_si_snr_unchanged_but_lsd_shows_half_level():
-    """×0.5：SI-SNR 不变（尺度无关），对数谱距离直接读出 −6.02 dB（不归一化）。"""
+    """×0.5：SI-SNR 不变（尺度无关），对数谱距离直接读出 6.02 dB（不归一化）。"""
     owner = _broadband_owner()
-    ident = lp.frame_metrics(owner, owner, owner)
     half = lp.frame_metrics(owner, owner, owner * 0.5)
-    assert half["si_snr_db"] == pytest.approx(ident["si_snr_db"], abs=1e-6)
     assert half["si_snr_db"] > 40
     assert half["speech_lsd_db"] == pytest.approx(20 * np.log10(2.0), abs=0.1)
+    # 尺度无关用「有残差」的输出验：完全相等的输出残差为 0，读数被 1e-20 的下限撑着，那种情况不能拿来比
+    noisy = owner + 0.05 * np.random.default_rng(7).standard_normal(len(owner))
+    base = lp.frame_metrics(owner, owner, noisy)["si_snr_db"]
+    scaled = lp.frame_metrics(owner, owner, noisy * 0.5)["si_snr_db"]
+    assert scaled == pytest.approx(base, abs=1e-6)
 
 
 def test_lsd_positive_for_added_noise():

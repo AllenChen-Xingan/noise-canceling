@@ -52,6 +52,8 @@ MIN_CORR_FRAMES = 20  # 帧数不足 20 不写相关系数
 ENV_FLOOR_DB = 60.0  # 包络下限：干净轨帧电平不高于 最大 − 60 dB 时按该值算
 CORR_EPS_DB = 1e-6  # 增益或包络的起伏小于这个值（dB）算「没有起伏」：相关系数没定义，写 null
 STD_FLOOR_DB = 60.0  # 纯噪起伏只算输入电平高于 最大 − 60 dB 的帧
+LSD_FLOOR = 1e-8  # 对数谱距离里的功率下限（线性功率）：两边都静音的音符不该变成 −∞
+HOP = 256  # 与 losses.HOP 同一个值：STFT 帧中心之间的样本数（帧映射用）
 
 
 # ---------- 音频读写 ----------
@@ -161,6 +163,60 @@ def pump_db(p_mix, p_out, near, far) -> float | None:
     return d_out - d_mix
 
 
+def _finite_pair(ref, est):
+    """两段截到相长、转 float64；差不到一帧或出现非有限数时返回 None。"""
+    n = min(len(ref), len(est))
+    if n == 0:
+        return None
+    a, b = np.asarray(ref, dtype=np.float64)[:n], np.asarray(est, dtype=np.float64)[:n]
+    if not (np.all(np.isfinite(a)) and np.all(np.isfinite(b))):
+        return None
+    return a, b
+
+
+def si_snr_db(owner, out) -> float | None:
+    """整段输出的尺度不变信噪比（dB）。公式正本在 `T/losses.py` 的 `si_snr_db`（只 import，不拄）。
+
+    干净轨整段为零（没有可比的信号）时返回 None：那时任何输出都能拿到一个好看的数字，写出来会骗人。
+    """
+    pair = _finite_pair(owner, out)
+    if pair is None:
+        return None
+    ref, est = pair
+    if float((ref ** 2).sum()) <= 0.0:
+        return None
+    t = torch.as_tensor
+    val = float(losses.si_snr_db(t(est)[None], t(ref)[None])[0])
+    return val if np.isfinite(val) else None
+
+
+def speech_lsd_db(owner, out, speech: np.ndarray) -> float | None:
+    """只看人声帧的对数谱距离（dB）：每帧先对频段取均方根（10log10|Y|² − 10log10|S|²），再对帧平均。
+
+    - STFT 参数与 `losses.stft` 完全一致（512 / 256 / 半哈宁窗·开方）；功率下限 1e-8
+    - **电平不归一化**：输出整体乘 0.5 直接读成 6.02 dB（这正是要看的「变小声」）。
+    - 20 ms 帧 → STFT 帧按时间映射：STFT 帧 i 的中心在第 i·256 个样本，落在第 ⌊i·256 / 320⌋ 个 20 ms 帧。
+    - 没有人声帧时返回 None（不拿噪声段的谱差冒充）。
+    """
+    pair = _finite_pair(owner, out)
+    if pair is None or not speech.any():
+        return None
+    ref, est = pair
+    t = torch.as_tensor
+    with torch.no_grad():
+        p_s = losses.stft(t(ref.astype(np.float32))[None]).pow(2).sum(-1)[0]  # (257, T_stft)
+        p_y = losses.stft(t(est.astype(np.float32))[None]).pow(2).sum(-1)[0]
+        d = 10 * torch.log10(p_y.clamp(min=LSD_FLOOR)) - 10 * torch.log10(p_s.clamp(min=LSD_FLOOR))
+        per_frame = d.pow(2).mean(dim=0).sqrt().numpy()  # 每帧对频段取均方根 → (T_stft,)
+    idx = (np.arange(per_frame.size) * HOP) // FRAME  # STFT 帧中心落在哪个 20 ms 帧
+    ok = idx < speech.size
+    sel = np.zeros(per_frame.size, dtype=bool)
+    sel[ok] = speech[idx[ok]]
+    if not sel.any():
+        return None
+    return float(per_frame[sel].mean())
+
+
 def std_metrics(noise_in, out) -> dict:
     """纯噪输入：输入 / 输出帧 dB 的时间起伏（标准差）。只取输入电平高于 最大 − 60 dB 的帧。"""
     n = min(len(noise_in), len(out)) // FRAME
@@ -201,7 +257,9 @@ def frame_metrics(owner, mix, out) -> dict:
             "near_frames": 0 if near is None else int(near.sum()),
             "far_frames": 0 if far is None else int(far.sum()),
             "pump_db": None if near is None else pump_db(p_mix, p_out, near, far),
-            "gain_env_corr": gain_env_corr(p_mix, p_out, p_own, speech, noise, omax)}
+            "gain_env_corr": gain_env_corr(p_mix, p_out, p_own, speech, noise, omax),
+            "si_snr_db": si_snr_db(owner, out),
+            "speech_lsd_db": speech_lsd_db(owner, out, speech)}
 
 
 # ---------- 模型 ----------
@@ -243,7 +301,7 @@ def enhance(model, mix, device=None) -> np.ndarray:
 # ---------- 跑全部 ----------
 
 METRIC_KEYS = ("suppression_db", "speech_delta_db", "speech_mix_delta_db", "pump_db", "gain_env_corr",
-               "near_frames", "far_frames", "noise_in_db", "noise_out_db")
+               "si_snr_db", "speech_lsd_db", "near_frames", "far_frames", "noise_in_db", "noise_out_db")
 NOISE_ONLY_KEYS = ("in_std_db", "out_std_db", "std_ratio_db")
 
 
