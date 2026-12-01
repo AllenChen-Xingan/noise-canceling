@@ -221,8 +221,8 @@ def write_tables(path, st, ev_all, groups, ts, samples, recs, figs):
       f"每样本 `default_rng([{st['seed']}, 1, i])`。")
     A("2. **成员表来自切分表**：分片索引在云上，本机没有，所以按 `shard.pieces` 的规则（30 秒一块、短于 0.5 秒丢）"
       "从 `splits/*.jsonl` 复刻成员，再交给 `loader.pool_members` 按配方正则成池。"
-      "复刻结果与 `build.json` 的 counts 逐来源对拍（见下表）——人声与 5 个噪声来源逐条相等，RIR 少 2856 条正是分片时 "
-      "`rirs.Measured.valid` 判否被丢掉的条数。")
+      "复刻结果与 `build.json` 的 counts 逐来源对拍（见下表）——人声与 5 个噪声来源逐条相等，RIR 复刻比 build.json 多 2856 条，"
+      "正是分片时 `rirs.Measured.valid` 判否被丢掉的条数。")
     A("3. **噪声电平是推导值**：训练侧把电平设到 `level_dbfs`、噪声按 SNR 反推，所以「噪声电平 = 电平 − SNR」，"
       "这是**峰值缩放（第 7 步）与削波（第 8 步）之前**的口径；评测侧是实测（链后）。")
     A("4. **评测侧电平用 `dsp.gated_level_db`**（`mix.render` 设增益用的同一个函数，正本在 exp013）；"
@@ -335,7 +335,9 @@ def write_tables(path, st, ev_all, groups, ts, samples, recs, figs):
         ["floor_clamped", ev_all["chain_floor_clamped"]["n"], R.pct(ev_all["chain_floor_clamped"]["share"])],
         ["mic_mode = unknown", ev_all["mic_mode"].get("unknown", {}).get("n", 0), R.pct(ev_all["mic_mode"].get("unknown", {}).get("share"))],
     ]))
-    A("\n训练侧没有设备链：混音直接落在 −28 dBFS 目标电平上，只有峰值缩放与削波两处非线性。\n")
+    A("\n训练侧没有设备链：混音直接落在 −28 dBFS 目标电平上，只有峰值缩放与削波两处非线性。"
+      "评测侧两个设备几乎无差（评测集是配对同源的那两组，设备链 vpio = 0 dB、只有 4 段有 drive）："
+      "表 2 里内置麦克风与外接麦克风的数字到小数点后一位都相同，所以后面的缺口与设备无关。\n")
 
     A("## 表 7 · 场景覆盖（评测 15 个场景 vs 训练噪声池）\n")
     rows = []
@@ -457,7 +459,7 @@ def main(argv=None):
             },
             "elapsed_s": st["elapsed_s"],
         },
-        "train": {k: v for k, v in st.items() if k not in ("gaps", "crosscheck")},
+        "train": {k: v for k, v in st.items() if k not in ("gaps", "crosscheck", "elapsed_s")},
         "eval": {"all": ev_all, "groups": gstats},
         "gaps": st["gaps"],
         "crosscheck": st["crosscheck"],
