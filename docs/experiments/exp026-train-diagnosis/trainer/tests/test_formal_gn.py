@@ -41,7 +41,41 @@ def test_effective_lr_after_warmup_only(tmp_path):
     r = fg.run_stats(_write(tmp_path, "exp025-formal-B-s1", ROWS))
     assert r["warmup_step"] == 500
     assert r["n_after_warmup"] == 2
-    assert r["median_lr_eff_after_warmup"] == pytest.approx((1e-4 * 3.0 / 4.0 + 1e-4 * 3.0 / 10.0) / 2)
+    assert r["median_lr_times_clip_coef_after_warmup"] == pytest.approx(
+        (1e-4 * min(1.0, 3.0 / 4.0) + 1e-4 * min(1.0, 3.0 / 10.0)) / 2)
+
+
+# ---------- 读数叫 lr × 裁剪系数，不叫「等效学习率」：它不是 Adam 实际走的步长 ----------
+
+def test_clip_coef_is_one_below_threshold(tmp_path):
+    """范数 1 低于阈值 3：梯度没被缩，系数是 1，读数就正好是 lr。"""
+    r = fg.run_stats(_write(tmp_path, "exp025-formal-A-low",
+                            [{"step": 600, "lr": 1e-4, "grad_norm": 1.0}]))
+    assert r["clip"] == 3.0
+    assert r["median_lr_times_clip_coef_after_warmup"] == 1e-4
+
+
+def test_zero_norm_gives_coef_one(tmp_path):
+    """范数 0：clip / (0 + 1e-6) 会被封顶到 1，不炸也不给 0。"""
+    r = fg.run_stats(_write(tmp_path, "exp025-formal-A-zero",
+                            [{"step": 600, "lr": 1e-4, "grad_norm": 0.0}]))
+    assert r["n_after_warmup_with_lr"] == 1
+    assert r["median_lr_times_clip_coef_after_warmup"] == pytest.approx(1e-4)
+
+
+def test_coef_scales_by_clip_over_norm_above_threshold(tmp_path):
+    """范数 30、阈值 3：系数 3/30，读数 lr × 3/30。"""
+    r = fg.run_stats(_write(tmp_path, "exp025-formal-A-hi",
+                            [{"step": 600, "lr": 1e-4, "grad_norm": 30.0}]))
+    assert r["median_lr_times_clip_coef_after_warmup"] == pytest.approx(1e-4 * 3.0 / 30.0, rel=1e-6)
+
+
+def test_clip_coef_matches_trainlog():
+    """正本是 exp025 训练代码的 `trainlog.clip_coef`（torch 裁剪实际用的系数）；这里只把上限封到 1。"""
+    import trainlog
+
+    for gn in (0.0, 0.5, 1.0, 3.0, 30.0, 161.0):
+        assert fg.clip_coef(gn, 3.0) == pytest.approx(min(1.0, trainlog.clip_coef(gn, 3.0)), rel=1e-6)
 
 
 def test_scan_skips_dirs_without_metrics(tmp_path):
@@ -68,7 +102,7 @@ def test_empty_run_does_not_crash(tmp_path):
     assert r["n_train_rows"] == 0
     assert r["grad_norm"] is None
     assert r["frac_above_clip"] is None
-    assert r["median_lr_eff_after_warmup"] is None
+    assert r["median_lr_times_clip_coef_after_warmup"] is None
 
 
 def test_main_writes_json(tmp_path, capsys):

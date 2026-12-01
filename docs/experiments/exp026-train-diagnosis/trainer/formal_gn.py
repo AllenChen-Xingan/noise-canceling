@@ -1,4 +1,4 @@
-"""假设 1 的另一半：读正式运行的 `metrics.jsonl`，看梯度范数有多大、被裁的步占多少、裁剪把等效学习率压到多小。
+"""假设 1 的另一半：读正式运行的 `metrics.jsonl`，看梯度范数有多大、被裁的步占多少、裁剪系数把 lr 缩放多少。
 
 这是什么：exp025 的 6 个正式运行（`exp025-formal-{A,B}-s{0,1,2}`）每 `log_every` 步写一行训练读数，
 里面有 `grad_norm`（裁剪前总范数）与 `lr`。本脚本只读这些文件、只算读数，不判成败。
@@ -10,7 +10,8 @@
 - 训练行 = 有 `grad_norm` 的行（开发行有 `dev`、没有 `grad_norm`，不算）
 - 裁剪阈值与 warmup 步数优先取该运行的 `run.json` 里的配置（那是正本）；读不到才用默认 3.0 / 500
 - 「高于阈值」按**严格大于**算（阈值本身在 torch 里已被缩了一点，见 `trainlog.clip_coef`）
-- 等效学习率 = `lr × clip / grad_norm`：梯度被裁时 Adam 走的那一步大致按这个比例缩小。
+- 读数「lr × 裁剪系数」= `lr × min(1, clip / (grad_norm + 1e-6))`：这是梯度被裁剪缩小的倍数，再乘 lr。
+  它**不是** Adam 实际走的步长（Adam 下步子怎么变见 `trainer.md` 第 1.2 节）；范数为 0 时系数取 1。
   warmup 之后的步才统计（`step > warmup_step`），只取带 `lr` 的行。
 """
 from __future__ import annotations
@@ -62,6 +63,18 @@ def run_clip_warmup(run_dir: Path) -> tuple[float, int]:
     return clip, warmup
 
 
+CLIP_EPS = 1e-6  # 与 torch `clip_grad_norm_` 的同名常数一致（见 `trainlog.clip_coef`）
+
+
+def clip_coef(grad_norm: float, clip: float) -> float:
+    """裁剪把梯度缩小的倍数：`min(1, clip / (grad_norm + 1e-6))`。范数为 0 时为 1。
+
+    正本是 exp025 训练代码的 `trainlog.clip_coef`（torch 实际用的那个系数），这里只多一道封顶：
+    范数低于阈值时 torch 的系数大于 1，而梯度没被改，缩小倍数就是 1。
+    """
+    return min(1.0, float(clip) / (float(grad_norm) + CLIP_EPS))
+
+
 def _num(v) -> float | None:
     """读数转 float；不是有限数就当没有这一行（坏读数不进分布，也不许把 JSON 写成 NaN）。"""
     try:
@@ -79,15 +92,15 @@ def run_stats(run_dir) -> dict:
     dev = [r for r in rows if r.get("dev") is not None]
     gn = [float(_num(r["grad_norm"])) for r in tr]
     post = [r for r in tr if _num(r.get("step")) is not None and _num(r.get("step")) > warmup]
-    eff = [float(_num(r["lr"])) * clip / float(_num(r["grad_norm"]))
-           for r in post if _num(r.get("lr")) is not None and float(_num(r["grad_norm"])) > 0]
+    eff = [float(_num(r["lr"])) * clip_coef(float(_num(r["grad_norm"])), clip)
+           for r in post if _num(r.get("lr")) is not None]
     out = {"name": run_dir.name, "metrics": str(run_dir / METRICS), "n_rows": len(rows),
            "n_train_rows": len(tr), "n_dev_rows": len(dev), "clip": clip, "warmup_step": warmup,
            "n_above_clip": sum(1 for g in gn if g > clip),
            "grad_norm": (pctl(gn) | {"max": max(gn)}) if gn else None,
            "frac_above_clip": (sum(1 for g in gn if g > clip) / len(gn)) if gn else None,
            "n_after_warmup": len(post), "n_after_warmup_with_lr": len(eff),
-           "median_lr_eff_after_warmup": statistics.median(eff) if eff else None}
+           "median_lr_times_clip_coef_after_warmup": statistics.median(eff) if eff else None}
     return out
 
 
@@ -112,7 +125,7 @@ def main(argv=None) -> int:
     for name, r in out["runs"].items():
         gn = r["grad_norm"]
         print(f"{name}: 训练行 {r['n_train_rows']}，被裁 {r['frac_above_clip']}，"
-              f"p50={gn['p50'] if gn else None}，等效 lr 中位数={r['median_lr_eff_after_warmup']}")
+              f"p50={gn['p50'] if gn else None}，lr × 裁剪系数中位数={r['median_lr_times_clip_coef_after_warmup']}")
     return 0
 
 

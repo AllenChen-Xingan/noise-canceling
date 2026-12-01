@@ -13,7 +13,8 @@
 - 答案表里记：种子 · 每个文件改名 → 模型 · 片段名 · 每个文件的 sha256（事后核对人手上那份没变）
 - 答案表路径落在听测目录里（含子目录）时直接拒绝：那是踩过的坑
 - **绝不覆盖**（CLAUDE.md 五.1）：听测目录已存在（空目录也算）或答案表已存在就拒绝退出，不写一个字；
-  所有源文件先查一遍，缺一个就什么都不写
+  所有源文件先查一遍，缺一个就什么都不写。答案表用独占创建（`open(..., "x")`）写出，
+  查过之后、写之前万一被别的进程抢先写出了答案表，同样算失败，并把本次刚建的听测目录（只含本次写的文件）撤掉
 """
 from __future__ import annotations
 
@@ -44,6 +45,19 @@ def key_inside_listen_dir(key, listen_dir) -> bool:
 
 def pair_name(pair: int, side: str) -> str:
     return f"pair{pair}-{side}.wav"
+
+
+def remove_written(listen_dir, written) -> None:
+    """撤掉本次刚写的文件，再删听测目录。只删自己写的；目录里若多了别的文件（不是本次写的）就不删目录。"""
+    for p in written:
+        try:
+            Path(p).unlink()
+        except FileNotFoundError:
+            pass
+    try:
+        Path(listen_dir).rmdir()
+    except OSError:
+        pass  # 非空（别人的文件）或已经没了：留着，不动别人的东西
 
 
 def run(src, clips, model_names, *, seed: int, listen_dir, key) -> dict:
@@ -78,21 +92,30 @@ def run(src, clips, model_names, *, seed: int, listen_dir, key) -> dict:
                 raise FileNotFoundError(f"缺文件：{sources[side]}")
         plan.append((i, clip, x, y, sources))
     listen_dir.mkdir(parents=True, exist_ok=False)
-    pairs = []
-    for i, clip, x, y, sources in plan:
-        files = {}
-        for side in SIDES:
-            dst = listen_dir / pair_name(i, side)
-            shutil.copyfile(sources[side], dst)
-            files[dst.name] = sha256_file(dst)
-        pairs.append({"pair": i, "clip": clip, "x": x, "y": y, "files": files})
-    key.parent.mkdir(parents=True, exist_ok=True)
-    if key.exists():  # 查过之后再被别的进程写出来：仍然不覆盖
-        raise FileExistsError(f"答案表已存在，拒绝覆盖：{key}（换一个新的路径）")
-    out = {"seed": seed, "models": models, "clips": clips, "listen_dir": str(listen_dir),
-           "question": "每对三个文件：input 是输入，X / Y 是两版降噪；哪一版更像同一个人、更干净？",
-           "pairs": pairs}
-    key.write_text(json.dumps(out, ensure_ascii=False, indent=2))
+    written = []
+    try:
+        pairs = []
+        for i, clip, x, y, sources in plan:
+            files = {}
+            for side in SIDES:
+                dst = listen_dir / pair_name(i, side)
+                shutil.copyfile(sources[side], dst)
+                written.append(dst)
+                files[dst.name] = sha256_file(dst)
+            pairs.append({"pair": i, "clip": clip, "x": x, "y": y, "files": files})
+        key.parent.mkdir(parents=True, exist_ok=True)
+        out = {"seed": seed, "models": models, "clips": clips, "listen_dir": str(listen_dir),
+               "question": "每对三个文件：input 是输入，X / Y 是两版降噪；哪一版更像同一个人、更干净？",
+               "pairs": pairs}
+        # 独占创建：查过之后万一被别的进程抢先写出答案表，这里就失败，不覆盖旧答案表
+        try:
+            with open(key, "x", encoding="utf-8") as f:
+                f.write(json.dumps(out, ensure_ascii=False, indent=2))
+        except FileExistsError:
+            raise FileExistsError(f"答案表已存在，拒绝覆盖：{key}（换一个新的路径）") from None
+    except BaseException:
+        remove_written(listen_dir, written)  # 失败就撤回本次刚建的东西，不留半个听测包
+        raise
     return out
 
 
