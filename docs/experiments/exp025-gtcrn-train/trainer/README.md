@@ -48,13 +48,14 @@ python export.py --ckpt ~/vdn-data/runs/exp025-B-s0/ckpt/step-0005000.pt --out b
 
 - **裁剪**：`metrics.jsonl` 的每条训练行（第 1 步和每 `log_every` 步）多 4 项，统计的是从上一个记录点到这一步的每一步：
   - `clip_n`：这段窗口有几步
-  - `clip_frac`：其中被梯度裁剪的步占比。裁剪前范数**严格大于** `optim.grad_clip` 才算被裁
+  - `clip_frac`：其中被梯度裁剪的步占比。判据和 `torch.nn.utils.clip_grad_norm_` 逐位一致：缩放系数 `grad_clip / (范数 + 1e-6)` 按 float32 算出来小于 1，才算被裁。所以范数正好等于阈值也算被裁（torch 会缩一点点）
   - `gn_pre_median` · `gn_pre_max`：裁剪前梯度范数的中位数和最大值
-  - 原来的 `grad_norm`（只是记录点那一步的范数）照留。窗口不进检查点，续训后从空开始
+  - 原来的 `grad_norm`（只是记录点那一步的范数）照留。窗口不进检查点，续训后从空开始。训练停下时窗口里剩的几步（不满一个 `log_every`）另记一行，带 `clip_tail: true`，所以每一步都有记录
 - **开发音频**：每次开发评估后，把开发份前 `DEV_AUDIO_N` 段（正本 `trainlog.py`，现为 4）的增强结果写进运行目录：
   - 增强结果：`dev_audio/step-NNNNNNN/enh-i.wav`
   - 参照：`dev_audio/ref/noisy-i.wav`、`clean-i.wav`，只写缺的那几份
-  - 格式：16 kHz、16 位 PCM。写盘失败只记一行 `dev_audio_error`，训练照跑。这几条 wav 只给人听，不进任何判据
+  - 格式：16 kHz、16 位 PCM。写盘失败（磁盘满、不可写，或 libsndfile 自己报错）只记一行 `dev_audio_error`，训练照跑。这几条 wav 只给人听，不进任何判据
+  - 先后：存音频排在每次开发评估的最后，在存 `best.pt` 之后；收到停下请求（信号、时长或花费上限）就立刻不写
   - 开发份的顺序由 `data.dev_seed` 定，所以同一份开发份每次存的是同几段
 - 本机自查（CPU，合成数据，约 10 s）：
 
