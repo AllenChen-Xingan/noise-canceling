@@ -10,6 +10,7 @@ import soundfile as sf
 import torch
 
 import config as cfgmod
+import losses
 import train
 import trainlog
 
@@ -235,6 +236,30 @@ def test_save_dev_audio_stops_between_files(tmp_path, monkeypatch):
     assert not (tmp_path / "dev_audio" / "step-0000001" / "enh-1.wav").exists()
 
 
+def test_save_dev_audio_stops_before_each_reference_write(tmp_path, monkeypatch):
+    """停下的信号在第一份写完之后到：**增强与参照一共只写 1 份**（参照的 noisy / clean 也要先问）。
+
+    全新的运行目录里参照一份都没有，所以第一份 enh-0 之后紧接着要写的正是参照那两份——
+    在写它们之前再问一次，才不会在「已经要停」的时候还多写两份。
+    """
+    calls = []
+    real = trainlog._write_wav
+
+    def spy(path, wav):
+        real(path, wav)
+        calls.append(path.name)
+
+    monkeypatch.setattr(trainlog, "_write_wav", spy)
+    cfg = _cfg(tmp_path)
+    device = torch.device("cpu")
+    model = train.build_model(cfg, device)
+    dev = train.make_source(cfg).dev_batches()
+    assert not (tmp_path / "dev_audio" / "ref").exists()  # 参照全缺，第一份之后本会写 noisy / clean
+    err = trainlog.save_dev_audio(model, dev, device, tmp_path, 1, should_stop=lambda: len(calls) >= 1)
+    assert err is None  # 不是错误，就是停下了
+    assert calls == ["enh-0.wav"]  # 增强 + 参照合起来只有这一次写盘
+
+
 def test_best_pt_is_saved_before_dev_audio(tmp_path, monkeypatch):
     """存档音频排在这一步的最后：写 wav 慢（网络盘 / 磁盘满）时不拖住最好的那份权重。"""
     seen = []
@@ -264,3 +289,33 @@ def test_clip_window_flushed_at_stop_with_tail_row(tmp_path):
     assert sum(r["clip_n"] for r in with_clip) == stop["step"]  # 6 步一个不落
     assert with_clip[-1]["clip_tail"] is True
     assert not any(r.get("clip_tail") for r in with_clip[:-1])  # 只有收尾那一行带标记
+
+
+def test_clip_tail_logged_when_nonfinite_stops(tmp_path, monkeypatch):
+    """损失不是有限数而停：窗口里已经攒下的几步照样记一行（clip_tail），不丢。
+
+    第 4 步的损失换成 NaN：这一步**不进**统计（有限性检查在 `clip.add` 之前），前 3 步都算得到。
+
+    标定与训练用的是同一份前向、同一个训练模式标记，所以坏的那一次按「标定批数 + 4」定位。
+    """
+    cfg = _cfg(tmp_path, **{"schedule.log_every": 4, "schedule.max_steps": 50,
+                            "schedule.eval_every": 1000, "schedule.ckpt_every": 1000})
+    real = losses.TrainLoss.forward
+    bad = cfg.data.calib_batches + 4  # 标定一次一批（都是训练模式），之后第 4 个训练步是坏的
+    n = {"train": 0}
+
+    def boom(self, *a, **k):
+        tot, logs = real(self, *a, **k)
+        if self.training:
+            n["train"] += 1
+            if n["train"] == bad:
+                return tot * float("nan"), logs
+        return tot, logs
+
+    monkeypatch.setattr(losses.TrainLoss, "forward", boom)
+    stop = train.train(cfg)
+    assert stop["reason"] == "nonfinite" and stop["step"] == 3
+    rows = [r for r in _rows(tmp_path / "t") if "clip_n" in r]
+    assert any(r.get("clip_tail") for r in rows)  # 停下时把窗口写掉，不留半截
+    assert sum(r["clip_n"] for r in rows) == 3  # 跑完的 3 步一个不落，坏的第 4 步不算
+    assert rows[-1]["step"] == 3
