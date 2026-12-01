@@ -17,7 +17,7 @@
 
 来源：6 个正式运行（A、B × 种子 0–2）的 `metrics.jsonl`。每个运行 251 条训练行（第 1 步和每 20 步一次），共 1,506 条。读数 `runs/20261201-formal-gn.json`，脚本 `trainer/formal_gn.py`。
 
-| 运行 | 裁剪前范数 p10 · p50 · p90 · 最大 | 超过阈值 3.0 的比例 | 「lr × 3.0 / 范数」中位数（第 500 步后） |
+| 运行 | 裁剪前范数 p10 · p50 · p90 · 最大 | 超过阈值 3.0 的比例 | lr × 裁剪系数 中位数（第 500 步后；系数 = min(1, 3.0 / 范数)） |
 |---|---|---|---|
 | A-s0 | 8.9 · 16.0 · 33.3 · 66 | 251/251 | 1.88e-5 |
 | A-s1 | 8.8 · 17.2 · 33.2 · 105 | 251/251 | 1.86e-5 |
@@ -133,7 +133,7 @@
 
 ## 六、复现
 
-- 代码：本分支 `exp/026-train-diag`，`docs/experiments/exp026-train-diagnosis/trainer/`（pi 写，trainer 审；测试 `tests/` 43 条）
+- 代码：本分支 `exp/026-train-diag`，`docs/experiments/exp026-train-diagnosis/trainer/`（pi 写，trainer 审；测试 `tests/` 48 条）
 - Python：仓库 worktree 根的 `.venv`
 - 命令（在 `trainer/` 下）：
   - `python formal_gn.py <取回包解出的 exp025-formal> --out gn.json`
