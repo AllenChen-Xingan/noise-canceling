@@ -10,6 +10,7 @@
   都存检查点（并补一次开发评估）停下，原因写进 run.json。计费时长含开跑准备，续训时按心跳文件补上被抢占丢的那段
 - 损失不是有限数：唯一的判断是 `guards.is_finite`，读到坏读数就 `guards.require_finite` 抛 `NonFinite`，
   本文件只有一处接住（标定在准备期、其余在训练循环外）。不存坏权重，记 `stop.reason = nonfinite` 停下；
+  窗口里已经跑完的几步先记一行 `clip_tail`，再存现场（014 意外矩阵：训崩记进清单不删）
   之后拒绝在同一 run.name 上续训（014 意外矩阵：训崩记进清单不删）
 - 批归一化默认冻结统计量（`model.bn = frozen`），训练与推理一致
 - 自动保护（guards.py，方案第十二节）：不是有限数另存现场 crash-<步>.pt · 损失猛涨停 · 开发份最好的一次另存 best.pt ·
@@ -31,6 +32,7 @@ import config as cfgmod
 import guards as G
 import losses
 import models
+import trainlog
 from data import frames_mask, make_source
 from official import load_start_state
 from runrec import EMA, RunDir, check_resume, env_info, git_info, start_record
@@ -270,6 +272,8 @@ def _train_locked(cfg, rd, t_proc, cfg_dict, max_wall_s, _signals, _beat_s, _on_
         guard = G.Guard(cfg.limits.expect_s_step)
         if st is not None and st.get("guards") is not None:
             guard.load_state_dict(st["guards"])
+        # 裁剪统计只在内存里、**不进检查点**：续训后窗口从空开始，第一行读数只覆盖续训之后的那些步
+        clip = trainlog.ClipStats(cfg.optim.grad_clip)
         if st is not None:  # 最好的一次取三处里最好的：检查点 · run.json · best.pt 自带的（与权重一起原子存，codex guards 第 1、2 轮）
             for b in (rd.read().get("best"), best_in_file(rd.ckpt_dir / "best.pt", device)):
                 if b is not None and (guard.best is None or b["hybrid"] < guard.best["hybrid"]):
@@ -382,6 +386,10 @@ def _train_locked(cfg, rd, t_proc, cfg_dict, max_wall_s, _signals, _beat_s, _on_
                 rd.write(rec)
             if g["warn"]:
                 guard_event("dev_plateau", message=g["warn"], best=guard.best)
+            # 固定几段存档给人听（#236）排在最后：权重与记录都已落盘，写 wav 再慢也不拖住该停的运行
+            err = trainlog.save_dev_audio(model, dev, device, rd.root, step, should_stop=tick_stop)
+            if err:  # 写盘失败只记一行，不停训练：这几条 wav 不参与任何判据
+                rd.log({"step": step, "dev_audio_error": err})
 
         if st is None:
             rd.save(state(), 0, sc.keep_last)
@@ -416,8 +424,10 @@ def _train_locked(cfg, rd, t_proc, cfg_dict, max_wall_s, _signals, _beat_s, _on_
                 opt.zero_grad(set_to_none=True)
                 loss.backward()
                 gn = torch.nn.utils.clip_grad_norm_(model.parameters(), cfg.optim.grad_clip)
+                gn_pre = float(gn)  # 裁剪前的总范数（clip_grad_norm_ 的返回值就是它）
                 # 损失有限、梯度却不是：不更新，否则 Adam 会把 NaN 写进权重（codex 第 1 轮 #2）
-                G.require_finite("grad_norm", {"grad_norm": float(gn)})  # 抛的这一句必须在 opt.step() 之前
+                G.require_finite("grad_norm", {"grad_norm": gn_pre})  # 抛的这一句必须在 opt.step() 之前
+                clip.add(gn_pre)  # 进本段窗口（坏读数在上面已经抛了，不进统计）
                 opt.step()
                 sched.step()
                 if ema is not None:
@@ -427,7 +437,7 @@ def _train_locked(cfg, rd, t_proc, cfg_dict, max_wall_s, _signals, _beat_s, _on_
                 acct["t_progress"] = time.monotonic()
                 if step % sc.log_every == 0 or step == 1:
                     rd.log({"step": step, "lr": sched.get_last_lr()[0], "billed_s": round(billed(), 2),
-                            "usd": round(usd(), 4), "grad_norm": float(gn), **logs})
+                            "usd": round(usd(), 4), "grad_norm": gn_pre, **clip.flush(), **logs})
                 why = guard.on_train_step(step, logs.get("total", loss.item()), time.monotonic() - t_iter)
                 if why:  # ② 损失猛涨 / ④ 太慢：只停本运行（每个运行各自判）
                     reason = G.pick_reason(why, stop_reason())  # 同时成立时按优先级表挑
@@ -440,6 +450,10 @@ def _train_locked(cfg, rd, t_proc, cfg_dict, max_wall_s, _signals, _beat_s, _on_
                     dev_eval()
                 if step % sc.ckpt_every == 0:
                     rd.save(state(), step, sc.keep_last)
+            # 停下时窗口里可能还剩几步（不满一个 log_every）：单独记一行带 clip_tail，每一步都算得到
+            tail = clip.flush()
+            if tail:
+                rd.log({"step": step, "clip_tail": True, **tail})
             rd.save(state(), step, sc.keep_last)  # 先存：被抢占时可能只剩几秒（codex 第 1 轮 #3）
             if reason == "max_steps" and step > last_eval:  # 只在正常跑完时补评估；上限 / 信号时不再花时间
                 dev_eval()  # 坏读数在这里抛，落到下面唯一的 except
@@ -447,6 +461,11 @@ def _train_locked(cfg, rd, t_proc, cfg_dict, max_wall_s, _signals, _beat_s, _on_
                 rd.save(state(), step, sc.keep_last)
         except G.NonFinite as e:  # 训练里唯一一处接住：损失 / 梯度 / 开发份（含 EMA）/ 补评估
             reason = "nonfinite"
+            # 窗口里已经跑完的几步照样记一行（与正常收尾同一做法）：训崩也不能把这几步的裁剪读数丢掉。
+            # 出坏读数的那一步不在里面——有限性检查在 `clip.add` 之前。
+            tail = clip.flush()
+            if tail:
+                rd.log({"step": step, "clip_tail": True, **tail})
             # 现场留两份：detail 说清是哪一项、什么值；平铺的读数同时保留原来的字段名（grad_norm 等）
             crash(where=e.where, detail=e.detail, **{k: v for k, v in e.detail.items() if k.isidentifier()})
         rec["stop"] = {"reason": reason, "step": step, "billed_s": round(billed(), 2), "usd": round(usd(), 4),
