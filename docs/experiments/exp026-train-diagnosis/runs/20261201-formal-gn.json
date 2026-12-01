@@ -1,0 +1,125 @@
+{
+  "runs_dir": "<取回包解出的 exp025-formal 目录>",
+  "runs": {
+    "exp025-formal-A-s0": {
+      "name": "exp025-formal-A-s0",
+      "metrics": "<取回包解出的 exp025-formal 目录>/exp025-formal-A-s0/metrics.jsonl",
+      "n_rows": 261,
+      "n_train_rows": 251,
+      "n_dev_rows": 10,
+      "clip": 3.0,
+      "warmup_step": 500,
+      "n_above_clip": 251,
+      "grad_norm": {
+        "p10": 8.947342872619629,
+        "p50": 16.04317855834961,
+        "p90": 33.254669189453125,
+        "max": 66.3388442993164
+      },
+      "frac_above_clip": 1.0,
+      "n_after_warmup": 225,
+      "n_after_warmup_with_lr": 225,
+      "median_lr_times_clip_coef_after_warmup": 1.87918450609923e-05
+    },
+    "exp025-formal-A-s1": {
+      "name": "exp025-formal-A-s1",
+      "metrics": "<取回包解出的 exp025-formal 目录>/exp025-formal-A-s1/metrics.jsonl",
+      "n_rows": 261,
+      "n_train_rows": 251,
+      "n_dev_rows": 10,
+      "clip": 3.0,
+      "warmup_step": 500,
+      "n_above_clip": 251,
+      "grad_norm": {
+        "p10": 8.75286865234375,
+        "p50": 17.194316864013672,
+        "p90": 33.16126251220703,
+        "max": 105.34822082519531
+      },
+      "frac_above_clip": 1.0,
+      "n_after_warmup": 225,
+      "n_after_warmup_with_lr": 225,
+      "median_lr_times_clip_coef_after_warmup": 1.8597423667357295e-05
+    },
+    "exp025-formal-A-s2": {
+      "name": "exp025-formal-A-s2",
+      "metrics": "<取回包解出的 exp025-formal 目录>/exp025-formal-A-s2/metrics.jsonl",
+      "n_rows": 261,
+      "n_train_rows": 251,
+      "n_dev_rows": 10,
+      "clip": 3.0,
+      "warmup_step": 500,
+      "n_above_clip": 251,
+      "grad_norm": {
+        "p10": 8.69384479522705,
+        "p50": 16.575950622558594,
+        "p90": 33.956581115722656,
+        "max": 73.46517944335938
+      },
+      "frac_above_clip": 1.0,
+      "n_after_warmup": 225,
+      "n_after_warmup_with_lr": 225,
+      "median_lr_times_clip_coef_after_warmup": 1.818661877051219e-05
+    },
+    "exp025-formal-B-s0": {
+      "name": "exp025-formal-B-s0",
+      "metrics": "<取回包解出的 exp025-formal 目录>/exp025-formal-B-s0/metrics.jsonl",
+      "n_rows": 261,
+      "n_train_rows": 251,
+      "n_dev_rows": 10,
+      "clip": 3.0,
+      "warmup_step": 500,
+      "n_above_clip": 251,
+      "grad_norm": {
+        "p10": 9.47071361541748,
+        "p50": 16.212251663208008,
+        "p90": 33.639671325683594,
+        "max": 66.41374969482422
+      },
+      "frac_above_clip": 1.0,
+      "n_after_warmup": 225,
+      "n_after_warmup_with_lr": 225,
+      "median_lr_times_clip_coef_after_warmup": 1.8936485297529965e-05
+    },
+    "exp025-formal-B-s1": {
+      "name": "exp025-formal-B-s1",
+      "metrics": "<取回包解出的 exp025-formal 目录>/exp025-formal-B-s1/metrics.jsonl",
+      "n_rows": 261,
+      "n_train_rows": 251,
+      "n_dev_rows": 10,
+      "clip": 3.0,
+      "warmup_step": 500,
+      "n_above_clip": 251,
+      "grad_norm": {
+        "p10": 9.111910820007324,
+        "p50": 18.277650833129883,
+        "p90": 33.76313400268555,
+        "max": 160.715576171875
+      },
+      "frac_above_clip": 1.0,
+      "n_after_warmup": 225,
+      "n_after_warmup_with_lr": 225,
+      "median_lr_times_clip_coef_after_warmup": 1.69428775391527e-05
+    },
+    "exp025-formal-B-s2": {
+      "name": "exp025-formal-B-s2",
+      "metrics": "<取回包解出的 exp025-formal 目录>/exp025-formal-B-s2/metrics.jsonl",
+      "n_rows": 261,
+      "n_train_rows": 251,
+      "n_dev_rows": 10,
+      "clip": 3.0,
+      "warmup_step": 500,
+      "n_above_clip": 251,
+      "grad_norm": {
+        "p10": 8.50406551361084,
+        "p50": 16.673181533813477,
+        "p90": 34.98286437988281,
+        "max": 81.57769012451172
+      },
+      "frac_above_clip": 1.0,
+      "n_after_warmup": 225,
+      "n_after_warmup_with_lr": 225,
+      "median_lr_times_clip_coef_after_warmup": 1.832671689664693e-05
+    }
+  }
+}

@@ -1,0 +1,61 @@
+{
+  "seed": 20261201,
+  "models": [
+    "orig",
+    "a_s1"
+  ],
+  "clips": [
+    "car-passenger-s02-mba",
+    "meeting-room-s04-ext",
+    "canteen-s00-mba",
+    "transit-hub-s00-mba"
+  ],
+  "listen_dir": "/Users/allenchen/xingan-chen/B-MyCreate/5-App/noise_canceling/_tmp/20261201-b20/listen",
+  "question": "每对三个文件：input 是输入，X / Y 是两版降噪；哪一版更像同一个人、更干净？",
+  "pairs": [
+    {
+      "pair": 1,
+      "clip": "car-passenger-s02-mba",
+      "x": "a_s1",
+      "y": "orig",
+      "files": {
+        "pair1-input.wav": "c8a692f2d52225562a902fae929d9e6e51be47a602fad8cbb67c03f19329c309",
+        "pair1-X.wav": "edde96e199deaa999fed9c24192605303b7a4e7df29fc1488efc601b6801c1b6",
+        "pair1-Y.wav": "82b20fb47b4d8ac1aaae771c38155651f6efb238fd13b336b695d8e3f484a569"
+      }
+    },
+    {
+      "pair": 2,
+      "clip": "meeting-room-s04-ext",
+      "x": "orig",
+      "y": "a_s1",
+      "files": {
+        "pair2-input.wav": "1ae4879d1c6cbfc495c3169b802da35aa1f990ecdeac1d8dd5fb0cd5548cde21",
+        "pair2-X.wav": "ac2231dbc0e47e3ae0ae68b82785b32ff316955b21a1f2f6bb84e80ed6944bd8",
+        "pair2-Y.wav": "07e8ec9c920412453024f1dce0e40650c5658104d2c899225703f27e22a2ff96"
+      }
+    },
+    {
+      "pair": 3,
+      "clip": "canteen-s00-mba",
+      "x": "a_s1",
+      "y": "orig",
+      "files": {
+        "pair3-input.wav": "00620fbcb36cceda7ab59d90f093f8d9c806f82db0fa0789ee9ea8e7022e62ee",
+        "pair3-X.wav": "56c252c8ab9032ca6e68c06f2231ee8ad8ea8e8fb2a26ff9686d3212243b65c8",
+        "pair3-Y.wav": "9118997712bc3a028b7ece071aa60d32be2e7f804bce199a4f5eb467bc8b77c4"
+      }
+    },
+    {
+      "pair": 4,
+      "clip": "transit-hub-s00-mba",
+      "x": "a_s1",
+      "y": "orig",
+      "files": {
+        "pair4-input.wav": "716bf4166898901e7ee2720a65ff7e182995c87b02f0e04233f25273ba9c5922",
+        "pair4-X.wav": "959ab42a44e634af5e0367a585ccbf00602f115f22870610c74074b98926e5b6",
+        "pair4-Y.wav": "bc54a78d714d722380512db9a26708c566a5b3f178b1bdd163aec69f6be2d640"
+      }
+    }
+  ]
+}
