@@ -9,8 +9,9 @@
   人声 · 噪声五来源逐条相等，RIR 差 2856 条 = 分片时 `rirs.Measured.valid` 判否被丢的数量（build.json dropped_rir
   共 3307，其中训练份 2856 · 开发份 451，两边各自对得上）
 - RNG 的抽取顺序照 `loader._Base.plan`：人声 → 场景 → 3 个噪声成员 → RIR → `mix.plan`。每个样本用
-  `default_rng([seed, SPLIT_CODE["train"], i])`，与真训练同一条流；传一条假 IR 只是为了让 `mix.plan` 的混响分支
-  照样消耗一个随机数（本配方 reverb.prob = 1.0，真训练每段都卷）
+  `default_rng([seed, SPLIT_CODE["train"], i])`；但喂的是定长假波形，`mix.fit` 抽截取起点用的随机数
+  范围随真实音频长度变，所以**只保证分布与抽取顺序一致，不是逐样本重放真训练流**。传一条假 IR 只是为了让
+  `mix.plan` 的混响分支照样消耗一个随机数（本配方 reverb.prob = 1.0，真训练每段都卷）
 
 评测侧：`exp013` build 20261124165427-6323 的 480 段，音频在 AUDIO_ROOT 下。
 - 人声电平 = `dsp.gated_level_db(owner.wav)`（**与 mix.render 同一个电平函数，正本在 exp013**）
@@ -249,7 +250,8 @@ RIR_CATS = (("simulated_rirs/smallroom/", "模拟·小房间"), ("simulated_rirs
 
 
 def rir_category_share(split_="train"):
-    """openslr28-rir 切分表里训练份的 RIR 按路径归类。T60 本机量不出来（音频不在本机）→ 不量化。"""
+    """openslr28-rir 切分表里训练份的 RIR 按路径归类。T60 本机量不出来（音频不在本机）→ 不量化。
+    计数是**筛选前候选池**：分片时 `rirs.Measured.valid` 判否的会在这里显形（比 build.json 的 counts 多）。"""
     rows = split_members("openslr28-rir", split_)
     out, other = {}, 0
     for r in rows:
@@ -263,7 +265,8 @@ def rir_category_share(split_="train"):
     total = len(rows)
     if other:
         out["其他"] = other
-    return {"n": total, "counts": out, "shares": {k: v / total for k, v in out.items()}}
+    return {"n": total, "counts": out, "shares": {k: v / total for k, v in out.items()},
+            "note": "筛选前候选池（切分表），不是实际训练成员"}
 
 
 def rir_overlap_with_eval(eval_recs, split_="train"):
