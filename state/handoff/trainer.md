@@ -1,10 +1,10 @@
 # 现状页 · trainer（批次 20261116-b19）
 
-- **状态**：#236（训练器加两样记录：梯度裁剪统计、开发评估存 wav）做完。分支 `feat/trainer-train-logs`：codex 3 轮，第 2、3 轮无 P0/P1，达停止线；剩下一条 P2 开成 #237。开 PR（Closes #236）交大总管验收。所有 pi 已停
+- **状态**：exp026 训练诊断（#243，分支 `exp/026-train-diag`）。结论写在 `docs/experiments/exp026-train-diagnosis/trainer.md`：①在本次 CPU 实验里，梯度裁剪没有明显缩小 Adam 的步子，步子主要随 lr 变；②A-s1 压噪比原版少 8.5 dB，目标人声多保留 4.5 dB，音质分降最可能因残余噪声（推断）。听测包 4 对在 `_tmp/20261201-b20/listen/`，答案表在仓库 builds/。codex 评审进行中，之后开 PR（Closes #243）
 - **手上**：训练器 · 训练损失 · 模型变体（issue #157）
 - **交代**：`_tmp/20261116-b19/trainer.md`；新规则 `_tmp/20261116-b19/common-pi-rule-20261126.md`（代码派 pi 写）；大总管固定名 `noise-canceling-meta`（人定 2026-11-26，轮换后不变；旧名 noise-canceling-87 停用）
 - **做到哪**（2026-11-26）：#228（正式训练改钉第五批）已合入。cloudrun 跑完正式训练（代码 7b52d395，两台 H100）；trainer 本机读取回包：6 个 best.pt sha256 与清单一致。B 的条件调制层练完仍全为 0（喂全零的直接后果），注意力输出层范数 0.22–0.28，拿掉注意力输出谱变 2.4–3.0%（一段示例录音）。待办 #198 · #210 · #217 · #231 · #233
-- **下一步**：大总管在独立副本里跑 CPU 小训练验收（命令见 trainer/README.md「训练记录」一节和 PR 正文）→ 合并。之后：#237（参照文件检查接住写盘异常）；学习率 / 裁剪 / 衰减的短跑对比，等 7 份成绩单、开训前清单和人点头后另派
+- **下一步**：codex 达停止线 → 推送、开 PR、报大总管。之后由人定：响度对齐后重打音质分（调研 036 V2）、人耳听测、损失里给压噪加权、lr 短跑对比
 
 ## 改了哪些文件
 全部在 `docs/experiments/exp025-gtcrn-train/trainer/`，说明见该目录 `README.md`：
@@ -92,3 +92,4 @@
 - 11-26 训练记录两样（issue #236，分支 feat/trainer-train-logs）：pi trainer-train-logs 提交 b6e51eea..4394afd0（Agent: pi，0.0158 美元），trainer 用 merge 合入（bd8e7b7c）。红灯由 trainer 在 b6e51eea（测试导入即报缺模块）和 13966a72（参照缺一份不补，1 败）的复制件上复现；HEAD 上 test_trainlog + test_train 28 过。本机 CPU 合成数据 20 步：dev_audio 2 个评估目录各 4 个 wav、ref 8 个，都是 16 kHz PCM_16；5 条训练行都有 4 个裁剪字段，clip_n 之和 20。
 - 11-27 收工：pi trainer-train-logs-fix2 提交 2e620755（先红测试），修复改动做到一半被停，trainer 代提交 WIP a3b22d05 后合入。pi 共 0.0324 美元（train-logs 0.0158 + fix2 0.0166）。trainer-b5-pin 那个旧 pi 一直没退出，这次 stop 后 kill -0 确认已退出。WIP 上 test_trainlog 18 过，其余未跑。
 - 11-30 续做 #236：11-27 的 WIP a3b22d05 核过，四条都已改全。先红测试 2e620755 在带 .git 的复制件上 10 败 8 过，HEAD 上 test_trainlog + test_train 40 过、全套 549 过 2 跳过。codex 第 2 轮 2 条 P2 交 pi fix3（038bb0ef..b861f7d5，0.0064 美元）；trainer 复现 038bb0ef 上 2 败，HEAD 上 42 过。codex 第 3 轮无 P0/P1，达停止线；P2 #1 开 #237，P2 #2（交接页过时）当场改。pi 这条线共 0.0388 美元。
+- 12-01 exp026 训练诊断（#243）：pi 4 次（trainer-diag 0.0798、fix1 0.0186、fix2 0.0089 美元，合计约 0.107），trainer 每次复现红绿。真数据：6 个正式运行 1,506 条训练行全部被裁，范数中位数 16–18。CPU 合成 200 步 × 3 组：裁 / 不裁每步更新 5.1e-5 / 4.4e-5，lr 1e-3 为 2.6e-4。8 段评测集：压噪原版 21.6、A-s1 13.1 dB（8/8），目标人声投影 −7.6 → −3.2 dB（8/8）。codex 第 1 轮 P1 3 条、第 2 轮 P1 1 条，都修了。
