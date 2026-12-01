@@ -12,4 +12,6 @@
 | 第 1 轮 #3 P2 | 停下时最后一段裁剪窗口没记 | 属实。fix2：循环结束时补记一行 `clip_tail` |
 | 第 1 轮 #4 P2 | 「被裁」判据与 torch 不一致：torch 乘 `min(1, max_norm/(norm+1e-6))` | 属实（本机读 torch 源码）。fix2：按同一系数判 |
 
-**收工时的状态（2026-11-27）**：fix2 先红测试已提交（2e620755）；修复改动 pi 做到一半被停，trainer 代提交为 WIP（a3b22d05）。WIP 上 `tests/test_trainlog.py` 18 过；`test_train.py` 与全套没在 WIP 上跑，先红是否每条都由修复转绿未逐条核；README 措辞未改；第 2 轮未跑。
+**收工时的状态（2026-11-27，已过时，见下）**：fix2 先红测试已提交（2e620755）；修复改动 pi 做到一半被停，trainer 代提交为 WIP（a3b22d05）。WIP 上 `tests/test_trainlog.py` 18 过；`test_train.py` 与全套没在 WIP 上跑，先红是否每条都由修复转绿未逐条核；README 措辞未改；第 2 轮未跑。
+
+**11-30 续做**：WIP a3b22d05 四条都已改全（读 diff 核过）。先红测试 2e620755 在带 .git 的复制件上 10 败 8 过，覆盖四条；HEAD 上 test_trainlog + test_train 40 过；README 改为按 torch 系数判被裁，并写上 `clip_tail` 行和存音频排在 best.pt 之后、认停下请求。本机 CPU 小训练重跑：dev_audio 两个评估目录各 4 个、ref 8 个，16 kHz PCM_16；5 条训练行 `clip_n` 之和 20，没有 `dev_audio_error`。
