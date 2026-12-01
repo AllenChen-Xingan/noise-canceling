@@ -79,3 +79,5 @@ ts_utc	action	resource_id	gpu	data_center	usd_per_hr	started_utc	ended_utc	hours
 2026-12-01T05:01:58Z	pod_delete	pp7jmrv8y82opq	cpu3c x4	US-MO-1	0.1200	2026-12-01T01:42:36Z	2026-12-01T05:01:58Z	3.3228	0.3987		phase1 a-s0 + orig formal2 offline done 1451 wav each rc0
 2026-12-01T05:05:50Z	pod_delete	bfn1q3l9u0of0b	cpu3c x4	US-MO-1	0.1200	2026-12-01T01:40:32Z	2026-12-01T05:05:50Z	3.4217	0.4106		phase1 a-s1 + a-s2 offline done 1451 wav each rc0
 2026-12-01T06:18:22Z	pod_delete	vwh7dlr58nfg6a	cpu3c x4	US-MO-1	0.1200	2026-12-01T01:41:15Z	2026-12-01T06:18:22Z	4.6186	0.5542		phase1 b-s0 + b-s1 offline done 1451 wav each rc0
+2026-12-01T12:04:18Z	pod_create	53rshxix1mlg7s	cpu3c x4	US-MO-1	0.1200	2026-12-01T12:04:18Z					max_hours=5.5
+2026-12-01T12:07:49Z	pod_delete	53rshxix1mlg7s	cpu3c x4	US-MO-1	0.1200	2026-12-01T12:04:18Z	2026-12-01T12:07:49Z	0.0586	0.0070		开机检查不过，删机：[LOW_DISK] 网络盘剩 24 GB，少于 30 GB，不开训练（已用 176 GB，配额 200 GB）；先清盘
