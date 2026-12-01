@@ -599,3 +599,7 @@
 - 2026-11-27 trainer 可以关了：feat/trainer-train-logs fd14a9e8 已推，未开 PR；#236 修 codex 第 1 轮（2 严重 2 次要）做到一半，WIP a3b22d05；test_trainlog 18 过，全套未跑；pi 全退（含 trainer-b5-pin），pi 花 0.0324 美元。
 - 2026-11-27 cloudrun 可以关了：exp/025-cloud-baseline 855ccda9 已推；评测机 1 已停已删，大总管亲跑 rp.py spend：open_pods 空，合计 23.35/100 美元（评测机 1 花 0.21）；识别 calls 3171 · 0.297 不变。原版离线推理 43 min 未完（估 10，慢 4–5 倍），部分结果取回 eval-formal-m1-partial.tar.gz（14cdf91b…）。机 2、3 没开。登记待定 12-1（重算机数，可能 4 台）· 12-2（#233）。
 - 2026-11-27 收工：4 个手下都「可以关了」，全部已推、pi 全退、云上 0 台；大总管交接页已写。窗口由人关。
+- 2026-11-30 新大总管会话（noise-canceling-meta）接班：读交接页；实测 rp.py spend 云上 0 台、累计 25.18 美元 / 100（网络盘存储费每天约 0.6 在涨）。人回「开始」。
+- 2026-11-30 --continue 重开 vdn:cloudrun（只重算评测机数 · 时限 · 花费，先报不开机，交代 _tmp/20261116-b19/msg-resume-cloudrun-20261130.txt）与 vdn:trainer（续 #236 ①–⑤，pi 上限 0.5 美元，交代 msg-resume-trainer-20261130.txt）。evalcmp · traindata 未重开（等成绩单 / 待命）。
+- 2026-11-30 trainer 报到（noise-canceling-trainer-53）：无残留 pi；分支与远端一致 fd14a9e8；负载 2.2、无 heavy.lock；照交接页 ①–⑤ 续做 #236。
+- 2026-11-30 cloudrun 报重估（提交 53b69bb9，交接页末节）：更正每模型离线推理 89–103 min（1451 文件 · 17412 s 音频）；成绩单约 65 min（推断）。甲 4 台先后约 20 h、最坏 2.65 美元、机 2/3 不满足余量；乙 7 台（先 4 台同时离线推理，再 3 台成绩单）约 12 h、最坏 3.91 美元；识别约 7200 次 0.69 美元（推断）。建议乙，待人定（12-1）。
