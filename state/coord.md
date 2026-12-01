@@ -642,3 +642,14 @@
 - 2026-12-01 evalcmp 列出吃字新增 8 段（3abd06c7）：4 段 3 种子都新增（car-passenger-s02-mba · car-passenger-s05-mba · meeting-room-s04-ext · street-outdoor-s05-mba，推断非识别抖动）；cafe-s01-mba 最像抖动；翻转率未实测。抽听建议原版 vs a-s1 前 4 段。codex 等 B 组后一起审。
 - 2026-12-01 机 8 开机检查 du 超 600 s 未完。大总管定：不重跑 du，写读 1 MB 文件核 sha256 + 主账本可解析、预留 0 后开 b-s1；du 换 df / 加时限记进交接页。
 - 2026-12-01 19:28Z b-s1 第三次在机 8 开跑（RUN 20261201-192756-exp025-b-s1），约 20:35Z 完；开跑前 1 MB 写读 sha 1263a2cc… 一致、主账本 11106 · 1.059156 · 预留 0。
+
+## 当前大事（2026-12-01 起，b20）：exp025 训练为什么没赢原版——找原因
+
+人问「是数据的问题还是哪里的问题」，同意查，并要查文献与工程博客。批次 `_tmp/20261201-b20/`。b19 评测收尾（b-s1 第三次重跑、B 组判读、codex）继续由 cloudrun · evalcmp 做完。
+
+| 手下 | 线 | 管的实体 | 状态 |
+|---|---|---|---|
+| trainer | 步长 / 裁剪 + 损失压噪 · #243 · `exp/026-train-diag` · `../noise_canceling-trainer` | 训练器 · 训练损失 · 检查点 | 已派 |
+| traindata | 训练数据 vs 评测集分布 · #244 · `exp/026-data-vs-eval` · `../noise_canceling-traindata` | 训练数据集 · 混音配方 · 评测集（只读） | 已报到（noise-canceling-traindata-8c），先盘本机分片 |
+| 子代理 | 调研 036 文献与工程博客 · #242 · `research/036-finetune-failure` · `../noise_canceling-lit036` | 调研 036 | 后台在跑 |
+| evalcmp | B 组判读后顺带：非目标场景变化 · 识别翻转率 | 成绩单 · 评测器 | 待 B 组 |
