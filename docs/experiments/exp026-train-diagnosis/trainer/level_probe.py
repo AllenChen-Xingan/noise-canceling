@@ -14,6 +14,11 @@
   给 `listen_pack.py` 当「输入」对照用）
 - 帧分类（与 `src/eval` 的 20 ms 帧同长）：帧长 320 样本、不重叠。人声帧 = 干净轨（owner）帧电平
   ≥ 该片段最大帧电平 − 30 dB；噪声帧 = 低于最大 − 50 dB；两者之间不参与计算（报告里给帧数）。
+- 背景泵动（研究 036 第 8 节 V1）：噪声帧按「距最近人声帧多远」分两类：近 = 200 ms（10 帧）内，
+  远 = 至少 500 ms（25 帧）。`pump_db` = 输出在近处比远处高多少、减去混音在近处比远处高多少；
+  正值 = 人声旁边把背景放开、停顿里压低。另给 `gain_env_corr` = 帧增益 dB 与干净轨包络 dB 的相关系数。
+- 纯噪输入（V1b，`--noise-only`）：没有说话的片段（`noise.wav`）整段过一遍模型，看输出电平起伏比输入大多少
+  （`std_ratio_db` = 输出帧 dB 的标准差 − 输入帧 dB 的标准差）。只取输入电平高于 最大 − 60 dB 的帧。
 """
 from __future__ import annotations
 
@@ -40,6 +45,13 @@ FRAME = 320  # 20 ms
 SPEECH_REL_DB = 30.0  # 人声帧：干净轨帧电平 ≥ max − 30 dB
 NOISE_REL_DB = 50.0  # 噪声帧：干净轨帧电平 < max − 50 dB
 DB_FLOOR = 1e-20  # 与 losses.db10 的下限一致：0 功率不会变成 −inf
+NEAR_FRAMES = 10  # 200 ms：距最近人声帧 ≤ 10 帧算「近」
+FAR_FRAMES = 25  # 500 ms：距最近人声帧 ≥ 25 帧算「远」
+MIN_PUMP_FRAMES = 5  # 近处或远处不足 5 帧就不写 pump_db（数字太小会骗人）
+MIN_CORR_FRAMES = 20  # 帧数不足 20 不写相关系数
+ENV_FLOOR_DB = 60.0  # 包络下限：干净轨帧电平不高于 最大 − 60 dB 时按该值算
+CORR_EPS_DB = 1e-6  # 增益或包络的起伏小于这个值（dB）算「没有起伏」：相关系数没定义，写 null
+STD_FLOOR_DB = 60.0  # 纯噪起伏只算输入电平高于 最大 − 60 dB 的帧
 
 
 # ---------- 音频读写 ----------
@@ -70,6 +82,14 @@ def clip_paths(eval_dir, clip: str) -> tuple[Path, Path]:
         if not p.exists():
             raise FileNotFoundError(f"评测片段缺文件：{p}")
     return mix, owner
+
+
+def noise_path(eval_dir, clip: str) -> Path:
+    """纯噪片段（只有 `noise.wav`，没有人声）：V1b 用。"""
+    p = Path(eval_dir) / clip / "noise.wav"
+    if not p.exists():
+        raise FileNotFoundError(f"纯噪片段缺文件：{p}")
+    return p
 
 
 # ---------- 帧读数 ----------
@@ -105,6 +125,60 @@ def _mean_db(p: np.ndarray, mask: np.ndarray) -> float | None:
     return float(power_db(p[mask].mean()))
 
 
+def noise_distance(n: int, speech: np.ndarray) -> np.ndarray | None:
+    """每一帧到最近人声帧的距离（帧数）；没有人声帧时返回 None。"""
+    s = np.flatnonzero(speech)
+    if s.size == 0:
+        return None
+    idx = np.arange(n)
+    pos = np.searchsorted(s, idx)
+    left = np.where(pos > 0, idx - s[np.clip(pos - 1, 0, s.size - 1)], n)
+    right = np.where(pos < s.size, s[np.clip(pos, 0, s.size - 1)] - idx, n)
+    return np.minimum(left, right)
+
+
+def gain_env_corr(p_mix, p_out, p_own, speech, noise, omax) -> float | None:
+    """帧增益 dB（输出 − 混音）与干净轨包络 dB 的皮尔逊相关系数（只看人声帧与噪声帧）。
+
+    正值 = 人声越响的地方越少压（增益跟着说话走）；负值 = 反着来。包络下限 = 最大 − 60 dB。
+    """
+    sel = speech | noise
+    if int(sel.sum()) < MIN_CORR_FRAMES:
+        return None
+    gain = power_db(p_out[sel]) - power_db(p_mix[sel])
+    env = np.maximum(power_db(p_own[sel]), omax - ENV_FLOOR_DB)
+    if float(gain.std()) < CORR_EPS_DB or float(env.std()) < CORR_EPS_DB:
+        return None  # 一边完全没有起伏（只剩浮点灰尘）：相关系数没有定义，不写 NaN
+    return float(np.corrcoef(env, gain)[0, 1])
+
+
+def pump_db(p_mix, p_out, near, far) -> float | None:
+    """输出在近处比远处高多少、减去混音在近处比远处高多少（dB）。任一侧不足 5 帧就 null。"""
+    if int(near.sum()) < MIN_PUMP_FRAMES or int(far.sum()) < MIN_PUMP_FRAMES:
+        return None
+    d_out = _mean_db(p_out, near) - _mean_db(p_out, far)
+    d_mix = _mean_db(p_mix, near) - _mean_db(p_mix, far)
+    return d_out - d_mix
+
+
+def std_metrics(noise_in, out) -> dict:
+    """纯噪输入：输入 / 输出帧 dB 的时间起伏（标准差）。只取输入电平高于 最大 − 60 dB 的帧。"""
+    n = min(len(noise_in), len(out)) // FRAME
+    if n == 0:
+        raise ValueError("片段太短：不到一帧（320 样本）")
+    p_in = frame_power(noise_in)
+    p_out = frame_power(np.asarray(out, dtype=np.float64)[: n * FRAME])
+    d_in = power_db(p_in)
+    sel = d_in > (float(d_in.max()) - STD_FLOOR_DB)
+    row = {"n_frames": int(n), "frames_used": int(sel.sum()),
+           "in_std_db": None, "out_std_db": None, "std_ratio_db": None}
+    if int(sel.sum()) < 2:  # 一帧（或零帧）算不出起伏
+        return row
+    in_std = float(d_in[sel].std())
+    out_std = float(power_db(p_out[sel]).std())
+    return row | {"in_std_db": in_std, "out_std_db": out_std, "std_ratio_db": out_std - in_std}
+
+
 def frame_metrics(owner, mix, out) -> dict:
     """一个片段、一个模型的读数。owner / mix / out 同长（样本）。"""
     n = min(len(owner), len(mix), len(out)) // FRAME
@@ -115,12 +189,19 @@ def frame_metrics(owner, mix, out) -> dict:
     p_mix, p_out, p_own = frame_power(mix), frame_power(out), frame_power(owner)
     noise_in, noise_out = _mean_db(p_mix, noise), _mean_db(p_out, noise)
     speech_out, speech_own, speech_mix = _mean_db(p_out, speech), _mean_db(p_own, speech), _mean_db(p_mix, speech)
+    dist = noise_distance(n, speech)
+    near = None if dist is None else noise & (dist <= NEAR_FRAMES)
+    far = None if dist is None else noise & (dist >= FAR_FRAMES)
     return {"n_frames": int(n), "speech_frames": int(speech.sum()), "noise_frames": int(noise.sum()),
             "unused_frames": int(n - speech.sum() - noise.sum()), "owner_max_db": omax,
             "noise_in_db": noise_in, "noise_out_db": noise_out,
             "suppression_db": None if None in (noise_in, noise_out) else noise_in - noise_out,
             "speech_delta_db": None if None in (speech_out, speech_own) else speech_out - speech_own,
-            "speech_mix_delta_db": None if None in (speech_out, speech_mix) else speech_out - speech_mix}
+            "speech_mix_delta_db": None if None in (speech_out, speech_mix) else speech_out - speech_mix,
+            "near_frames": 0 if near is None else int(near.sum()),
+            "far_frames": 0 if far is None else int(far.sum()),
+            "pump_db": None if near is None else pump_db(p_mix, p_out, near, far),
+            "gain_env_corr": gain_env_corr(p_mix, p_out, p_own, speech, noise, omax)}
 
 
 # ---------- 模型 ----------
@@ -161,19 +242,28 @@ def enhance(model, mix, device=None) -> np.ndarray:
 
 # ---------- 跑全部 ----------
 
-METRIC_KEYS = ("suppression_db", "speech_delta_db", "speech_mix_delta_db", "noise_in_db", "noise_out_db")
+METRIC_KEYS = ("suppression_db", "speech_delta_db", "speech_mix_delta_db", "pump_db", "gain_env_corr",
+               "near_frames", "far_frames", "noise_in_db", "noise_out_db")
+NOISE_ONLY_KEYS = ("in_std_db", "out_std_db", "std_ratio_db")
 
 
 def _means(rows: list[dict], name: str) -> dict:
-    out = {"clips": sum(1 for r in rows if r["model"] == name)}
-    for k in METRIC_KEYS:
-        vals = [r[k] for r in rows if r["model"] == name and r.get(k) is not None]
-        out[k] = (sum(vals) / len(vals)) if vals else None
-        out[f"{k}_n"] = len(vals)
+    """一个模型的均值：有人声的片段（`clips`）与纯噪片段（`noise_only_clips`）分开平均。
+
+    某一项在几段上是 null（帧数不够）时，均值只用有的那几段，并把段数写进 `<项>_n`。
+    """
+    reg = [r for r in rows if r["model"] == name and not r.get("noise_only")]
+    non = [r for r in rows if r["model"] == name and r.get("noise_only")]
+    out = {"clips": len(reg), "noise_only_clips": len(non)}
+    for keys, group in ((METRIC_KEYS, reg), (NOISE_ONLY_KEYS, non)):
+        for k in keys:
+            vals = [r[k] for r in group if r.get(k) is not None]
+            out[k] = (sum(vals) / len(vals)) if vals else None
+            out[f"{k}_n"] = len(vals)
     return out
 
 
-def run(eval_dir, clips, model_specs, out_dir, device="cpu") -> dict:
+def run(eval_dir, clips, model_specs, out_dir, device="cpu", noise_only_clips=()) -> dict:
     device = torch.device(device) if not isinstance(device, torch.device) else device
     eval_dir, out_dir = Path(eval_dir), Path(out_dir)
     names = [parse_model_spec(s) for s in model_specs]
@@ -190,9 +280,18 @@ def run(eval_dir, clips, model_specs, out_dir, device="cpu") -> dict:
         for name, model in loaded:
             med = enhance(model, mix, device)
             write_wav(out_dir / name / f"{clip}.wav", med)
-            rows.append({"model": name, "clip": clip, **frame_metrics(owner, mix, med)})
-    return {"eval_dir": str(eval_dir), "out_dir": str(out_dir), "clips": list(clips), "models": names,
-            "frames": {"samples": FRAME, "speech_rel_db": SPEECH_REL_DB, "noise_rel_db": NOISE_REL_DB},
+            rows.append({"model": name, "clip": clip, "noise_only": False, **frame_metrics(owner, mix, med)})
+    for clip in noise_only_clips:
+        noise = read_wav(noise_path(eval_dir, clip))
+        write_wav(out_dir / "input" / f"{clip}-noiseonly.wav", noise)
+        for name, model in loaded:
+            med = enhance(model, noise, device)
+            write_wav(out_dir / name / f"{clip}-noiseonly.wav", med)
+            rows.append({"model": name, "clip": clip, "noise_only": True, **std_metrics(noise, med)})
+    return {"eval_dir": str(eval_dir), "out_dir": str(out_dir), "clips": list(clips),
+            "noise_only_clips": list(noise_only_clips), "models": names,
+            "frames": {"samples": FRAME, "speech_rel_db": SPEECH_REL_DB, "noise_rel_db": NOISE_REL_DB,
+                       "near_frames": NEAR_FRAMES, "far_frames": FAR_FRAMES},
             "rows": rows, "means": {n: _means(rows, n) for n in names}}
 
 
@@ -200,6 +299,7 @@ def main(argv=None) -> int:
     ap = argparse.ArgumentParser(description="压噪量与人身电平（exp026 假设 3）")
     ap.add_argument("--eval-dir", required=True, help="评测 build 目录（每段一个文件夹，含 mix.wav · owner.wav）")
     ap.add_argument("--clips", required=True, help="片段名，逗号分隔")
+    ap.add_argument("--noise-only", default="", help="纯噪片段名，逗号分隔（只要 noise.wav；V1b）")
     ap.add_argument("--model", action="append", default=[], required=True,
                     help="orig 或 名字=检查点路径（可多次）")
     ap.add_argument("--out-dir", required=True)
@@ -209,11 +309,13 @@ def main(argv=None) -> int:
     clips = [c.strip() for c in a.clips.split(",") if c.strip()]
     if not clips:
         raise SystemExit("--clips 是空的")
-    out = run(a.eval_dir, clips, a.model, a.out_dir, a.device)
+    noise_only = [c.strip() for c in a.noise_only.split(",") if c.strip()]
+    out = run(a.eval_dir, clips, a.model, a.out_dir, a.device, noise_only_clips=noise_only)
     Path(a.json).write_text(json.dumps(out, ensure_ascii=False, indent=2))
     for name, m in out["means"].items():
-        print(f"{name}: 压低 {m['suppression_db']}，人声对干净轨 {m['speech_delta_db']} dB"
-              f"（{m['clips']} 段）")
+        print(f"{name}: 压低 {m['suppression_db']}，人声对干净轨 {m['speech_delta_db']} dB，"
+              f"泵动 {m['pump_db']} dB（{m['clips']} 段）；纯噪起伏 {m['std_ratio_db']} dB"
+              f"（{m['noise_only_clips']} 段）")
     return 0
 
 
