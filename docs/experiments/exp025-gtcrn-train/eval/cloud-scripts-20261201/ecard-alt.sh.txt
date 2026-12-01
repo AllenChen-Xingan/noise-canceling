@@ -1,0 +1,32 @@
+# 第二段并行用：独立账本 + 独立工作目录跑成绩单（大总管 12-01 问并行时 cloudrun 备）。用法：ALT=m6 bash ecard-alt.sh <系统名>:<run-id> ...
+# 首次运行时把主账本 json 复制成 /workspace/asr-ledger-$ALT/ 下的独立账本（逐笔明细从空开始），批次起点 = 复制时的值。
+# 之后只写独立账本；事后由 cloudrun 在 0 台开机时合并回主账本。
+. /workspace/out/eval/vars.sh
+: "${ALT:?要设 ALT}"
+MAIN=$LEDGER
+LD=/workspace/asr-ledger-$ALT; LEDGER=$LD/asr-openrouter-ledger.json; W=$W-$ALT
+mkdir -p $LD $W
+if [ ! -f $LEDGER ]; then
+  cp $MAIN $LD/main-at-copy.json
+  python3 -c "import json,sys; d=json.load(open(sys.argv[1])); assert d['reserved_usd']==0, d; json.dump(d, open(sys.argv[2],'x'))" $LD/main-at-copy.json $LEDGER
+  python3 -c "import json,sys; d=json.load(open(sys.argv[1])); json.dump({'calls': d['calls'], 'spent_usd': d['spent_usd']}, open(sys.argv[2],'x'))" $LEDGER $W/batch-start.json
+fi
+. /workspace/out/eval/lib-card.sh
+cd $REPO
+export DEBIAN_FRONTEND=noninteractive; dpkg -s libssl-dev >/dev/null 2>&1 || { apt-get update -qq && apt-get install -y -qq libssl-dev >/dev/null; }
+test -x target/release/vdn-eval; ! ldd target/release/vdn-eval | grep -q 'not found' || { echo "STOP vdn-eval 缺库"; exit 62; }
+test -f $W/batch-start.json; test -f $LEDGER
+set -a; . /root/.env.local; set +a
+for pair in "$@"; do
+  NAME=${pair%%:*}; RID=${pair#*:}; D=_tmp/exp016/$NAME/$RID
+  n=$(find $D -name '*.wav' | wc -l); [ $n -eq 1451 ] || { echo "STOP $NAME/$RID 只有 $n 个 wav"; exit 61; }
+  c0=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['calls'])" $LEDGER)
+  t1=$(date +%s)
+  run_card external:$D $NAME
+  c1=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['calls'])" $LEDGER)
+  echo "=== $NAME card seconds=$(( $(date +%s)-t1 )) asr_calls=$((c1-c0))"
+  python3 -c "import json,sys; d=json.load(open(sys.argv[1])); s=json.load(open(sys.argv[2])); print('--- ledger($ALT) calls', d['calls'], 'spent', d['spent_usd'], 'alt_usd', round(d['spent_usd']-s['spent_usd'],4))" $LEDGER $W/batch-start.json
+  echo "--- rows $(wc -l < $RUNS/$RUN/clips.jsonl)"; tail -2 $RUNS/${RUN}-gate.log
+  echo "RUN=$RUN"; echo "=== card $NAME done"
+done
+echo "=== ecard-alt all done"

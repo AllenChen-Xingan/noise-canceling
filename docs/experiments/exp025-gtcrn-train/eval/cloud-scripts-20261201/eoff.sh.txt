@@ -1,0 +1,20 @@
+# 方案乙第一段（D124）：只做离线推理，可连跑几个模型。用法：bash eoff.sh <系统名>:<ONNX 文件名> [...]
+. /workspace/out/eval/vars.sh
+cd $REPO
+E=docs/experiments/exp025-gtcrn-train/eval/run_gtcrn_offline.py
+for pair in "$@"; do
+  NAME=${pair%%:*}; ONNX=$OUT/${pair#*:}; test -f "$ONNX"
+  t0=$(date +%s); echo "=== $NAME offline start $(date -u +%H:%M:%SZ)"
+  np=$( { find _tmp/exp016/$NAME -name "*.part" 2>/dev/null || true; } | wc -l); echo "--- 残留 .part $np 个（上次被打断时写了一半，删掉重写）"
+  find _tmp/exp016/$NAME -name '*.part' -delete 2>/dev/null || true
+  $PY $E --onnx $ONNX --name $NAME --probe | tee $W/probe-$NAME.json
+  $PY -c 'import json,sys; r=json.loads([l for l in open(sys.argv[1]) if l.startswith("{")][-1]); print("--- declared_latency", r.get("declared_latency")); sys.exit(0 if r.get("declared_latency")==256 else 1)' $W/probe-$NAME.json || { echo "STOP 声明延迟不是 256"; exit 60; }
+  pids=(); trap 'kill "${pids[@]}" 2>/dev/null || true' EXIT; trap 'exit 143' INT TERM   # 本块中途退出（失败或被中断）就收掉各片
+  for i in 0 1 2 3; do $PY $E --onnx $ONNX --name $NAME --run-id ${RID:-formal1} --shard $i/4 & pids+=($!); done
+  for p in "${pids[@]}"; do wait $p; done                        # 任何一片非 0 退出，set -e 就停，trap 收掉其余
+  trap - EXIT INT TERM
+  $PY $E --onnx $ONNX --name $NAME --run-id ${RID:-formal1} --finalize
+  n=$(find _tmp/exp016/$NAME/${RID:-formal1} -name '*.wav' | wc -l); echo "--- $NAME wav $n（应为 1451）"; [ $n -eq 1451 ] || { echo "STOP 文件数不对"; exit 61; }
+  echo "=== $NAME offline done seconds=$(( $(date +%s)-t0 ))"
+done
+echo "=== eoff all done"

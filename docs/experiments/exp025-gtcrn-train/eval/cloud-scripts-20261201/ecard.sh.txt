@@ -1,0 +1,22 @@
+# 第二阶段：只跑成绩单（离线推理已在第一阶段做完）。用法：bash ecard.sh <系统名>:<run-id> ...
+# 例：bash ecard.sh exp025-orig:formal2   /   bash ecard.sh exp025-a-s0:formal1 exp025-a-s1:formal1
+. /workspace/out/eval/vars.sh
+. /workspace/out/eval/lib-card.sh
+cd $REPO
+export DEBIAN_FRONTEND=noninteractive; dpkg -s libssl-dev >/dev/null 2>&1 || { apt-get update -qq && apt-get install -y -qq libssl-dev >/dev/null; }
+test -x target/release/vdn-eval; ! ldd target/release/vdn-eval | grep -q 'not found' || { ldd target/release/vdn-eval | grep 'not found'; echo "STOP vdn-eval 缺库"; exit 62; }
+ test -f $W/batch-start.json; test -f $LEDGER
+set -a; . /root/.env.local; set +a
+for pair in "$@"; do
+  NAME=${pair%%:*}; RID=${pair#*:}; D=_tmp/exp016/$NAME/$RID
+  n=$(find $D -name '*.wav' | wc -l); [ $n -eq 1451 ] || { echo "STOP $NAME/$RID 只有 $n 个 wav"; exit 61; }
+  c0=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['calls'])" $LEDGER)
+  t1=$(date +%s)
+  run_card external:$D $NAME
+  c1=$(python3 -c "import json,sys; print(json.load(open(sys.argv[1]))['calls'])" $LEDGER)
+  echo "=== $NAME card seconds=$(( $(date +%s)-t1 )) asr_calls=$((c1-c0))"
+  python3 -c "import json,sys; d=json.load(open(sys.argv[1])); s=json.load(open(sys.argv[2])); print('--- ledger calls', d['calls'], 'spent', d['spent_usd'], 'batch_usd', round(d['spent_usd']-s['spent_usd'],4))" $LEDGER $W/batch-start.json
+  echo "--- rows $(wc -l < $RUNS/$RUN/clips.jsonl)"; tail -2 $RUNS/${RUN}-gate.log
+  echo "RUN=$RUN"; echo "=== card $NAME done"
+done
+echo "=== ecard all done"

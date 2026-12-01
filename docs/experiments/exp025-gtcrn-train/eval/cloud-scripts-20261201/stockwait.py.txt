@@ -1,0 +1,40 @@
+# 等 US-MO-1 的 CPU 机有货再开机（大总管定 12-01）。只读查开机目录，每 60 秒一次，有货时连试 3 次（大总管定 12-01 12:1x），最多 12 小时。
+# cpu3c 有货 -> 查 0 台在开 -> rp.py up --cpu --max-hours H（开不出就接着等）；开成功 exit 0
+# 只有 cpu3g 有货 -> exit 3（要先做「机型可配」才能用）；12 小时没货 -> exit 1
+import json, subprocess, sys, time
+CLOUD = "/Users/allenchen/xingan-chen/B-MyCreate/5-App/noise_canceling-cloudrun/docs/experiments/exp025-gtcrn-train/cloud"
+sys.path.insert(0, CLOUD)
+from rp import load_key
+from rp_client import Client
+ALLOW = set(sys.argv[2].split(",")) if len(sys.argv) > 2 else set()  # 允许已开着的机器（如机 5），其余有开着的就停
+H, DC, STEP, LIMIT, TRIES = sys.argv[1], "US-MO-1", 60, 12 * 3600, 3
+t0 = time.time()
+def log(*a): print(time.strftime("%H:%M:%SZ", time.gmtime()), *a, flush=True)
+def stocked():
+    j = Client(load_key()).get("/v2/catalog/cpus", include="AVAILABILITY", product="POD")
+    return {c["id"] for c in j.get("cpus", []) if any(d.get("id") == DC for d in c.get("dataCenters", []))}
+def open_pods():
+    out = subprocess.run(["python3", "rp.py", "spend"], cwd=CLOUD, capture_output=True, text=True).stdout
+    return [p for p in json.loads(out.strip().splitlines()[-1])["open_pods"] if p not in ALLOW]
+while time.time() - t0 < LIMIT:
+    try:
+        s = stocked()
+    except Exception as e:
+        log("查目录出错", str(e)[:200]); s = set()
+    log("US-MO-1 有货：", sorted(s) or "无")
+    if "cpu3c" in s:
+        if open_pods():
+            log("已有开着的机器，停", open_pods()); sys.exit(0)
+        for k in range(TRIES):
+            if open_pods():
+                log("已有开着的机器，停", open_pods()); sys.exit(0)
+            r = subprocess.run(["python3", "rp.py", "up", "--cpu", "--max-hours", H, "--dc", DC, "--yes"], cwd=CLOUD, capture_output=True, text=True)
+            out = (r.stdout + r.stderr).strip().splitlines()
+            if r.returncode == 0:
+                print("\n".join(out[-8:])); log("开机成功"); sys.exit(0)
+            log(f"开机失败（第 {k+1} 次）：", out[-1][:120] if out else r.returncode)
+            time.sleep(10)
+    elif "cpu3g" in s:
+        log("只有 cpu3g 有货，要先做机型可配"); sys.exit(3)
+    time.sleep(STEP)
+log("12 小时没货"); sys.exit(1)
