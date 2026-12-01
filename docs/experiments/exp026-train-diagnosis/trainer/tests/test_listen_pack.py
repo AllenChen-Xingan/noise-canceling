@@ -17,6 +17,10 @@ def _sha(p):
     return hashlib.sha256(p.read_bytes()).hexdigest()
 
 
+def _sha_of_bytes(b):
+    return hashlib.sha256(b).hexdigest()
+
+
 def _src(tmp_path):
     """level_probe 的输出目录布局：input/<片段>.wav 与 <模型>/<片段>.wav，每个文件内容不同。"""
     src = tmp_path / "probe"
@@ -122,6 +126,31 @@ def test_refuses_existing_key_file(tmp_path):
         lpk.run(src, CLIPS, MODELS, seed=1, listen_dir=tmp_path / "listen", key=key)
     assert key.read_text() == "{\"old\": 1}"
     assert not (tmp_path / "listen").exists()
+
+
+def test_key_created_between_check_and_write_is_not_overwritten(tmp_path, monkeypatch):
+    """查过之后、写之前别的进程写出答案表：必须失败，旧答案表一字不改，本次听测目录也不留。
+
+    用唯一的写入（`open(path, "x")`）挡；不能在检查后再 `write_text`（那会覆盖）。
+    """
+    src = _src(tmp_path)
+    key = tmp_path / "key.json"
+    old = '{"old": 1}'
+    real_sha = lpk.sha256_file
+
+    def sha_and_sneak(p):
+        h = real_sha(p)
+        if not key.exists():                 # 模拟另一个进程抢先写出答案表
+            key.write_text(old)
+        return h
+
+    monkeypatch.setattr(lpk, "sha256_file", sha_and_sneak)
+    listen = tmp_path / "listen"
+    with pytest.raises(FileExistsError, match="答案表"):
+        lpk.run(src, CLIPS, MODELS, seed=1, listen_dir=listen, key=key)
+    assert _sha(key) == _sha_of_bytes(old.encode())
+    assert key.read_text() == old
+    assert not listen.exists()
 
 
 def test_refuses_missing_source_before_writing_anything(tmp_path):
