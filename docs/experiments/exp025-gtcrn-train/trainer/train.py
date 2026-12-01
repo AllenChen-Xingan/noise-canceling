@@ -10,6 +10,7 @@
   都存检查点（并补一次开发评估）停下，原因写进 run.json。计费时长含开跑准备，续训时按心跳文件补上被抢占丢的那段
 - 损失不是有限数：唯一的判断是 `guards.is_finite`，读到坏读数就 `guards.require_finite` 抛 `NonFinite`，
   本文件只有一处接住（标定在准备期、其余在训练循环外）。不存坏权重，记 `stop.reason = nonfinite` 停下；
+  窗口里已经跑完的几步先记一行 `clip_tail`，再存现场（014 意外矩阵：训崩记进清单不删）
   之后拒绝在同一 run.name 上续训（014 意外矩阵：训崩记进清单不删）
 - 批归一化默认冻结统计量（`model.bn = frozen`），训练与推理一致
 - 自动保护（guards.py，方案第十二节）：不是有限数另存现场 crash-<步>.pt · 损失猛涨停 · 开发份最好的一次另存 best.pt ·
@@ -460,6 +461,11 @@ def _train_locked(cfg, rd, t_proc, cfg_dict, max_wall_s, _signals, _beat_s, _on_
                 rd.save(state(), step, sc.keep_last)
         except G.NonFinite as e:  # 训练里唯一一处接住：损失 / 梯度 / 开发份（含 EMA）/ 补评估
             reason = "nonfinite"
+            # 窗口里已经跑完的几步照样记一行（与正常收尾同一做法）：训崩也不能把这几步的裁剪读数丢掉。
+            # 出坏读数的那一步不在里面——有限性检查在 `clip.add` 之前。
+            tail = clip.flush()
+            if tail:
+                rd.log({"step": step, "clip_tail": True, **tail})
             # 现场留两份：detail 说清是哪一项、什么值；平铺的读数同时保留原来的字段名（grad_norm 等）
             crash(where=e.where, detail=e.detail, **{k: v for k, v in e.detail.items() if k.isidentifier()})
         rec["stop"] = {"reason": reason, "step": step, "billed_s": round(billed(), 2), "usd": round(usd(), 4),
