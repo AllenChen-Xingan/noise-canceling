@@ -668,3 +668,6 @@
 - 2026-12-01 PR #249（训练诊断）合并 9010e831，#243 关。evalcmp 交 PR #251（判读全套，codex 4 轮停止线）：退回补 v2/v3 测试。本机识别账本合并、#239–#241、du、CI 取消记入 backlog；521 补评论进 #241。
 - 2026-12-01 人定 D126（会议室只留主说话人）· D127（暂停 B）· D128（先做不花钱的准备）。PR #251 大总管复跑 7 过、CI 过 → 合并。exp026 汇总 docs/experiments/exp026-train-diagnosis/summary.md。b20 诊断这件大事收口。
 - 2026-12-01 人定 D129（四个方向同时试，含认人 GTCRN），计划 docs/plan/015_four-directions.md。大总管轮换：写交接页，开新会话做 b21。
+
+## 下一件大事（b21，2026-12-01 起，新大总管接）：四个方向同时试（D129）
+计划 `docs/plan/015_four-directions.md`；交接 `state/handoff/coordinator.md`。b20 诊断收口：手下全关、云上 0 台、累计 28.67 / 100 美元。
