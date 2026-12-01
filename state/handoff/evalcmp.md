@@ -84,3 +84,82 @@
 - 偶发失败照实写：只出现过 1 次，并行重跑 13/13 通过，补了夹具隔离，根因未证实，见 #161
 - 新 build：`builds/20261124165427-6323`，本机与云上交叉核对用 `compare_builds.py`
 - 加的测试：compare 单元 17 条（自比全不确定、真实打分压低 6 dB 判退、段数不一致双向、否决三态、判断边界等）· compare_out 2 条 · early 4 条 · e2e 早期参考旁列 + 生成行解析 + 夹具隔离 · 规约表比对 2 条 · exp013 Python `test_early.py` 10 条 · `test_compare_builds.py` 3 条
+
+---
+
+# 第二条线：exp025 原版 GTCRN 不回混基线（分支 `exp/025-baseline-scorecard`，大总管 noise-canceling-df 交代）
+
+状态：代码与文档已收尾，codex 停止线满足（第 15、16 轮无 P0/P1），等大总管验收、开 PR；正式跑 480 段要另申请名额
+
+## 交付
+- `vdn-eval scorecard --no-safety`（不回混口径，`Suite::without_safety`），`meta` 记 `safety` 与 `asr`（后端、型号、各后端段数、不一致率、停发原因）
+- 识别改走 OpenRouter（D103）：`src/eval/src/qa/asr_or.rs`（型号正本 `qwen/qwen3-asr-1.7b-20260813`；每个请求带 `data_collection = deny`；密钥经标准输入；退避重试；8 路并发）· `asr_ledger.rs`（账本：跨进程锁、原子落盘、先预留后结算、待核标记）· `asr.rs`（按段路由后端、预取、失败记忆与停发、`REPEATS` / `SPOT_FRACTION` / `MAX_UNSTABLE_RATE`）
+- 外发按 D104（人定）：480 段都可送识别、存 RunPod 网络盘；exp013 README 补了 MIT、ACE 的指针
+- `vdn-eval compare` 核同一批音频：`ClipRow::mix_sha256` 写进 `clips.jsonl`，两边哈希不同就拒绝，缺哈希计 `unverified_pairs`（大总管转来的 traindata 线索，属实）
+- `docs/experiments/exp025-gtcrn-train/baseline/`：README（跑法、外发、估时与费用、验收、差距表判据）· `gap.py`（弱项表 / 提升空间表，完整性判据、边界并列）· `merge.py`（合并 / 只对拍，核同一批音频、并集比项）· `subset.py` · 测试 37 条 · 冒烟与提升空间预览结果
+
+## 实测
+- 5 段冒烟（本机 release，负载约 6.9，只作估时）：GTCRN + DSP 每段 1.4 s；评分模型每段 7.3 s；本机识别每次 1.75 s；对 exp021 不回混 19 项有配对、18 项差 0，只有 V-TIMBRE 不同（#119 改了量法）
+- OpenRouter 真调用 3 次（同一条 LibriSpeech 干净人声 12 s）：逐字相同；每次 0.00009 美元；1.44 / 20.69 / 0.66 s；日志 `_tmp/exp025-asr-real-20261124-194229.log`，密钥不在日志里
+
+## 待人 / 大总管
+- 识别费 15 美元按**软上限**执行（人定，D103 补充）；OpenRouter 侧额度 100 美元
+- 场景依据（弱项表还是提升空间表）基线出数后交人定
+- 遗留 P2：#180（HTTP 200 内嵌可重试错误不退避）；#161（偶发 e2e 失败，上一条线）
+
+## 流水（这条线）
+- 11-25 写跑法、`--no-safety`、`gap.py` / `merge.py` / `subset.py`；5 段冒烟（名额内）
+- 11-25 D103：查 OpenRouter 公开模型列表，D103 写的型号不存在，大总管改用 1.7B；写 OpenRouter 后端与测试
+- 11-25 外发许可核对（只读公开页）：480 段里只有 20 段无疑问；MIT 原页没写许可；人定 D104
+- 11-25 真调用可复现测试通过；并发、账本、停发按 codex 一轮轮补（第 5–16 轮，处理记录在本机 `_tmp/reviews/exp025-response-*.md`）
+
+## 账本护栏（feat/asr-ledger-guard，2026-11-24）
+- 已做（先红后绿）：缺账本拒发 · 显式 `--init-ledger` / `VDN_ASR_INIT_LEDGER=1` 才新建（created 四键、不记主机名）· `.sealed` 拒发 · `VDN_ASR_LEDGER` / `--asr-ledger` 可配路径
+- 顺带：账本与路由文件的错误只写文件名，不带目录（会进成绩单 meta.asr，仓库已公开）
+- 验证：vdn-eval 单元 226 条、clippy、tidy 过；codex 2 轮，第 2 轮无 P0/P1
+- 整套集成测试由大总管跑，算验收；未推送
+- 待命：云上基线结果回来后核对、出两张差距表（结论留空）、合并并封存本机账本；ort 在云上链接不过时可能要改成运行时加载
+
+## 识别补跑前的备选办法（2026-11-25，建议待大总管定）
+依据（实测，480 段缓存）：两次都有的 567 对里，修好判法后仍有 102 对字词不同（18%）。每段要三条音频都稳定才有吃字值，按独立估算约 45% 的段会判「不知道」（推断）。修复前覆盖到的 189 段里实测 107 段（57%）是「不知道」。
+费用口径：整套 480 段 × 3 条 × 2 次 = 2880 次，每次约 12 秒 × 0.000008 美元 ≈ 0.0001 美元，合计约 0.28 美元（账本口径）。
+
+| 办法 | 加多少费用 | 和 D28「不用 whisper」 | 还剩多少段「不知道」 |
+|---|---|---|---|
+| A 有分歧才调第 3 次，按分词后取多数 | 约 +18% 次数，约 +0.05 美元 | 不冲突（同一个模型） | 三次互不相同的才剩；比例未量化，补跑时实测 |
+| B 两次都用：吃字取两次的平均，分歧大小另记一个读数 | 0 | 不冲突 | 因不稳定而判「不知道」的降到 0；要改规则 V7 的「剔除」，属于规则改动 |
+| C 查接口能不能钉温度或随机种子 | 一次试调约 0.0003 美元 | 不冲突 | 能钉住就接近 0；文档没写这个参数，要实测 |
+| D 换一个识别模型 | 看型号 | 换 whisper 就冲突；别的型号要另调研 | 未知 |
+
+我的建议：先做 C（几乎不花钱）。钉不住就用 A，A 不改判据。B 要改规则，要人定。
+
+## 探针去重 + 识别取多数（fix/asr-probe-dedup，2026-11-25）
+
+- 起因：钉温度探针（cloudrun 跑）温度 0 钉不住，15 条里 1 条三次不一致（6.7%，线 2%）；探针输入 20 个文件去重后 15 条，旧代码不去重
+- 改了什么：`asr-probe` 按 sha256 去重、报告 `duplicates`；识别前两次分词后不同就补第 3 次取多数（A），正本 `src/eval/src/qa/asr_vote.rs`（`TIE_BREAK_REP` = 3、`MAJORITY` = 2），接进 `Asr::transcribe` 与 `Asr::prefetch`（拆到 `asr_prefetch.rs`）；`meta.asr` 新增 `tie_breaks` · `tie_break_missing` · `no_majority`
+- pi：`evalcmp-votecount`（isoquant/deepseek-v4.1-flash-1017-fast），提交 `98bdfa6b..acc34d33`（3 个，Agent: pi），花费 0.0153 美元；我读 diff、在 98bdfa6b 上实测新测试 5 条红、合入后全量重跑通过，再快进合入
+- codex 评审（gpt-6-astra，只读，medium）：2 轮，P0×0 P1×0；第 1 轮 P2×2 全改，第 2 轮 P2×1 → #196；轮次原文在本 worktree `_tmp/reviews/probe-vote-codex-{1,2}.md`
+- 验证：`cargo fmt --check` · workspace clippy `-D warnings` · `xtask tidy` · `cargo test --workspace`（99 组全过）
+
+## 场景差距表第二版（exp/025-gap-v2，2026-11-26）
+
+- 输入：cloudrun-39 识别补跑（云上 4 片，main ab0f4f0a，+1953 次 · +0.187488 美元），结果进仓 `docs/experiments/exp025-gtcrn-train/baseline/runs/rerun-20261126-013313/`
+- 核对（实测）：混音 sha 480/480 同 run480；非吃字判定 0 变；每场景不过数增量 = 该场景吃字不过卡数；`gap.py` 重跑第一版输入逐字节相同；`--from-clips` 重汇总与补跑成绩单一致
+- 表：`docs/experiments/exp025-gtcrn-train/baseline/gap/v2-20261126/README.md`。前 4 rail-air-cabin · canteen · meeting-room · transit-hub，与临时选定重合 1 →「不一致」；28 段没值全当过 / 全当不过，前 4 与判定都不变
+- 没派 pi：这条线没有产品代码改动，只有数据与文档；敏感性改分脚本留在主目录 `_tmp/20261126-gap-v2/sens/sens.py`（不进仓）
+- 收口（2026-11-26）：PR #208 已合并；人按第二版表定加训场景 = 弱项表前 4（D113）。之后待命：正式训练出模型后出新成绩单与配对比较
+
+## 练完怎么评（开训前清单第 7 项，exp/025-eval-plan，2026-11-26）
+
+- 计划：`docs/experiments/exp025-gtcrn-train/eval-plan.md`（评测集 6323 · 原版读数 rerun-20261126-013313 · 甲路离线 / 乙路流式 · 配对比较命令 · 014 第三节逐条落到评分项 · 「人耳未测」「只在合成集上判」· 估时与识别费）
+- 新工具（pi 写，我审、合、重跑）：
+  - `docs/experiments/exp025-gtcrn-train/eval/run_gtcrn_offline.py` · `parity.py` · `test_offline.py`（28 条）：pi `evalcmp-offline`，0.10 美元
+  - `vdn-eval accept`（`src/eval/src/scorecard/accept.rs` + `accept/{inputs,judge}.rs`）与阈值正本 `SC-ACCEPT`（`thresholds/accept.rs`，014 第三节标键并有比对测试 `accept_doc.rs`）：pi `evalcmp-accept`，约 0.55 美元
+- 真实对拍（实测）：官方权重内置流式 vs 离线甲路，冒烟 5 段，22 项 76 对最大差 3.8e-5（容差 1e-3），单侧缺值 0，9 项未验证（不带 --qa）。输出 `eval/runs/parity-20261126/`
+- codex 评审（gpt-6-astra，只读，medium，按代码文件做 doc 型；diff 型被 hashes.txt 的假手机号拦）：13 轮，P1 依次 5·3·3·3·2·0·1·0·1·1·1·0·0；第 12、13 轮无 P0/P1 即停，剩余 P2 0。P1 全是「缺数时会不会误判过」，第 4、5、10 轮按「同类第三次改结构」改成：--suite 为准的应有清单、卡状态从绑定的 clips.jsonl 重新汇总、每份比较逐片段核覆盖、`item_complete` / `values_complete` 两个统一函数。处理记录在本 worktree `_tmp/reviews/evalplan-code-response-*.md`
+- 记录在案：
+  - #216：exp016 `_ext.py` 写死旧 build 17f5（这次不修）
+  - 历史里有一个未推送提交（47e8c89a）写了本机绝对路径：已在新提交里换掉，大总管改写未推送历史后才推
+  - 离线脚本 `rel()` 原先会写本机绝对路径，已修并有测试
+  - 本机负载：一次在 1 分钟负载 20.5 时批了 pi 跑整包测试（超线），之后改成负载 < 20 且无 heavy.lock 才自动批
+  - trainer 的 `losses.window()` 用 float32，和产品窗最多差 7.1e-7（不影响训练与评测，由 trainer 定改不改）
