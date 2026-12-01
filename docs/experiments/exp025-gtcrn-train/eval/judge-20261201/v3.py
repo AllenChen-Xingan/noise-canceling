@@ -18,16 +18,14 @@ REPS, LEVEL, SEED = 10_000, 0.95, 20261201
 
 
 def load(root, sys_name):
-    vals, veto, scene = {}, {}, {}
+    vals, scene = {}, {}
     for line in open(f"{root}/{sys_name}/clips.jsonl"):
         r = json.loads(line)
         scene[r["clip"]] = r["scene"]
         for s in r["scores"]:
             if s["v"] in ITEMS and isinstance(s.get("value"), (int, float)):
                 vals[(r["clip"], s["v"])] = float(s["value"])
-            if s["v"] == "V-EAT-ASR":
-                veto[r["clip"]] = s.get("veto")
-    return vals, veto, scene
+    return vals, scene
 
 
 def source_of(clip):
@@ -72,7 +70,7 @@ def fmt(r):
 
 def main(root):
     data = {s: load(root, s) for s in SYSTEMS}
-    scene = data["exp025-orig"][2]
+    scene = data["exp025-orig"][1]
     scopes = [("全部 480 段", list(scene))] + [
         (t, [c for c in scene if scene[c] == t]) for t in TARGETS
     ]
@@ -97,17 +95,16 @@ def main(root):
             print(f"| {name} | " + " | ".join(fmt(r) for r in ro) + " | "
                   + " | ".join(fmt(r) for r in rs) + f" | {verdict}（种子间最大 |差| {noise:.3f}） |")
         print()
-    print("## V-EAT-ASR 否决翻转（逐段，判不了的段不算）\n")
-    print("| 对比 | 共同可判段 | 前者否决 | 后者否决 | 新增 | 消失 | 翻转合计 |")
+    print("## V-EAT-ASR 否决翻转（读 compare.json 的逐段否决，口径与 compare 相同；一边判不了的段不算）\n")
+    print("| 对比 | 前者否决 | 后者否决 | 新增 | 消失 | 翻转合计 | 一边判不了 |")
     print("|---|---|---|---|---|---|---|")
-    for a, b in vs_orig + seed_pairs:
-        va, vb = data[a][1], data[b][1]
-        both = [c for c in va if c in vb and va[c] is not None and vb[c] is not None]
-        new = sum(1 for c in both if vb[c] and not va[c])
-        gone = sum(1 for c in both if va[c] and not vb[c])
-        print(f"| {b[7:]} vs {a[7:]} | {len(both)} | {sum(1 for c in both if va[c])} | "
-              f"{sum(1 for c in both if vb[c])} | {new} | {gone} | {new + gone} |")
-
+    names = [(f"a-s{k}-vs-orig", f"a-s{k} vs 原版") for k in range(3)] + [
+        (f"noise-a-s{x}-s{y}", f"a-s{y} vs a-s{x}") for x, y in [(0, 1), (0, 2), (1, 2)]]
+    for d, label in names:
+        cmp = json.load(open(f"{root}/cmp/{d}/compare.json"))
+        v = next(x for x in cmp["scopes"][0]["vetoes"] if x["v"] == "V-EAT-ASR")
+        n, g = len(v["new_in_b"]), len(v["gone_in_b"])
+        print(f"| {label} | {v['a']} | {v['b']} | {n} | {g} | {n + g} | {len(v['undecided'])} |")
 
 if __name__ == "__main__":
     main(sys.argv[1])
