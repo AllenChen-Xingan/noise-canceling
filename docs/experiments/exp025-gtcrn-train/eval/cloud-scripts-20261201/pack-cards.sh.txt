@@ -1,0 +1,19 @@
+# 按执行单第五节打包 7 份成绩单的小文件（不含音频、ONNX）。输出 /workspace/out/cards-20261201.tgz
+. /workspace/out/eval/vars.sh
+RUNLIST="20261201-122056-exp025-orig 20261201-131455-exp025-a-s0 20261201-140620-exp025-a-s1 20261201-150125-exp025-a-s2 20261201-144120-exp025-b-s0 20261201-174643-exp025-b-s1 20261201-180546-exp025-b-s2"
+L=/tmp/cards.list; : > $L
+cd $REPO
+R=docs/experiments/exp025-gtcrn-train/eval/runs
+for r in $RUNLIST; do
+  for f in scorecard.json scorecard.md clips.jsonl; do test -f $R/$r/$f; echo $R/$r/$f >> $L; done
+  for i in 0 1 2 3; do test -f $R/$r-s$i/scorecard.json; echo $R/$r-s$i/scorecard.json >> $L; echo $R/$r-s$i.log >> $L; done
+  echo $R/$r-gate.log >> $L; echo $R/$r-gate.start.json >> $L
+done
+find docs/experiments/exp025-gtcrn-train/eval/builds -path '*-formal[12]/*' -type f ! -name '*.wav' ! -name '*.onnx' -size -5M >> $L
+for f in _tmp/eval-formal/onnx/SHA256SUMS _tmp/eval-formal/probe-*.json _tmp/eval-formal/batch-start.json _tmp/eval-formal-m6/batch-start.json _tmp/eval-formal-m7/batch-start.json _tmp/eval-formal/src-diff.txt; do [ -f $f ] && echo $f >> $L; done
+mkdir -p /tmp/cardsx/ledger; cp /workspace/asr-ledger/asr-openrouter-ledger.json /tmp/cardsx/ledger/main-final.json
+tail -n 7935 /workspace/asr-ledger/asr-openrouter-ledger.json.calls.jsonl > /tmp/cardsx/ledger/batch-new.calls.jsonl
+grep -c . $L; xargs -a $L ls -la | awk '{s+=$5} END {print s " bytes"}'
+grep -E -l 'sk-or-|OPENROUTER_API_KEY=' $(cat $L) /tmp/cardsx/ledger/* && { echo "STOP 有密钥字样"; exit 9; }
+tar czf /workspace/out/cards-20261201.tgz -T $L -C /tmp/cardsx ledger
+ls -la /workspace/out/cards-20261201.tgz

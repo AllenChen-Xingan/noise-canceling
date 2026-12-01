@@ -1,0 +1,66 @@
+# 账本 json 和逐笔明细对不上时以明细为准补齐（大总管 12-01 定 A）。只在没有成绩单在跑时运行。
+# 用法：python3 reconcile-ledger.py <账本> <基准次数> <基准金额> <基准明细行数> <RUN 名> [--do]
+#   基准 = 上次核对过的点（如 merge-alt 合并后：9398 次 0.895188 美元 8225 行）。
+#   之后新增的明细行全部 200 且第 1 次尝试时，账本应为 基准次数 + 新增行数、基准金额 + 新增 booked_usd 之和、预留 0。
+# 不带 --do 只打印；带 --do：拿锁 → 备份 → 写 .tmp → fsync → 读回一致 → 改名 → 复核。
+import fcntl, hashlib, json, os, shutil, sys, time
+
+led, base_calls, base_usd, base_rows, run = sys.argv[1], int(sys.argv[2]), float(sys.argv[3]), int(sys.argv[4]), sys.argv[5]
+do = "--do" in sys.argv[6:]
+det = led + ".calls.jsonl"
+
+
+def fail(msg):
+    print("停：" + msg, flush=True)
+    sys.exit(2)
+
+
+def sha(p):
+    return hashlib.sha256(open(p, "rb").read()).hexdigest()
+
+
+rows = [json.loads(l) for l in open(det)]
+new = rows[base_rows:]
+if any(r.get("status") != 200 or r.get("attempt") != 1 for r in new):
+    fail("新增明细里有非 200 或重试行，不能按行数算次数")
+d0 = json.load(open(led))
+if d0.get("review"):
+    fail(f"账本有待核项：{d0['review']}")
+want_calls, want_usd = base_calls + len(new), round(base_usd + sum(r["booked_usd"] for r in new), 9)
+dc, du = want_calls - d0["calls"], round(want_usd - d0["spent_usd"], 9)
+print(f"账本 {d0['calls']} 次 {d0['spent_usd']:.6f} 美元 预留 {d0['reserved_usd']:.6f}；明细 {len(rows)} 行（基准后 {len(new)} 行）")
+print(f"按明细应为 {want_calls} 次 {want_usd:.6f} 美元 预留 0；要补 {dc} 次 {du:.6f} 美元")
+if dc < 0 or du < -1e-9:
+    fail("账本比明细还多，不是丢更新，要人看")
+if not do:
+    sys.exit(0)
+ts = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+bj = f"{led}.before-reconcile-{ts}.json"
+with open(led + ".lock", "a") as lk:
+    fcntl.flock(lk, fcntl.LOCK_EX)
+    d = json.load(open(led))
+    if d != d0:
+        fail("核对后账本又变了，有进程在写")
+    shutil.copy2(led, bj)
+    d["adjustments"] = d.get("adjustments", []) + [{
+        "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "kind": "reconcile-to-details", "run": run,
+        "calls": dc, "spent_usd": du, "released_reserved_usd": d0["reserved_usd"],
+        "backup": os.path.basename(bj), "backup_sha256": sha(bj),
+        "note": "4 片并发跑完后账本 json 少记 2 笔、挂 3 笔在途预留，明细全为 200；推断同机并发写账本丢了更新（锁在网络盘上不可靠）。以明细为准补齐（大总管 2026-12-01 定 A，issue #241）"}]
+    d.update(calls=want_calls, spent_usd=want_usd, reserved_usd=0.0)
+    text = json.dumps(d, indent=2, ensure_ascii=False)
+    with open(led + ".tmp", "w") as f:
+        f.write(text)
+        f.flush()
+        os.fsync(f.fileno())
+    if open(led + ".tmp").read() != text:
+        os.remove(led + ".tmp")
+        fail("读回的临时文件不一致（盘在吞写？），原账本没动")
+    os.replace(led + ".tmp", led)
+    fcntl.flock(lk, fcntl.LOCK_UN)
+b = json.load(open(led))
+nrows = sum(1 for _ in open(det))
+if (b["calls"], round(b["spent_usd"], 9), b["reserved_usd"], b["calls"] - nrows) != (want_calls, want_usd, 0.0, base_calls - base_rows):
+    fail(f"写后复核不过：{b['calls']} 次 {b['spent_usd']} 预留 {b['reserved_usd']}，明细 {nrows} 行。备份 {bj}")
+print(f"已补齐：{b['calls']} 次 {b['spent_usd']:.6f} 美元 预留 0，次数 − 明细行数 = {b['calls'] - nrows}（与基准一致），sha256 {sha(led)}")
+print(f"备份：{bj}（sha256 {sha(bj)}）")
