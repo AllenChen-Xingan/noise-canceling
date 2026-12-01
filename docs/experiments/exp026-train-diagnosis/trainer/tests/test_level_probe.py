@@ -40,14 +40,14 @@ def test_no_suppression_means_zero():
     owner, mix, _ = _signals()
     r = lp.frame_metrics(owner, mix, mix)
     assert r["suppression_db"] == pytest.approx(0.0, abs=1e-6)
-    assert r["speech_delta_db"] == pytest.approx(0.0, abs=1e-6)
+    assert r["speech_delta_db"] == pytest.approx(0.0, abs=0.5)  # 人声段 mix≈owner（噪声小得多）
 
 
 def test_middle_frames_unused():
-    """owner 有一个中间电平的帧（落在 max−50 与 max−30 dB 之间）：不计入任一类。"""
+    """owner 有一半帧是中间电平（落在 max−50 与 max−30 dB 之间）：那些帧不计入任一类。"""
     owner = np.zeros(N)
-    owner[N // 2:] = 0.5                     # 满电平人声帧 → 0 dB
-    owner[:320] = 0.5 * 10 ** (-40 / 20)     # −40 dB 的帧：两类都不算
+    owner[N // 2:] = 0.5                             # 满电平人声帧 → 约 0 dB
+    owner[: N // 2] = 0.5 * 10 ** (-40 / 20)         # −40 dB 的帧：两类都不算
     r = lp.frame_metrics(owner, owner, owner)
     assert r["n_frames"] == 20
     assert r["speech_frames"] == 10
@@ -79,7 +79,7 @@ def test_enhance_clamps_and_keeps_length():
 
 
 class _PassThrough:
-    """把整段波形当频谱交回去：只为把 enhance 的流程走通。"""
+    """把整段波形当频谱交回去：只为把 enhance 的流程走通（保留批维，与真模型的返回同形）。"""
 
     def __init__(self, wav):
         self.wav = wav
@@ -89,4 +89,4 @@ class _PassThrough:
 
     def __call__(self, spec, cond=None):
         import losses
-        return losses.stft(self.wav[None, :])[0]
+        return losses.stft(self.wav[None, :])

@@ -1,6 +1,7 @@
 """盲听包：每对恰好 3 个文件 · 文件名不带模型名或片段名 · 答案表不许放进听测目录。"""
 import hashlib
 import json
+import zlib
 
 import numpy as np
 import pytest
@@ -23,7 +24,8 @@ def _src(tmp_path):
         for sub in [*MODELS, "input"]:
             d = src / sub
             d.mkdir(parents=True, exist_ok=True)
-            x = (0.01 if sub == "input" else 0.1) * np.random.default_rng(hash((sub, clip)) % 1000).standard_normal(1600)
+            x = (0.01 if sub == "input" else 0.1) * np.random.default_rng(
+                zlib.crc32(f"{sub}/{clip}".encode()) % 1000).standard_normal(1600)
             sf.write(d / f"{clip}.wav", x.astype(np.float32), 16_000, subtype="PCM_16")
     return src
 

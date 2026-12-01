@@ -59,8 +59,8 @@ def test_clip_and_warmup_come_from_run_json(tmp_path):
     r = fg.run_stats(d)
     assert r["clip"] == pytest.approx(1.0)
     assert r["warmup_step"] == 45
-    assert r["n_above_clip"] == 5                 # 全部 > 1.0
-    assert r["n_after_warmup"] == 5               # step > 45 的全部训练行
+    assert r["n_above_clip"] == 4                 # 2 · 3 · 4 · 10 大于 1.0（1.0 本身不算）
+    assert r["n_after_warmup"] == 3               # 第 60 · 520 · 540 步（第 20 · 40 步在 warmup 里）
 
 
 def test_empty_run_does_not_crash(tmp_path):
