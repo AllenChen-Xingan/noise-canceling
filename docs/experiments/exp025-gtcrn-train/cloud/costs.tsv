@@ -71,3 +71,9 @@ ts_utc	action	resource_id	gpu	data_center	usd_per_hr	started_utc	ended_utc	hours
 2026-11-27T00:33:30Z	pod_delete	rj7o1e6mblb9hj	NVIDIA H100 80GB HBM3	US-MO-1	4.3900	2026-11-26T23:42:46Z	2026-11-27T00:33:30Z	0.8456	3.7120		正式训练机 2：第 2 批 3 个 B 全 0（38.7 分钟），6 个运行全部练完，已打包取回
 2026-11-27T01:38:27Z	pod_create	begw6apbx1rtl4	cpu3c x4	US-MO-1	0.1200	2026-11-27T01:38:27Z					max_hours=5.5
 2026-11-27T03:23:52Z	pod_delete	begw6apbx1rtl4	cpu3c x4	US-MO-1	0.1200	2026-11-27T01:38:27Z	2026-11-27T03:23:52Z	1.7569	0.2108		评测机 1：准备 + 回归过；原版离线推理到一半，收工停（人要求），部分结果已取回
+2026-12-01T01:40:32Z	pod_create	bfn1q3l9u0of0b	cpu3c x4	US-MO-1	0.1200	2026-12-01T01:40:32Z					max_hours=5.75
+2026-12-01T01:41:15Z	pod_create	vwh7dlr58nfg6a	cpu3c x4	US-MO-1	0.1200	2026-12-01T01:41:15Z					max_hours=5.75
+2026-12-01T01:42:03Z	pod_create	9b4d83alp3zh8k	cpu3c x4	US-MO-1	0.1200	2026-12-01T01:42:03Z					max_hours=3.0
+2026-12-01T01:42:36Z	pod_create	pp7jmrv8y82opq	cpu3c x4	US-MO-1	0.1200	2026-12-01T01:42:36Z					max_hours=4.5
+2026-12-01T04:12:29Z	pod_delete	9b4d83alp3zh8k	cpu3c x4	US-MO-1	0.1200	2026-12-01T01:42:03Z	2026-12-01T04:12:29Z	2.5072	0.3009		phase1 b-s2 offline done 1451 wav rc0
+2026-12-01T05:01:58Z	pod_delete	pp7jmrv8y82opq	cpu3c x4	US-MO-1	0.1200	2026-12-01T01:42:36Z	2026-12-01T05:01:58Z	3.3228	0.3987		phase1 a-s0 + orig formal2 offline done 1451 wav each rc0
