@@ -119,3 +119,13 @@
   3. 云上 batch4 已按 D118 删掉。删前取回了 94 个分片的校验值（留底见 data/shard-records/batch4/）。
   - 食堂补救：人定不补（D121）。scene-gaps.md §2.4 的选项 D 不再待定。
   - **下一步只剩 3 件**：① #222（第四批评审延期项）；② #226（screen_tone 换行符问题与 --out == --check）；③ batch2 按 D118 删除前，要取回小文件和校验值，照 data/cloud-batch5.md 第 6 步的写法列清单，交 cloudrun。改代码的派 pi。
+- 2026-12-01 **换线 exp/026-data-vs-eval（#244，大总管 noise-canceling-meta）**：起因是 exp025 A 组对原版机判「不过」，人问「是不是数据的问题」。比了训练第五批 build df759bb8 和评测 exp013 的 480 段。
+  - 交付 docs/experiments/exp026-train-diagnosis/data.md。数字正本是 out/stats.json，全表是 out/tables.md。
+  - 结论：最大的缺口在成分上：
+    - 训练里没有「要留的第二个人」，会议室评测 32 段全有 2–3 个目标说话人；
+    - 训练 RIR 99.5 % 是模拟的，评测 100 % 实测，房间不重合；
+    - home-quiet 和 phone-booth 两个场景没有训练噪声池；
+    - 训练没有中文人声。
+  - 信噪比和电平按中位数接近，但不能排除影响。
+  - pi traindata-dist $0.109 · traindata-dist2 $0.013，都已 clean。
+  - codex 1 轮 P1×2 P2×4，全改（reviews/244_data-vs-eval-codex.md）。测试 28 条全过。
