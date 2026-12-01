@@ -127,17 +127,19 @@ def save_dev_audio(model, dev, device, root: Path, step: int, should_stop=lambda
                 pred = model(losses.stft(noisy), _cond_for(model, take, device))
                 enh = losses.istft(pred, noisy.shape[-1])
                 for i in range(take):
-                    if should_stop():  # 写下一份之前再问一次：停下的信号一到就不再多花时间
-                        return None
                     j = done + i
-                    try:
-                        _write_wav(out_dir / f"enh-{j}.wav", enh[i])
-                        if f"noisy-{j}.wav" in ref_missing:
-                            _write_wav(ref_dir / f"noisy-{j}.wav", noisy[i])
-                        if f"clean-{j}.wav" in ref_missing:
-                            _write_wav(ref_dir / f"clean-{j}.wav", clean[i])
-                    except WRITE_ERRORS as e:
-                        return _err_text(e)
+                    # 每写一份之前都问一次（增强与参照那两份同样算）：停下的信号一到就不再多写
+                    for path, wav in ((out_dir / f"enh-{j}.wav", enh[i]),
+                                      (ref_dir / f"noisy-{j}.wav", noisy[i]),
+                                      (ref_dir / f"clean-{j}.wav", clean[i])):
+                        if path.parent == ref_dir and path.name not in ref_missing:
+                            continue  # 参照只补缺、不重写
+                        if should_stop():
+                            return None
+                        try:
+                            _write_wav(path, wav)
+                        except WRITE_ERRORS as e:
+                            return _err_text(e)
                 done += take
     finally:
         for m, was in modes:
