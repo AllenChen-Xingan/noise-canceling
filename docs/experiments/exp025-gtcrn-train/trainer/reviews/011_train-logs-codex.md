@@ -15,3 +15,12 @@
 **收工时的状态（2026-11-27，已过时，见下）**：fix2 先红测试已提交（2e620755）；修复改动 pi 做到一半被停，trainer 代提交为 WIP（a3b22d05）。WIP 上 `tests/test_trainlog.py` 18 过；`test_train.py` 与全套没在 WIP 上跑，先红是否每条都由修复转绿未逐条核；README 措辞未改；第 2 轮未跑。
 
 **11-30 续做**：WIP a3b22d05 四条都已改全（读 diff 核过）。先红测试 2e620755 在带 .git 的复制件上 10 败 8 过，覆盖四条；HEAD 上 test_trainlog + test_train 40 过；README 改为按 torch 系数判被裁，并写上 `clip_tail` 行和存音频排在 best.pt 之后、认停下请求。本机 CPU 小训练重跑：dev_audio 两个评估目录各 4 个、ref 8 个，16 kHz PCM_16；5 条训练行 `clip_n` 之和 20，没有 `dev_audio_error`。
+
+## 第 2 轮（gpt-6-astra，medium，只读沙箱）：P0×0 P1×0 P2×2
+
+| 编号 | 内容 | 处理 |
+|---|---|---|
+| 第 2 轮 #1 | 停下请求只在写增强文件前查，参照的 noisy / clean 照写 | 属实。pi fix3：每写一份之前都查（2d68d383）；先红测试 038bb0ef 数总写入次数 |
+| 第 2 轮 #2 | 训崩（非有限数）停下时，窗口里已跑完的几步没记 | 属实。fix3：`except G.NonFinite` 里先记 `clip_tail` 行，再存现场（b861f7d5）；出坏读数的那一步本来就不进窗口 |
+
+trainer 在带 .git 的复制件上复现：038bb0ef 上这两条红（2 败 18 过），HEAD 上 test_trainlog + test_train 42 过。
