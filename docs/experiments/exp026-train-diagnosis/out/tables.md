@@ -139,9 +139,9 @@
 | 模拟·中房间 | 13400 | 31.7 % |
 | 模拟·小房间 | 14300 | 33.9 % |
 
-训练池里的实测 RIR 只有：REVERB2014 28 条 · RWCP 182 条（按文件名前缀分类）。评测用的 mit / ace / mcvampire 三个语料都不在其中：mit 的那几条在 openSLR 28 的开发份 / 终测份，ace 与 mcvampire 根本不在训练池的语料里。
+训练池里的实测 RIR（训练份）只有：REVERB2014 28 条 · RWCP 182 条（按文件名前缀分类；AIR 的 107 条在终测份）。评测用的三个 RIR 语料（mit 300 · ace 148 · mcvampire 32）一个都不在这个池里：它们是 exp013 从 `mit-ir-survey` · ACE · MCVampire 另取的，不在 openSLR 28 的 RIRS_NOISES 切分表里。
 
-评测侧 RIR 语料：mit 300 · ace 148 · mcvampire 32；与训练池重合 0/80 个文件（0 = 评测 RIR 一条都没进训练池，无泄漏）
+与训练池的 RIR 文件同名重合 0/80 个（0 = 评测 RIR 一条都没进训练池，无泄漏）
 
 | 量 | n | 中位数 | p10 | p90 | min | max |
 |---|---|---|---|---|---|---|

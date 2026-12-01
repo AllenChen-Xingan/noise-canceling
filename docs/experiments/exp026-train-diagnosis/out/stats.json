@@ -21,7 +21,7 @@
    "noise_level_db": "训练侧 = level_dbfs − snr_db（峰值缩放与削波之前，推导值）",
    "measured_*": "评测清单里 exp013 labels.py 的口径（P.56 电平 · 稳态干扰）"
   },
-  "elapsed_s": 35.2
+  "elapsed_s": 69.3
  },
  "train": {
   "n": 20000,

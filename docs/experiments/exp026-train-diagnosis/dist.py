@@ -317,11 +317,13 @@ def write_tables(path, st, ev_all, groups, ts, samples, recs, figs):
     A("训练侧 RIR 池按路径归类（`openslr28-rir` 切分表的训练份）：\n")
     A(R.md_table(["类别", "条数", "份额"], [[k, v, R.pct(st["rir_category"]["shares"][k])] for k, v in st["rir_category"]["counts"].items()]))
     A("")
-    A(f"训练池里的实测 RIR 只有：" + " · ".join(f"{k} {v} 条" for k, v in st["rir_real_corpus"]["counts"].items()) +
-      "（按文件名前缀分类）。评测用的 mit / ace / mcvampire 三个语料都不在其中：mit 的那几条在 openSLR 28 的"
-      "开发份 / 终测份，ace 与 mcvampire 根本不在训练池的语料里。\n")
-    A(f"评测侧 RIR 语料：" + " · ".join(f"{k} {v['n']}" for k, v in ev_all["rir_dataset"].items()) +
-      f"；与训练池重合 {st['rir_overlap']['n_in_train_pool']}/{st['rir_overlap']['n_eval_files']} 个文件（0 = 评测 RIR 一条都没进训练池，无泄漏）\n")
+    A(f"训练池里的实测 RIR（训练份）只有：" + " · ".join(f"{k} {v} 条" for k, v in st["rir_real_corpus"]["counts"].items()) +
+      "（按文件名前缀分类；AIR 的 107 条在终测份）。评测用的三个 RIR 语料（" +
+      " · ".join(f"{k} {v['n']}" for k, v in ev_all["rir_dataset"].items()) +
+      "）一个都不在这个池里：它们是 exp013 从 `mit-ir-survey` · ACE · MCVampire 另取的，不在 openSLR 28 的 "
+      "RIRS_NOISES 切分表里。\n")
+    A(f"与训练池的 RIR 文件同名重合 {st['rir_overlap']['n_in_train_pool']}/{st['rir_overlap']['n_eval_files']} 个"
+      "（0 = 评测 RIR 一条都没进训练池，无泄漏）\n")
     A("| 量 | n | 中位数 | p10 | p90 | min | max |")
     A("|---|---|---|---|---|---|---|")
     A("| " + " | ".join(str(c) for c in R.row1("T60（秒）· 评测", ev_all["t60_s"])) + " |")
