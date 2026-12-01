@@ -40,8 +40,21 @@ class TestVolumeResize(Base):
                 self.run_cli("volume-resize", "--size", str(size), "--yes")
         self.assertFalse([c for c in self.fake.calls if c[0] == "PATCH"])
 
+    def test_cap_is_250_per_d125(self):
+        # D125（2026-12-01）：盘到平台配额后写入变 0 字节，上限从 200 改到 250 GB
+        self.assertEqual(C.VOLUME_MAX_GB, 250)
+        self.run_cli("volume-resize", "--size", "250", "--yes")
+        self.assertEqual(self.fake.volumes[self.vid]["size"], 250)
+        row = L.read_rows(self.ledger)[-1]
+        self.assertEqual((row["action"], row["resource_id"]), ("volume_resize", self.vid))
+        patches = [c for c in self.fake.calls if c[0] == "PATCH"]
+        with self.assertRaises(SystemExit):
+            self.run_cli("volume-resize", "--size", "251", "--yes")
+        self.assertEqual([c for c in self.fake.calls if c[0] == "PATCH"], patches)  # 被拒时不多发 PATCH
+        self.assertEqual(self.fake.volumes[self.vid]["size"], 250)
+
     def test_over_budget_never_patches(self):
-        # 账上已花到上限减 5 美元：盘费预留（150 GB 一个月 10.5 + 多出 50 GB 一个月 3.5）一加就过上限
+        # 账上已花到上限减 5 美元：盘费预留（150 GB 一个月 10.5 + 多出 100 GB 一个月 7）一加就过上限
         L.append_row({"action": "pod_delete", "resource_id": "old", "est_usd": str(C.SPEND_CAP_USD - 5.0),
                       "usd_per_hr": "1"}, self.ledger)
         with self.assertRaises(SystemExit):
