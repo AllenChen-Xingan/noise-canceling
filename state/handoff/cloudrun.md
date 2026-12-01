@@ -216,7 +216,7 @@
 
 ## 12-01 16:10Z 本次云端脚本存档
 
-存在主仓 `_tmp/20261201-cloudrun-eval-formal/scripts/`（以 `.txt` 存，不覆盖）；网络盘上的同名脚本在 `/workspace/out/eval/`。
+存在仓库 `docs/experiments/exp025-gtcrn-train/eval/cloud-scripts-20261201/`（以 `.txt` 存，带 `SHA256SUMS` 和 README；主仓 `_tmp/20261201-cloudrun-eval-formal/scripts/` 另留一份，`_tmp` 不进 git）；网络盘上的同名脚本在 `/workspace/out/eval/`。
 
 | 文件 | 用途 | sha256 |
 |---|---|---|
