@@ -54,7 +54,7 @@ class TestVolumeResize(Base):
         self.assertEqual(self.fake.volumes[self.vid]["size"], 250)
 
     def test_over_budget_never_patches(self):
-        # 账上已花到上限减 5 美元：盘费预留（150 GB 一个月 10.5 + 多出 100 GB 一个月 7）一加就过上限
+        # 账上已花到上限减 5 美元：盘费预留（150 GB 一个月 10.5 + 多出 50 GB 一个月 3.5）一加就过上限
         L.append_row({"action": "pod_delete", "resource_id": "old", "est_usd": str(C.SPEND_CAP_USD - 5.0),
                       "usd_per_hr": "1"}, self.ledger)
         with self.assertRaises(SystemExit):
