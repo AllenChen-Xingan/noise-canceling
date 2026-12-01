@@ -84,6 +84,43 @@ def test_lsd_positive_for_added_noise():
     assert r["speech_lsd_db"] > 0.2
 
 
+# ---------- 人声电平按投影读：残留噪声不许把「人声变小」这个读数抬高 ----------
+
+def _proj_case(gain=0.5, noise_rel_db=-6.0, seed=11):
+    """out = gain·owner + 与 owner 不相关的噪声（噪声功率 = 后半段人声 × 10^(rel/10)）。"""
+    owner = _broadband_owner()
+    n, half = len(owner), len(owner) // 2
+    ps = float(np.mean(owner[half:] ** 2))
+    noise = np.zeros(n)
+    noise[half:] = np.random.default_rng(seed).standard_normal(n - half)
+    noise[half:] *= np.sqrt(ps * 10 ** (noise_rel_db / 10)) / float(np.std(noise[half:]))
+    return owner, owner + noise, gain * owner + noise
+
+
+def test_speech_proj_delta_reads_half_scale_while_total_power_is_higher():
+    """×0.5 再加 -6 dB 的噪声：投影读 −6.02 dB；旧的总功率读数被残留噪声抬到约 −3 dB。"""
+    owner, mix, out = _proj_case()
+    r = lp.frame_metrics(owner, mix, out)
+    assert r["speech_proj_delta_db"] == pytest.approx(-6.02, abs=0.3)
+    assert r["speech_delta_db"] > r["speech_proj_delta_db"] + 2.0   # 旧读数明显偏高
+    assert r["residual_speech_frames_db"] == pytest.approx(-6.0, abs=1.0)  # 残留相对人声
+
+
+def test_speech_proj_identity_is_zero_and_residual_very_low():
+    owner = _broadband_owner()
+    r = lp.frame_metrics(owner, owner, owner)
+    assert r["speech_proj_delta_db"] == pytest.approx(0.0, abs=1e-9)
+    assert r["residual_speech_frames_db"] < -40.0
+
+
+def test_speech_proj_null_without_speech_frames():
+    owner = np.zeros(6400)
+    r = lp.frame_metrics(owner, owner, owner)
+    assert r["speech_frames"] == 0
+    assert r["speech_proj_delta_db"] is None
+    assert r["residual_speech_frames_db"] is None
+
+
 def test_lsd_null_without_speech_frames():
     owner = np.zeros(6400)
     r = lp.frame_metrics(owner, owner, owner)
@@ -230,6 +267,9 @@ def test_run_noise_only_writes_wav_rows_and_means(tmp_path, monkeypatch):
     assert m["clips"] == 1 and m["noise_only_clips"] == 1
     assert m["std_ratio_db"] == pytest.approx(0.0, abs=1e-3)
     assert m["pump_db"] is not None
+    # 投影读数也要进每模型均值（codex P1 #3）
+    for k in ("speech_proj_delta_db", "residual_speech_frames_db"):
+        assert k in m and f"{k}_n" in m
 
 
 class _PassThrough:
