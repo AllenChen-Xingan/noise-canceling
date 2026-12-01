@@ -201,12 +201,13 @@ def write_tables(path, st, ev_all, groups, ts, samples, recs, figs):
         A(f"- **噪声电平**：训练 {nz_gap['train']['median']:.1f} dBFS，评测 {nz_gap['eval_median']:.1f} dBFS；"
           f"{R.pct(nz_gap['outside_p10p90']['share'])} 的评测段在训练 p10–p90 之外。")
     isp = ev_all["interf_speech"]
-    A(f"- **旁人语音**：{isp['n']}/{ev_all['n_clips']} 段（{R.pct(isp['share'])}）带旁人语音，训练侧配方的 `interf_ivs` 恒为空"
-      "——训练时人声以外的成分只有噪声，没有任何「有人同时说话」的样本。这是最大的一处分布缺口。")
+    A(f"- **旁人语音**：{isp['n']}/{ev_all['n_clips']} 段（{R.pct(isp['share'])}）带旁人语音。训练侧配方不单独生成、也不单独标注"
+      "干扰语音轨（`interf_ivs` 恒为空）；但训练用的噪声录音本身（如 CochlScene 的拥挤室内、地铁站）就含人声，"
+      "配方没有量化这部分含量——不能读成「训练时没有人说话」。这是最大的一处分布缺口。")
     A(f"- **人声来源**：训练 100 % librispeech-train-clean-100（英文），评测 "
       f"{R.pct(ev_all['speech_kind'].get('librispeech', {}).get('share'))} librispeech + "
       f"{R.pct(ev_all['speech_kind'].get('commons-zh', {}).get('share'))} commons-zh（中文）。训练侧没有中文人声。")
-    A(f"- **RIR**：训练池 {R.pct(st['rir_category']['shares'].get('实测（openSLR 28 真实 RIR）'))} 是实测 RIR、其余是模拟；"
+    A(f"- **RIR**：训练侧候选池（筛选前）{R.pct(st['rir_category']['shares'].get('实测（openSLR 28 真实 RIR）'))} 是实测 RIR、其余是模拟；"
       f"评测 100 % 实测（" + " · ".join(f"{k} {v['n']}" for k, v in ev_all['rir_dataset'].items()) +
       f"），且与训练池的 RIR 文件同名重合 {st['rir_overlap']['n_in_train_pool']}/{st['rir_overlap']['n_eval_files']} 个"
       "——评测用的混响房间训练时一条都没见过。")
@@ -215,10 +216,12 @@ def write_tables(path, st, ev_all, groups, ts, samples, recs, figs):
     A("")
 
     A("## 方法（怎么算的）\n")
-    A("1. **训练侧不读音频**（本机没有训练数据，按策略也不下载）。每个样本的旋钮（SNR · 电平 · 段数 · 削波 · 均衡 · 混响）"
-      "由 `exp025-gtcrn-train/data/mix.py` 的 `plan()` 抽，场景由同目录 `loader.pick_scene()` 抽，"
-      "随机流照 `loader._Base.plan()` 的顺序（人声 → 场景 → 3 个噪声成员 → RIR → `mix.plan`），"
-      f"每样本 `default_rng([{st['seed']}, 1, i])`。")
+    A("1. **训练侧不读音频**（本机没有训练数据，按策略也不下载）——这是**配方层面的分布模拟**，不是训练流的逐样本重放。"
+      "每个样本的旋钮（SNR · 电平 · 段数 · 削波 · 均衡 · 混响）由 `exp025-gtcrn-train/data/mix.py` 的 `plan()` 抽，"
+      "场景由同目录 `loader.pick_scene()` 抽，抽取顺序照 `loader._Base.plan()`（人声 → 场景 → 3 个噪声成员 → RIR → `mix.plan`），"
+      f"每样本 `default_rng([{st['seed']}, 1, i])`。但 `mix.fit` 的随机起点是按**真实音频长度**抽的，这里喂的是定长假波形"
+      "（1600 点），所以假波形之后消耗的随机数与原训练不同——**同一段样本的旋钮取值与真训练对不上**；"
+      "能对上的是分布与抽取顺序，不是逐样本相等。")
     A("2. **成员表来自切分表**：分片索引在云上，本机没有，所以按 `shard.pieces` 的规则（30 秒一块、短于 0.5 秒丢）"
       "从 `splits/*.jsonl` 复刻成员，再交给 `loader.pool_members` 按配方正则成池。"
       "复刻结果与 `build.json` 的 counts 逐来源对拍（见下表）——人声与 5 个噪声来源逐条相等，RIR 复刻比 build.json 多 2856 条，"
@@ -314,7 +317,11 @@ def write_tables(path, st, ev_all, groups, ts, samples, recs, figs):
     A("")
 
     A("## 表 5 · 混响\n")
-    A("训练侧 RIR 池按路径归类（`openslr28-rir` 切分表的训练份）：\n")
+    rc = st["rir_category"]
+    n_kept = (st["count_check"].get("openslr28-rir") or {}).get("build_json")
+    A(f"训练侧 RIR 按路径归类。**筛选前候选池（切分表），不是实际训练成员**：分母是 `openslr28-rir` 切分表训练份的 "
+      f"{rc['n']} 行，分片时被 `rirs.Measured.valid` 判否的 {rc['n'] - (n_kept or 0)} 条还在里面"
+      f"（`build.json` 的实际成员 {n_kept} 条）。下面的条数与份额都按筛选前算。\n")
     A(R.md_table(["类别", "条数", "份额"], [[k, v, R.pct(st["rir_category"]["shares"][k])] for k, v in st["rir_category"]["counts"].items()]))
     A("")
     A(f"训练池里的实测 RIR（训练份）只有：" + " · ".join(f"{k} {v} 条" for k, v in st["rir_real_corpus"]["counts"].items()) +
@@ -337,9 +344,16 @@ def write_tables(path, st, ev_all, groups, ts, samples, recs, figs):
         ["floor_clamped", ev_all["chain_floor_clamped"]["n"], R.pct(ev_all["chain_floor_clamped"]["share"])],
         ["mic_mode = unknown", ev_all["mic_mode"].get("unknown", {}).get("n", 0), R.pct(ev_all["mic_mode"].get("unknown", {}).get("share"))],
     ]))
+    dev = [groups["评测·mba-builtin"], groups["评测·external-mic"]]
+    dev_labels = {"speech_level_db": "人声电平", "snr_noise_only_db": "SNR（只算非语音噪声）",
+                  "snr_db": "SNR（全部非主人声）"}
+    dev_gaps = [(dev_labels[k], abs(dev[0][k]["median"] - dev[1][k]["median"]))
+                for k in dev_labels
+                if (dev[0].get(k) or {}).get("n") and (dev[1].get(k) or {}).get("n")]
+    dev_key, dev_diff = max(dev_gaps, key=lambda kv: kv[1]) if dev_gaps else ("—", 0.0)
     A("\n训练侧没有设备链：混音直接落在 −28 dBFS 目标电平上，只有峰值缩放与削波两处非线性。"
-      "评测侧两个设备几乎无差（评测集是配对同源的那两组，设备链 vpio = 0 dB、只有 4 段有 drive）："
-      "表 2 里内置麦克风与外接麦克风的数字到小数点后一位都相同，所以后面的缺口与设备无关。\n")
+      "评测侧是配对同源的那两组（设备链 vpio = 0 dB、只有 4 段有 drive），两只麦克风实测的人声电平与 SNR 的中位数"
+      f"最大只差 {dev_diff:.2f} dB（出现在{dev_key}）；两只麦克风的频响差异没有比较（未量化）。\n")
 
     A("## 表 7 · 场景覆盖（评测 15 个场景 vs 训练噪声池）\n")
     rows = []
@@ -396,7 +410,8 @@ def write_tables(path, st, ev_all, groups, ts, samples, recs, figs):
     A("## 未量化 / 局限\n")
     A("- 训练侧 **T60 · DRR**：需要 RIR 音频，本机没有 → 未量化（评测侧已实测，见表 5）。")
     A("- 训练侧 **峰值缩放与削波之后**的 SNR / 电平：需要渲染，未做；表里是第 5 步设完电平的口径。")
-    A("- 训练侧没有「旁人语音」「突发声」这两类成分（`mix.plan` 的 `interf_ivs` 恒为空），所以评测侧对应的量无法对应比较。")
+    A("- 训练侧没有单独生成、单独标注的干扰语音轨（`mix.plan` 的 `interf_ivs` 恒为空），突发声同理。"
+      "但噪声录音里本身含人声（如 CochlScene 拥挤室内、地铁站），含量未量化——评测侧对应的量只有部分可比。")
     A("- 训练侧的噪声长度与段数（2–3 段 × 4 秒）与评测侧的 12 秒混合不同，整段功率口径下这两者在数值上仍可比，但时间结构不同。")
     A("")
     if figs:
