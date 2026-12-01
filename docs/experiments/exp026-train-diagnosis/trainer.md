@@ -133,7 +133,7 @@
 
 ## 六、复现
 
-- 代码：本分支 `exp/026-train-diag`，`docs/experiments/exp026-train-diagnosis/trainer/`（pi 写，trainer 审；测试 `tests/` 34 条）
+- 代码：本分支 `exp/026-train-diag`，`docs/experiments/exp026-train-diagnosis/trainer/`（pi 写，trainer 审；测试 `tests/` 43 条）
 - Python：仓库 worktree 根的 `.venv`
 - 命令（在 `trainer/` 下）：
   - `python formal_gn.py <取回包解出的 exp025-formal> --out gn.json`
