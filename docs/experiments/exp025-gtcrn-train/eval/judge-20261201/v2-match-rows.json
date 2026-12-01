@@ -1,0 +1,900 @@
+{
+"rows": [
+{
+"clip": "canteen-c00-ext",
+"scene": "canteen",
+"a_matched_scoreq": 1.4067577123641968,
+"orig_raw_scoreq": 1.4572832584381104,
+"a_raw_scoreq": 1.4068971872329712
+},
+{
+"clip": "canteen-c00-mba",
+"scene": "canteen",
+"a_matched_scoreq": 1.3694508075714111,
+"orig_raw_scoreq": 1.4484881162643433,
+"a_raw_scoreq": 1.3932232856750488
+},
+{
+"clip": "canteen-c01-ext",
+"scene": "canteen",
+"a_matched_scoreq": 1.6098767518997192,
+"orig_raw_scoreq": 1.5850040912628174,
+"a_raw_scoreq": 1.614927887916565
+},
+{
+"clip": "canteen-c01-mba",
+"scene": "canteen",
+"a_matched_scoreq": 1.5638775825500488,
+"orig_raw_scoreq": 1.52292001247406,
+"a_raw_scoreq": 1.5704655647277832
+},
+{
+"clip": "canteen-c02-ext",
+"scene": "canteen",
+"a_matched_scoreq": 1.3267803192138672,
+"orig_raw_scoreq": 1.4280802011489868,
+"a_raw_scoreq": 1.397816777229309
+},
+{
+"clip": "canteen-c02-mba",
+"scene": "canteen",
+"a_matched_scoreq": 1.424455165863037,
+"orig_raw_scoreq": 1.4947750568389893,
+"a_raw_scoreq": 1.46120285987854
+},
+{
+"clip": "canteen-c03-ext",
+"scene": "canteen",
+"a_matched_scoreq": 1.137515664100647,
+"orig_raw_scoreq": 1.4674649238586426,
+"a_raw_scoreq": 1.210160493850708
+},
+{
+"clip": "canteen-c03-mba",
+"scene": "canteen",
+"a_matched_scoreq": 1.1699626445770264,
+"orig_raw_scoreq": 1.391737937927246,
+"a_raw_scoreq": 1.222540259361267
+},
+{
+"clip": "canteen-c04-ext",
+"scene": "canteen",
+"a_matched_scoreq": 1.1985679864883423,
+"orig_raw_scoreq": 1.516640543937683,
+"a_raw_scoreq": 1.2222527265548706
+},
+{
+"clip": "canteen-c04-mba",
+"scene": "canteen",
+"a_matched_scoreq": 1.2419322729110718,
+"orig_raw_scoreq": 1.583905816078186,
+"a_raw_scoreq": 1.2672452926635742
+},
+{
+"clip": "canteen-c05-ext",
+"scene": "canteen",
+"a_matched_scoreq": 1.4992752075195312,
+"orig_raw_scoreq": 1.3227187395095825,
+"a_raw_scoreq": 1.4788427352905273
+},
+{
+"clip": "canteen-c05-mba",
+"scene": "canteen",
+"a_matched_scoreq": 1.5559566020965576,
+"orig_raw_scoreq": 1.3802196979522705,
+"a_raw_scoreq": 1.5377458333969116
+},
+{
+"clip": "canteen-c06-ext",
+"scene": "canteen",
+"a_matched_scoreq": 1.633154273033142,
+"orig_raw_scoreq": 1.6884901523590088,
+"a_raw_scoreq": 1.6500673294067383
+},
+{
+"clip": "canteen-c06-mba",
+"scene": "canteen",
+"a_matched_scoreq": 1.268479347229004,
+"orig_raw_scoreq": 1.288490653038025,
+"a_raw_scoreq": 1.3464797735214233
+},
+{
+"clip": "canteen-c07-ext",
+"scene": "canteen",
+"a_matched_scoreq": 1.6025630235671997,
+"orig_raw_scoreq": 1.5930992364883423,
+"a_raw_scoreq": 1.6021806001663208
+},
+{
+"clip": "canteen-c07-mba",
+"scene": "canteen",
+"a_matched_scoreq": 1.4418102502822876,
+"orig_raw_scoreq": 1.4575704336166382,
+"a_raw_scoreq": 1.4467272758483887
+},
+{
+"clip": "canteen-c08-ext",
+"scene": "canteen",
+"a_matched_scoreq": 1.5960116386413574,
+"orig_raw_scoreq": 1.4885895252227783,
+"a_raw_scoreq": 1.609086513519287
+},
+{
+"clip": "canteen-c08-mba",
+"scene": "canteen",
+"a_matched_scoreq": 1.6813488006591797,
+"orig_raw_scoreq": 1.6362146139144897,
+"a_raw_scoreq": 1.6883513927459717
+},
+{
+"clip": "canteen-c09-ext",
+"scene": "canteen",
+"a_matched_scoreq": 1.3088449239730835,
+"orig_raw_scoreq": 1.9229345321655273,
+"a_raw_scoreq": 1.3248791694641113
+},
+{
+"clip": "canteen-c09-mba",
+"scene": "canteen",
+"a_matched_scoreq": 1.3140668869018555,
+"orig_raw_scoreq": 1.6409449577331543,
+"a_raw_scoreq": 1.3424888849258423
+},
+{
+"clip": "canteen-s00-ext",
+"scene": "canteen",
+"a_matched_scoreq": 1.1681187152862549,
+"orig_raw_scoreq": 1.2341039180755615,
+"a_raw_scoreq": 1.1739940643310547
+},
+{
+"clip": "canteen-s00-mba",
+"scene": "canteen",
+"a_matched_scoreq": 1.0422905683517456,
+"orig_raw_scoreq": 1.2067683935165405,
+"a_raw_scoreq": 1.0607821941375732
+},
+{
+"clip": "canteen-s01-ext",
+"scene": "canteen",
+"a_matched_scoreq": 1.126531958580017,
+"orig_raw_scoreq": 1.081555962562561,
+"a_raw_scoreq": 1.1147143840789795
+},
+{
+"clip": "canteen-s01-mba",
+"scene": "canteen",
+"a_matched_scoreq": 1.1811927556991577,
+"orig_raw_scoreq": 1.1287881135940552,
+"a_raw_scoreq": 1.1693311929702759
+},
+{
+"clip": "canteen-s02-ext",
+"scene": "canteen",
+"a_matched_scoreq": 1.3666032552719116,
+"orig_raw_scoreq": 1.354410171508789,
+"a_raw_scoreq": 1.3788652420043945
+},
+{
+"clip": "canteen-s02-mba",
+"scene": "canteen",
+"a_matched_scoreq": 1.3295010328292847,
+"orig_raw_scoreq": 1.3196972608566284,
+"a_raw_scoreq": 1.3869532346725464
+},
+{
+"clip": "canteen-s03-ext",
+"scene": "canteen",
+"a_matched_scoreq": 1.2775224447250366,
+"orig_raw_scoreq": 1.3074119091033936,
+"a_raw_scoreq": 1.2584969997406006
+},
+{
+"clip": "canteen-s03-mba",
+"scene": "canteen",
+"a_matched_scoreq": 1.245208740234375,
+"orig_raw_scoreq": 1.1926580667495728,
+"a_raw_scoreq": 1.2280973196029663
+},
+{
+"clip": "canteen-s04-ext",
+"scene": "canteen",
+"a_matched_scoreq": 1.1790138483047485,
+"orig_raw_scoreq": 1.365547776222229,
+"a_raw_scoreq": 1.186326265335083
+},
+{
+"clip": "canteen-s04-mba",
+"scene": "canteen",
+"a_matched_scoreq": 1.1588020324707031,
+"orig_raw_scoreq": 1.3155202865600586,
+"a_raw_scoreq": 1.152999997138977
+},
+{
+"clip": "canteen-s05-ext",
+"scene": "canteen",
+"a_matched_scoreq": 1.1246922016143799,
+"orig_raw_scoreq": 1.1962310075759888,
+"a_raw_scoreq": 1.1379930973052979
+},
+{
+"clip": "canteen-s05-mba",
+"scene": "canteen",
+"a_matched_scoreq": 1.1825495958328247,
+"orig_raw_scoreq": 1.1655913591384888,
+"a_raw_scoreq": 1.2079901695251465
+},
+{
+"clip": "meeting-room-c00-ext",
+"scene": "meeting-room",
+"a_matched_scoreq": 1.5575402975082397,
+"orig_raw_scoreq": 1.6776440143585205,
+"a_raw_scoreq": 1.5632649660110474
+},
+{
+"clip": "meeting-room-c00-mba",
+"scene": "meeting-room",
+"a_matched_scoreq": 1.5081937313079834,
+"orig_raw_scoreq": 1.6217290163040161,
+"a_raw_scoreq": 1.5080077648162842
+},
+{
+"clip": "meeting-room-c01-ext",
+"scene": "meeting-room",
+"a_matched_scoreq": 1.627289056777954,
+"orig_raw_scoreq": 1.6031525135040283,
+"a_raw_scoreq": 1.6288384199142456
+},
+{
+"clip": "meeting-room-c01-mba",
+"scene": "meeting-room",
+"a_matched_scoreq": 1.6054528951644897,
+"orig_raw_scoreq": 1.619381308555603,
+"a_raw_scoreq": 1.608486533164978
+},
+{
+"clip": "meeting-room-c02-ext",
+"scene": "meeting-room",
+"a_matched_scoreq": 1.5988298654556274,
+"orig_raw_scoreq": 1.514256477355957,
+"a_raw_scoreq": 1.5975887775421143
+},
+{
+"clip": "meeting-room-c02-mba",
+"scene": "meeting-room",
+"a_matched_scoreq": 1.559941291809082,
+"orig_raw_scoreq": 1.6005882024765015,
+"a_raw_scoreq": 1.5642638206481934
+},
+{
+"clip": "meeting-room-c03-ext",
+"scene": "meeting-room",
+"a_matched_scoreq": 1.8938539028167725,
+"orig_raw_scoreq": 1.8931020498275757,
+"a_raw_scoreq": 1.9083678722381592
+},
+{
+"clip": "meeting-room-c03-mba",
+"scene": "meeting-room",
+"a_matched_scoreq": 1.8616306781768799,
+"orig_raw_scoreq": 1.8391649723052979,
+"a_raw_scoreq": 1.8741466999053955
+},
+{
+"clip": "meeting-room-c04-ext",
+"scene": "meeting-room",
+"a_matched_scoreq": 1.5992090702056885,
+"orig_raw_scoreq": 1.6191619634628296,
+"a_raw_scoreq": 1.6053885221481323
+},
+{
+"clip": "meeting-room-c04-mba",
+"scene": "meeting-room",
+"a_matched_scoreq": 1.583059310913086,
+"orig_raw_scoreq": 1.6227744817733765,
+"a_raw_scoreq": 1.5904399156570435
+},
+{
+"clip": "meeting-room-c05-ext",
+"scene": "meeting-room",
+"a_matched_scoreq": 1.9550371170043945,
+"orig_raw_scoreq": 2.027682304382324,
+"a_raw_scoreq": 1.9551103115081787
+},
+{
+"clip": "meeting-room-c05-mba",
+"scene": "meeting-room",
+"a_matched_scoreq": 1.943161964416504,
+"orig_raw_scoreq": 2.0531928539276123,
+"a_raw_scoreq": 1.943709373474121
+},
+{
+"clip": "meeting-room-c06-ext",
+"scene": "meeting-room",
+"a_matched_scoreq": 1.8041871786117554,
+"orig_raw_scoreq": 1.7533419132232666,
+"a_raw_scoreq": 1.8112562894821167
+},
+{
+"clip": "meeting-room-c06-mba",
+"scene": "meeting-room",
+"a_matched_scoreq": 1.7677862644195557,
+"orig_raw_scoreq": 1.8032264709472656,
+"a_raw_scoreq": 1.77852201461792
+},
+{
+"clip": "meeting-room-c07-ext",
+"scene": "meeting-room",
+"a_matched_scoreq": 1.7867045402526855,
+"orig_raw_scoreq": 1.848174810409546,
+"a_raw_scoreq": 1.7926719188690186
+},
+{
+"clip": "meeting-room-c07-mba",
+"scene": "meeting-room",
+"a_matched_scoreq": 1.7039850950241089,
+"orig_raw_scoreq": 1.773637056350708,
+"a_raw_scoreq": 1.7082064151763916
+},
+{
+"clip": "meeting-room-c08-ext",
+"scene": "meeting-room",
+"a_matched_scoreq": 2.1995716094970703,
+"orig_raw_scoreq": 2.3572874069213867,
+"a_raw_scoreq": 2.2018134593963623
+},
+{
+"clip": "meeting-room-c08-mba",
+"scene": "meeting-room",
+"a_matched_scoreq": 2.167062997817993,
+"orig_raw_scoreq": 2.305922508239746,
+"a_raw_scoreq": 2.1686277389526367
+},
+{
+"clip": "meeting-room-c09-ext",
+"scene": "meeting-room",
+"a_matched_scoreq": 2.20620059967041,
+"orig_raw_scoreq": 2.237032890319824,
+"a_raw_scoreq": 2.2047159671783447
+},
+{
+"clip": "meeting-room-c09-mba",
+"scene": "meeting-room",
+"a_matched_scoreq": 1.9402203559875488,
+"orig_raw_scoreq": 2.024716854095459,
+"a_raw_scoreq": 1.937206745147705
+},
+{
+"clip": "meeting-room-s00-ext",
+"scene": "meeting-room",
+"a_matched_scoreq": 1.6519702672958374,
+"orig_raw_scoreq": 1.7587246894836426,
+"a_raw_scoreq": 1.6518008708953857
+},
+{
+"clip": "meeting-room-s00-mba",
+"scene": "meeting-room",
+"a_matched_scoreq": 1.4070364236831665,
+"orig_raw_scoreq": 1.5259276628494263,
+"a_raw_scoreq": 1.408669114112854
+},
+{
+"clip": "meeting-room-s01-ext",
+"scene": "meeting-room",
+"a_matched_scoreq": 1.2052655220031738,
+"orig_raw_scoreq": 1.2731777429580688,
+"a_raw_scoreq": 1.243766188621521
+},
+{
+"clip": "meeting-room-s01-mba",
+"scene": "meeting-room",
+"a_matched_scoreq": 1.2723393440246582,
+"orig_raw_scoreq": 1.1851649284362793,
+"a_raw_scoreq": 1.3035075664520264
+},
+{
+"clip": "meeting-room-s02-ext",
+"scene": "meeting-room",
+"a_matched_scoreq": 1.8075083494186401,
+"orig_raw_scoreq": 1.9553492069244385,
+"a_raw_scoreq": 1.8125672340393066
+},
+{
+"clip": "meeting-room-s02-mba",
+"scene": "meeting-room",
+"a_matched_scoreq": 1.7562901973724365,
+"orig_raw_scoreq": 1.795005202293396,
+"a_raw_scoreq": 1.7586091756820679
+},
+{
+"clip": "meeting-room-s03-ext",
+"scene": "meeting-room",
+"a_matched_scoreq": 1.6095987558364868,
+"orig_raw_scoreq": 1.6462650299072266,
+"a_raw_scoreq": 1.6103637218475342
+},
+{
+"clip": "meeting-room-s03-mba",
+"scene": "meeting-room",
+"a_matched_scoreq": 1.6935269832611084,
+"orig_raw_scoreq": 1.6956003904342651,
+"a_raw_scoreq": 1.693327784538269
+},
+{
+"clip": "meeting-room-s04-ext",
+"scene": "meeting-room",
+"a_matched_scoreq": 1.9275643825531006,
+"orig_raw_scoreq": 2.1616084575653076,
+"a_raw_scoreq": 1.9236403703689575
+},
+{
+"clip": "meeting-room-s04-mba",
+"scene": "meeting-room",
+"a_matched_scoreq": 1.8199515342712402,
+"orig_raw_scoreq": 1.9450480937957764,
+"a_raw_scoreq": 1.8157846927642822
+},
+{
+"clip": "meeting-room-s05-ext",
+"scene": "meeting-room",
+"a_matched_scoreq": 2.1650888919830322,
+"orig_raw_scoreq": 2.2095189094543457,
+"a_raw_scoreq": 2.1782498359680176
+},
+{
+"clip": "meeting-room-s05-mba",
+"scene": "meeting-room",
+"a_matched_scoreq": 2.1693997383117676,
+"orig_raw_scoreq": 2.2691361904144287,
+"a_raw_scoreq": 2.179588556289673
+},
+{
+"clip": "rail-air-cabin-c00-ext",
+"scene": "rail-air-cabin",
+"a_matched_scoreq": 1.354996681213379,
+"orig_raw_scoreq": 1.5353935956954956,
+"a_raw_scoreq": 1.4222402572631836
+},
+{
+"clip": "rail-air-cabin-c00-mba",
+"scene": "rail-air-cabin",
+"a_matched_scoreq": 1.2977604866027832,
+"orig_raw_scoreq": 1.4161460399627686,
+"a_raw_scoreq": 1.3418885469436646
+},
+{
+"clip": "rail-air-cabin-c01-ext",
+"scene": "rail-air-cabin",
+"a_matched_scoreq": 1.791968584060669,
+"orig_raw_scoreq": 1.8934423923492432,
+"a_raw_scoreq": 1.816535472869873
+},
+{
+"clip": "rail-air-cabin-c01-mba",
+"scene": "rail-air-cabin",
+"a_matched_scoreq": 1.3929733037948608,
+"orig_raw_scoreq": 1.4818387031555176,
+"a_raw_scoreq": 1.405521273612976
+},
+{
+"clip": "rail-air-cabin-c02-ext",
+"scene": "rail-air-cabin",
+"a_matched_scoreq": 1.7695822715759277,
+"orig_raw_scoreq": 1.7891511917114258,
+"a_raw_scoreq": 1.783703327178955
+},
+{
+"clip": "rail-air-cabin-c02-mba",
+"scene": "rail-air-cabin",
+"a_matched_scoreq": 1.5262328386306763,
+"orig_raw_scoreq": 1.731477975845337,
+"a_raw_scoreq": 1.5385210514068604
+},
+{
+"clip": "rail-air-cabin-c03-ext",
+"scene": "rail-air-cabin",
+"a_matched_scoreq": 1.3705724477767944,
+"orig_raw_scoreq": 1.500183343887329,
+"a_raw_scoreq": 1.4081472158432007
+},
+{
+"clip": "rail-air-cabin-c03-mba",
+"scene": "rail-air-cabin",
+"a_matched_scoreq": 1.2548760175704956,
+"orig_raw_scoreq": 1.4003586769104004,
+"a_raw_scoreq": 1.2837146520614624
+},
+{
+"clip": "rail-air-cabin-c04-ext",
+"scene": "rail-air-cabin",
+"a_matched_scoreq": 1.1902542114257812,
+"orig_raw_scoreq": 1.2560648918151855,
+"a_raw_scoreq": 1.171216607093811
+},
+{
+"clip": "rail-air-cabin-c04-mba",
+"scene": "rail-air-cabin",
+"a_matched_scoreq": 1.2175828218460083,
+"orig_raw_scoreq": 1.248297095298767,
+"a_raw_scoreq": 1.2481517791748047
+},
+{
+"clip": "rail-air-cabin-c05-ext",
+"scene": "rail-air-cabin",
+"a_matched_scoreq": 1.7837553024291992,
+"orig_raw_scoreq": 1.845632553100586,
+"a_raw_scoreq": 1.8213242292404175
+},
+{
+"clip": "rail-air-cabin-c05-mba",
+"scene": "rail-air-cabin",
+"a_matched_scoreq": 1.4802603721618652,
+"orig_raw_scoreq": 1.7999743223190308,
+"a_raw_scoreq": 1.5284676551818848
+},
+{
+"clip": "rail-air-cabin-c06-ext",
+"scene": "rail-air-cabin",
+"a_matched_scoreq": 1.2289774417877197,
+"orig_raw_scoreq": 1.3387854099273682,
+"a_raw_scoreq": 1.2372469902038574
+},
+{
+"clip": "rail-air-cabin-c06-mba",
+"scene": "rail-air-cabin",
+"a_matched_scoreq": 1.2629741430282593,
+"orig_raw_scoreq": 1.3455227613449097,
+"a_raw_scoreq": 1.2670506238937378
+},
+{
+"clip": "rail-air-cabin-c07-ext",
+"scene": "rail-air-cabin",
+"a_matched_scoreq": 1.3580596446990967,
+"orig_raw_scoreq": 1.4950175285339355,
+"a_raw_scoreq": 1.3941818475723267
+},
+{
+"clip": "rail-air-cabin-c07-mba",
+"scene": "rail-air-cabin",
+"a_matched_scoreq": 1.3598523139953613,
+"orig_raw_scoreq": 1.4762721061706543,
+"a_raw_scoreq": 1.3874348402023315
+},
+{
+"clip": "rail-air-cabin-c08-ext",
+"scene": "rail-air-cabin",
+"a_matched_scoreq": 1.3000078201293945,
+"orig_raw_scoreq": 1.3438796997070312,
+"a_raw_scoreq": 1.3391151428222656
+},
+{
+"clip": "rail-air-cabin-c08-mba",
+"scene": "rail-air-cabin",
+"a_matched_scoreq": 1.3360459804534912,
+"orig_raw_scoreq": 1.2946993112564087,
+"a_raw_scoreq": 1.3244764804840088
+},
+{
+"clip": "rail-air-cabin-c09-ext",
+"scene": "rail-air-cabin",
+"a_matched_scoreq": 1.1519851684570312,
+"orig_raw_scoreq": 1.2393510341644287,
+"a_raw_scoreq": 1.1681711673736572
+},
+{
+"clip": "rail-air-cabin-c09-mba",
+"scene": "rail-air-cabin",
+"a_matched_scoreq": 1.1839631795883179,
+"orig_raw_scoreq": 1.2026729583740234,
+"a_raw_scoreq": 1.15996515750885
+},
+{
+"clip": "rail-air-cabin-s00-ext",
+"scene": "rail-air-cabin",
+"a_matched_scoreq": 1.3358571529388428,
+"orig_raw_scoreq": 1.376121163368225,
+"a_raw_scoreq": 1.34005606174469
+},
+{
+"clip": "rail-air-cabin-s00-mba",
+"scene": "rail-air-cabin",
+"a_matched_scoreq": 1.1558396816253662,
+"orig_raw_scoreq": 1.1569703817367554,
+"a_raw_scoreq": 1.159360408782959
+},
+{
+"clip": "rail-air-cabin-s01-ext",
+"scene": "rail-air-cabin",
+"a_matched_scoreq": 1.2254210710525513,
+"orig_raw_scoreq": 1.18186354637146,
+"a_raw_scoreq": 1.2543120384216309
+},
+{
+"clip": "rail-air-cabin-s01-mba",
+"scene": "rail-air-cabin",
+"a_matched_scoreq": 1.1835124492645264,
+"orig_raw_scoreq": 1.0612292289733887,
+"a_raw_scoreq": 1.1758979558944702
+},
+{
+"clip": "rail-air-cabin-s02-ext",
+"scene": "rail-air-cabin",
+"a_matched_scoreq": 1.1392066478729248,
+"orig_raw_scoreq": 1.2479703426361084,
+"a_raw_scoreq": 1.172165870666504
+},
+{
+"clip": "rail-air-cabin-s02-mba",
+"scene": "rail-air-cabin",
+"a_matched_scoreq": 1.149718165397644,
+"orig_raw_scoreq": 1.2462328672409058,
+"a_raw_scoreq": 1.150387167930603
+},
+{
+"clip": "rail-air-cabin-s03-ext",
+"scene": "rail-air-cabin",
+"a_matched_scoreq": 1.2626290321350098,
+"orig_raw_scoreq": 1.1635818481445312,
+"a_raw_scoreq": 1.2512813806533813
+},
+{
+"clip": "rail-air-cabin-s03-mba",
+"scene": "rail-air-cabin",
+"a_matched_scoreq": 1.2328182458877563,
+"orig_raw_scoreq": 1.1429816484451294,
+"a_raw_scoreq": 1.2171696424484253
+},
+{
+"clip": "rail-air-cabin-s04-ext",
+"scene": "rail-air-cabin",
+"a_matched_scoreq": 1.2983812093734741,
+"orig_raw_scoreq": 1.1723637580871582,
+"a_raw_scoreq": 1.257988691329956
+},
+{
+"clip": "rail-air-cabin-s04-mba",
+"scene": "rail-air-cabin",
+"a_matched_scoreq": 1.2732003927230835,
+"orig_raw_scoreq": 1.150483250617981,
+"a_raw_scoreq": 1.2388173341751099
+},
+{
+"clip": "rail-air-cabin-s05-ext",
+"scene": "rail-air-cabin",
+"a_matched_scoreq": 1.1761523485183716,
+"orig_raw_scoreq": 1.2449966669082642,
+"a_raw_scoreq": 1.1421705484390259
+},
+{
+"clip": "rail-air-cabin-s05-mba",
+"scene": "rail-air-cabin",
+"a_matched_scoreq": 1.2527204751968384,
+"orig_raw_scoreq": 1.2426655292510986,
+"a_raw_scoreq": 1.2402691841125488
+},
+{
+"clip": "transit-hub-c00-ext",
+"scene": "transit-hub",
+"a_matched_scoreq": 2.134323835372925,
+"orig_raw_scoreq": 2.21148681640625,
+"a_raw_scoreq": 2.137403964996338
+},
+{
+"clip": "transit-hub-c00-mba",
+"scene": "transit-hub",
+"a_matched_scoreq": 2.010918617248535,
+"orig_raw_scoreq": 2.035665273666382,
+"a_raw_scoreq": 2.025541067123413
+},
+{
+"clip": "transit-hub-c01-ext",
+"scene": "transit-hub",
+"a_matched_scoreq": 1.7955775260925293,
+"orig_raw_scoreq": 1.8902055025100708,
+"a_raw_scoreq": 1.8022935390472412
+},
+{
+"clip": "transit-hub-c01-mba",
+"scene": "transit-hub",
+"a_matched_scoreq": 1.5480427742004395,
+"orig_raw_scoreq": 1.6866180896759033,
+"a_raw_scoreq": 1.5427303314208984
+},
+{
+"clip": "transit-hub-c02-ext",
+"scene": "transit-hub",
+"a_matched_scoreq": 2.2192611694335938,
+"orig_raw_scoreq": 2.306816816329956,
+"a_raw_scoreq": 2.225041627883911
+},
+{
+"clip": "transit-hub-c02-mba",
+"scene": "transit-hub",
+"a_matched_scoreq": 1.8254570960998535,
+"orig_raw_scoreq": 1.9164137840270996,
+"a_raw_scoreq": 1.827604055404663
+},
+{
+"clip": "transit-hub-c03-ext",
+"scene": "transit-hub",
+"a_matched_scoreq": 1.3448001146316528,
+"orig_raw_scoreq": 1.4688379764556885,
+"a_raw_scoreq": 1.3645401000976562
+},
+{
+"clip": "transit-hub-c03-mba",
+"scene": "transit-hub",
+"a_matched_scoreq": 1.3616864681243896,
+"orig_raw_scoreq": 1.4894168376922607,
+"a_raw_scoreq": 1.4006141424179077
+},
+{
+"clip": "transit-hub-c04-ext",
+"scene": "transit-hub",
+"a_matched_scoreq": 1.836334228515625,
+"orig_raw_scoreq": 2.1086184978485107,
+"a_raw_scoreq": 1.8399596214294434
+},
+{
+"clip": "transit-hub-c04-mba",
+"scene": "transit-hub",
+"a_matched_scoreq": 1.5540105104446411,
+"orig_raw_scoreq": 1.6885294914245605,
+"a_raw_scoreq": 1.5564401149749756
+},
+{
+"clip": "transit-hub-c05-ext",
+"scene": "transit-hub",
+"a_matched_scoreq": 2.0366904735565186,
+"orig_raw_scoreq": 2.100721597671509,
+"a_raw_scoreq": 2.0298800468444824
+},
+{
+"clip": "transit-hub-c05-mba",
+"scene": "transit-hub",
+"a_matched_scoreq": 1.9858053922653198,
+"orig_raw_scoreq": 2.0548131465911865,
+"a_raw_scoreq": 1.9924464225769043
+},
+{
+"clip": "transit-hub-c06-ext",
+"scene": "transit-hub",
+"a_matched_scoreq": 2.605048656463623,
+"orig_raw_scoreq": 2.4099600315093994,
+"a_raw_scoreq": 2.630640983581543
+},
+{
+"clip": "transit-hub-c06-mba",
+"scene": "transit-hub",
+"a_matched_scoreq": 2.4031481742858887,
+"orig_raw_scoreq": 2.286003351211548,
+"a_raw_scoreq": 2.453975200653076
+},
+{
+"clip": "transit-hub-c07-ext",
+"scene": "transit-hub",
+"a_matched_scoreq": 2.568047046661377,
+"orig_raw_scoreq": 2.606473922729492,
+"a_raw_scoreq": 2.5561530590057373
+},
+{
+"clip": "transit-hub-c07-mba",
+"scene": "transit-hub",
+"a_matched_scoreq": 2.200413703918457,
+"orig_raw_scoreq": 2.219813823699951,
+"a_raw_scoreq": 2.2031333446502686
+},
+{
+"clip": "transit-hub-c08-ext",
+"scene": "transit-hub",
+"a_matched_scoreq": 1.8800761699676514,
+"orig_raw_scoreq": 2.0075600147247314,
+"a_raw_scoreq": 1.886232614517212
+},
+{
+"clip": "transit-hub-c08-mba",
+"scene": "transit-hub",
+"a_matched_scoreq": 2.057572841644287,
+"orig_raw_scoreq": 1.9994726181030273,
+"a_raw_scoreq": 2.066896915435791
+},
+{
+"clip": "transit-hub-c09-ext",
+"scene": "transit-hub",
+"a_matched_scoreq": 1.669092059135437,
+"orig_raw_scoreq": 1.8016310930252075,
+"a_raw_scoreq": 1.7343883514404297
+},
+{
+"clip": "transit-hub-c09-mba",
+"scene": "transit-hub",
+"a_matched_scoreq": 1.6797752380371094,
+"orig_raw_scoreq": 1.6885749101638794,
+"a_raw_scoreq": 1.6963075399398804
+},
+{
+"clip": "transit-hub-s00-ext",
+"scene": "transit-hub",
+"a_matched_scoreq": 1.3045175075531006,
+"orig_raw_scoreq": 1.4697750806808472,
+"a_raw_scoreq": 1.3131414651870728
+},
+{
+"clip": "transit-hub-s00-mba",
+"scene": "transit-hub",
+"a_matched_scoreq": 1.3323724269866943,
+"orig_raw_scoreq": 1.3541486263275146,
+"a_raw_scoreq": 1.3551347255706787
+},
+{
+"clip": "transit-hub-s01-ext",
+"scene": "transit-hub",
+"a_matched_scoreq": 1.2435405254364014,
+"orig_raw_scoreq": 1.2787117958068848,
+"a_raw_scoreq": 1.2199344635009766
+},
+{
+"clip": "transit-hub-s01-mba",
+"scene": "transit-hub",
+"a_matched_scoreq": 1.2796688079833984,
+"orig_raw_scoreq": 1.235204815864563,
+"a_raw_scoreq": 1.246530294418335
+},
+{
+"clip": "transit-hub-s02-ext",
+"scene": "transit-hub",
+"a_matched_scoreq": 1.4046775102615356,
+"orig_raw_scoreq": 1.4346704483032227,
+"a_raw_scoreq": 1.457323670387268
+},
+{
+"clip": "transit-hub-s02-mba",
+"scene": "transit-hub",
+"a_matched_scoreq": 1.2737717628479004,
+"orig_raw_scoreq": 1.3253874778747559,
+"a_raw_scoreq": 1.3184151649475098
+},
+{
+"clip": "transit-hub-s03-ext",
+"scene": "transit-hub",
+"a_matched_scoreq": 1.6339073181152344,
+"orig_raw_scoreq": 1.9849586486816406,
+"a_raw_scoreq": 1.6841208934783936
+},
+{
+"clip": "transit-hub-s03-mba",
+"scene": "transit-hub",
+"a_matched_scoreq": 1.5328969955444336,
+"orig_raw_scoreq": 1.5764296054840088,
+"a_raw_scoreq": 1.5475202798843384
+},
+{
+"clip": "transit-hub-s04-ext",
+"scene": "transit-hub",
+"a_matched_scoreq": 1.2686058282852173,
+"orig_raw_scoreq": 1.3450697660446167,
+"a_raw_scoreq": 1.275606393814087
+},
+{
+"clip": "transit-hub-s04-mba",
+"scene": "transit-hub",
+"a_matched_scoreq": 1.3184525966644287,
+"orig_raw_scoreq": 1.3075278997421265,
+"a_raw_scoreq": 1.326417088508606
+},
+{
+"clip": "transit-hub-s05-ext",
+"scene": "transit-hub",
+"a_matched_scoreq": 1.513059377670288,
+"orig_raw_scoreq": 1.5032565593719482,
+"a_raw_scoreq": 1.5222395658493042
+},
+{
+"clip": "transit-hub-s05-mba",
+"scene": "transit-hub",
+"a_matched_scoreq": 1.495041847229004,
+"orig_raw_scoreq": 1.2956405878067017,
+"a_raw_scoreq": 1.4970184564590454
+}
+]
+}

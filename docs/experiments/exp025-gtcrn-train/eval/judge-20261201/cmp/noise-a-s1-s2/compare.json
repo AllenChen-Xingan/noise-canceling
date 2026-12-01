@@ -1,0 +1,6572 @@
+{
+  "meta": {
+    "a": "_tmp/formal/exp025-a-s1/clips.jsonl",
+    "a_sha256": "a45ecce9bac8c1592608d3bdc1f579129844cf18d630061fbcd43246915257ed",
+    "a_system": "exp025-a-s1",
+    "b": "_tmp/formal/exp025-a-s2/clips.jsonl",
+    "b_sha256": "9e0691e1ce07370b1b31c4a36014dd446caf47876272a680b20d8ee289295534",
+    "b_system": "exp025-a-s2",
+    "by_scene": true,
+    "noise": null,
+    "run_id": "20261201-111831-2a07e8ed"
+  },
+  "scopes": [
+    {
+      "items": [
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 240,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "one_sided": 0,
+          "pairs": 480,
+          "unit": "个",
+          "v": "V-NAN"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 240,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 43.66666666666674,
+          "mean_b": 43.66666666666674,
+          "one_sided": 0,
+          "pairs": 480,
+          "unit": "ms",
+          "v": "V-LAT"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 234,
+            "hi": 0.01159899718062371,
+            "lo": -0.008308769816245681,
+            "mean": 0.0018466160057282772,
+            "p_fail": 0.6415358464153584
+          },
+          "mean_a": -1.1338747432583094,
+          "mean_b": -1.132028127252581,
+          "one_sided": 0,
+          "pairs": 465,
+          "unit": "dB",
+          "v": "V-SPLVL"
+        },
+        {
+          "better": "lower",
+          "call": "down",
+          "diff": {
+            "groups": 239,
+            "hi": 1.30433920011895,
+            "lo": 0.025752720856393525,
+            "mean": 0.608410883144463,
+            "p_fail": 0.0197980201979802
+          },
+          "mean_a": 6.146626583399246,
+          "mean_b": 6.755037466543706,
+          "one_sided": 21,
+          "pairs": 450,
+          "unit": "百分点",
+          "v": "V-EAT-ASR"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 218,
+            "hi": 0.09961226487352834,
+            "lo": -0.08881021697077994,
+            "mean": 0.006269252529825075,
+            "p_fail": 0.4537546245375462
+          },
+          "mean_a": 5.719181605093176,
+          "mean_b": 5.7254508576230005,
+          "one_sided": 0,
+          "pairs": 432,
+          "unit": "dB",
+          "v": "V-ONSET"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 240,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 1.0,
+          "mean_b": 1.0,
+          "one_sided": 0,
+          "pairs": 480,
+          "unit": "比例",
+          "v": "V-SIM-GATE"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 240,
+            "hi": -0.23056528492952055,
+            "lo": -0.27122496089041404,
+            "mean": -0.2508056889490088,
+            "p_fail": 1.0
+          },
+          "mean_a": 2.8921738141085576,
+          "mean_b": 2.641368125159548,
+          "one_sided": 0,
+          "pairs": 480,
+          "unit": "dB",
+          "v": "V-WEAK"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 240,
+            "hi": 0.3352558839907311,
+            "lo": -0.008642807644796325,
+            "mean": 0.16622808503351102,
+            "p_fail": 0.029997000299970003
+          },
+          "mean_a": 5.454647163748873,
+          "mean_b": 5.620875248782384,
+          "one_sided": 0,
+          "pairs": 480,
+          "unit": "dB²",
+          "v": "V-PUMPV"
+        },
+        {
+          "better": "lower",
+          "call": "down",
+          "diff": {
+            "groups": 240,
+            "hi": 7.5625,
+            "lo": 4.479166666666667,
+            "mean": 5.989583333333333,
+            "p_fail": 0.00009999000099990002
+          },
+          "mean_a": 123.70833333333333,
+          "mean_b": 129.69791666666666,
+          "one_sided": 0,
+          "pairs": 480,
+          "unit": "个/分钟",
+          "v": "V-CLICK"
+        },
+        {
+          "better": "higher",
+          "call": "up",
+          "diff": {
+            "groups": 240,
+            "hi": 0.0011462050152408626,
+            "lo": 0.0001781257339404688,
+            "mean": 0.0006640955040177991,
+            "p_fail": 0.9956004399560044
+          },
+          "mean_a": 0.0508826890720077,
+          "mean_b": 0.05154678457602554,
+          "one_sided": 0,
+          "pairs": 480,
+          "unit": "Δ",
+          "v": "V-ESTOI"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 240,
+            "hi": -0.0007653695201871746,
+            "lo": -0.007190443233663295,
+            "mean": -0.004004017439751339,
+            "p_fail": 0.991000899910009
+          },
+          "mean_a": 0.30559597918448955,
+          "mean_b": 0.3015919617447386,
+          "one_sided": 0,
+          "pairs": 480,
+          "unit": "dB",
+          "v": "V-TIMBRE"
+        },
+        {
+          "better": "higher",
+          "call": "down",
+          "diff": {
+            "groups": 240,
+            "hi": -0.004238289079318443,
+            "lo": -0.01144176277021567,
+            "mean": -0.007858924567699432,
+            "p_fail": 0.00009999000099990002
+          },
+          "mean_a": 0.21954689112802347,
+          "mean_b": 0.21168796656032404,
+          "one_sided": 0,
+          "pairs": 480,
+          "unit": "Δ MOS",
+          "v": "V-NRMOS-SCOREQ"
+        },
+        {
+          "better": "higher",
+          "call": "up",
+          "diff": {
+            "groups": 240,
+            "hi": 0.009946985489999245,
+            "lo": 0.002224950033964361,
+            "mean": 0.006124486360285005,
+            "p_fail": 0.999000099990001
+          },
+          "mean_a": 0.34226148571405146,
+          "mean_b": 0.3483859720743362,
+          "one_sided": 0,
+          "pairs": 480,
+          "unit": "Δ MOS",
+          "v": "V-NRMOS-DISTILL"
+        },
+        {
+          "better": "higher",
+          "call": "down",
+          "diff": {
+            "groups": 229,
+            "hi": -0.11575144094733864,
+            "lo": -0.3122708668538915,
+            "mean": -0.2167373028213639,
+            "p_fail": 0.00009999000099990002
+          },
+          "mean_a": -10.576491292981,
+          "mean_b": -10.793228595802374,
+          "one_sided": 0,
+          "pairs": 457,
+          "unit": "dB",
+          "v": "V-VACUUM"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 240,
+            "hi": -3.4246994503269206,
+            "lo": -4.052881951205498,
+            "mean": -3.7329200950927106,
+            "p_fail": 1.0
+          },
+          "mean_a": 74.17707383628527,
+          "mean_b": 70.44415374119254,
+          "one_sided": 0,
+          "pairs": 480,
+          "unit": "%",
+          "v": "V-TSOS"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 218,
+            "hi": -27.441091731266155,
+            "lo": -71.99060547875067,
+            "mean": -48.900000000000006,
+            "p_fail": 1.0
+          },
+          "mean_a": 351.8518518518518,
+          "mean_b": 302.9518518518516,
+          "one_sided": 0,
+          "pairs": 432,
+          "unit": "ms",
+          "v": "V-SWALLOW"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 229,
+            "hi": -0.11955976820772947,
+            "lo": -0.31432728930598886,
+            "mean": -0.2167373028213639,
+            "p_fail": 1.0
+          },
+          "mean_a": -10.576491292981,
+          "mean_b": -10.793228595802374,
+          "one_sided": 0,
+          "pairs": 457,
+          "unit": "dB",
+          "v": "V-NR"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 90,
+            "hi": -0.0994074989966877,
+            "lo": -0.43558238791450504,
+            "mean": -0.25814268876732116,
+            "p_fail": 0.9989001099890011
+          },
+          "mean_a": -7.181258705042369,
+          "mean_b": -7.439401393809691,
+          "one_sided": 0,
+          "pairs": 178,
+          "unit": "dB",
+          "v": "V-INTF"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 166,
+            "hi": 0.1766359660554044,
+            "lo": -0.5141212372897125,
+            "mean": -0.16992576457702532,
+            "p_fail": 0.8336166383361664
+          },
+          "mean_a": 11.609430403812736,
+          "mean_b": 11.439504639235704,
+          "one_sided": 0,
+          "pairs": 329,
+          "unit": "dB",
+          "v": "V-BGSTAB"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 144,
+            "hi": -0.5062385436474286,
+            "lo": -1.644380401296185,
+            "mean": -0.9640942462045256,
+            "p_fail": 1.0
+          },
+          "mean_a": 7.384426706558309,
+          "mean_b": 6.420332460353783,
+          "one_sided": 0,
+          "pairs": 288,
+          "unit": "×",
+          "v": "V-MUSIC"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 51,
+            "hi": 5.154639175257732,
+            "lo": -1.9801980198019802,
+            "mean": 1.4444444444444446,
+            "p_fail": 0.24897510248975102
+          },
+          "mean_a": 79.02337662337662,
+          "mean_b": 80.46782106782106,
+          "one_sided": 0,
+          "pairs": 100,
+          "unit": "%",
+          "v": "V-LEAK"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 121,
+            "hi": 0.023209099658868124,
+            "lo": -0.09920152226530028,
+            "mean": -0.035547758074222786,
+            "p_fail": 0.12458754124587541
+          },
+          "mean_a": 2.835428839730125,
+          "mean_b": 2.7998810816559025,
+          "one_sided": 0,
+          "pairs": 242,
+          "unit": "dB",
+          "v": "V-PSE-OVL"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 40,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "one_sided": 0,
+          "pairs": 79,
+          "unit": "比例",
+          "v": "V-SIM-FA"
+        }
+      ],
+      "only_a": [],
+      "only_b": [],
+      "pairs": 480,
+      "scope": "all",
+      "unverified_pairs": 0,
+      "vetoes": [
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "逐段判定不过",
+          "undecided": [],
+          "v": "V-NAN"
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "逐段判定不过",
+          "undecided": [],
+          "v": "V-LAT"
+        },
+        {
+          "a": 12,
+          "b": 11,
+          "gone_in_b": [
+            "rail-air-cabin-s05-mba"
+          ],
+          "new_in_b": [],
+          "rule": "单段值越过新规则的线",
+          "undecided": [
+            "bus-metro-cabin-s01-ext",
+            "home-family-c00-ext",
+            "home-family-c00-mba",
+            "home-family-c01-ext",
+            "home-family-c01-mba",
+            "home-family-c02-ext",
+            "home-family-c02-mba",
+            "home-family-c06-ext",
+            "home-family-c06-mba",
+            "home-family-c08-ext",
+            "home-family-c08-mba",
+            "home-family-c09-mba",
+            "home-family-s00-mba",
+            "home-family-s05-ext",
+            "home-family-s05-mba"
+          ],
+          "v": "V-SPLVL"
+        },
+        {
+          "a": 60,
+          "b": 63,
+          "gone_in_b": [
+            "cafe-c05-ext",
+            "cafe-s01-mba",
+            "canteen-c09-mba",
+            "transit-hub-s04-mba"
+          ],
+          "new_in_b": [
+            "bus-metro-cabin-c01-mba",
+            "bus-metro-cabin-c08-ext",
+            "canteen-s00-mba",
+            "car-passenger-c01-ext",
+            "cowork-c00-ext",
+            "cowork-s04-mba",
+            "meeting-room-c07-mba",
+            "transit-hub-s01-mba"
+          ],
+          "rule": "比原声多错 ≥ fail_chars 字",
+          "undecided": [
+            "bus-metro-cabin-c08-mba",
+            "bus-metro-cabin-s00-ext",
+            "bus-metro-cabin-s02-mba",
+            "cafe-c00-ext",
+            "canteen-c02-ext",
+            "canteen-s01-mba",
+            "canteen-s02-mba",
+            "car-passenger-c04-ext",
+            "car-passenger-c06-ext",
+            "car-passenger-s03-mba",
+            "car-passenger-s04-mba",
+            "cowork-s02-mba",
+            "home-family-s00-ext",
+            "home-family-s01-ext",
+            "home-family-s05-ext",
+            "meeting-room-c01-mba",
+            "meeting-room-c04-ext",
+            "meeting-room-s01-ext",
+            "open-office-c08-ext",
+            "open-office-s02-mba",
+            "rail-air-cabin-c01-mba",
+            "rail-air-cabin-c04-ext",
+            "rail-air-cabin-c07-ext",
+            "rail-air-cabin-c07-mba",
+            "rail-air-cabin-s02-mba",
+            "rail-air-cabin-s03-ext",
+            "rail-air-cabin-s05-ext",
+            "street-outdoor-c05-mba",
+            "street-outdoor-s03-mba",
+            "transit-hub-c09-ext"
+          ],
+          "v": "V-EAT-ASR"
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "个",
+          "v": "V-NAN"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 43.66666666666668,
+          "mean_b": 43.66666666666668,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "ms",
+          "v": "V-LAT"
+        },
+        {
+          "better": "higher",
+          "call": "down",
+          "diff": {
+            "groups": 16,
+            "hi": -0.021365107680299023,
+            "lo": -0.09456977258244144,
+            "mean": -0.05229396013469647,
+            "p_fail": 0.00019998000199980003
+          },
+          "mean_a": -1.2913610873727805,
+          "mean_b": -1.3436550475074769,
+          "one_sided": 0,
+          "pairs": 31,
+          "unit": "dB",
+          "v": "V-SPLVL"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 11.123227347365276,
+            "lo": -1.6839324366110078,
+            "mean": 3.281965799207179,
+            "p_fail": 0.22577742225777422
+          },
+          "mean_a": 5.302463585494991,
+          "mean_b": 8.584429384702169,
+          "one_sided": 2,
+          "pairs": 29,
+          "unit": "百分点",
+          "v": "V-EAT-ASR"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 15,
+            "hi": 0.5039335001201828,
+            "lo": -0.16462225297809233,
+            "mean": 0.19913863014441305,
+            "p_fail": 0.12438756124387561
+          },
+          "mean_a": 5.919912154942843,
+          "mean_b": 6.119050785087254,
+          "one_sided": 0,
+          "pairs": 29,
+          "unit": "dB",
+          "v": "V-ONSET"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 1.0,
+          "mean_b": 1.0,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "比例",
+          "v": "V-SIM-GATE"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.11611327494619009,
+            "lo": -0.2566209726434644,
+            "mean": -0.18155770877460067,
+            "p_fail": 1.0
+          },
+          "mean_a": 2.7416742736379245,
+          "mean_b": 2.5601165648633235,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-WEAK"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.22674188399811745,
+            "lo": -0.06563746432727226,
+            "mean": 0.07413943238222642,
+            "p_fail": 0.15508449155084492
+          },
+          "mean_a": 3.9175359017394293,
+          "mean_b": 3.9916753341216547,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB²",
+          "v": "V-PUMPV"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 16.09375,
+            "lo": 0.0,
+            "mean": 7.8125,
+            "p_fail": 0.0254974502549745
+          },
+          "mean_a": 107.34375,
+          "mean_b": 115.15625,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "个/分钟",
+          "v": "V-CLICK"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0032363055645768316,
+            "lo": -0.0011098534398557621,
+            "mean": 0.0010913840381185616,
+            "p_fail": 0.8337166283371663
+          },
+          "mean_a": 0.045024650543009775,
+          "mean_b": 0.04611603458112831,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ",
+          "v": "V-ESTOI"
+        },
+        {
+          "better": "lower",
+          "call": "down",
+          "diff": {
+            "groups": 16,
+            "hi": 0.02575215666818732,
+            "lo": 0.0025945927971565692,
+            "mean": 0.013931632160915263,
+            "p_fail": 0.008899110088991101
+          },
+          "mean_a": 0.3060246758386669,
+          "mean_b": 0.3199563079995822,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-TIMBRE"
+        },
+        {
+          "better": "higher",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": 0.04694340834394097,
+            "lo": 0.01210658382624388,
+            "mean": 0.02920868620276451,
+            "p_fail": 0.9995000499950005
+          },
+          "mean_a": 0.07833938673138618,
+          "mean_b": 0.1075480729341507,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ MOS",
+          "v": "V-NRMOS-SCOREQ"
+        },
+        {
+          "better": "higher",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0312103564230104,
+            "lo": 0.01188697804075977,
+            "mean": 0.021067189673582683,
+            "p_fail": 1.0
+          },
+          "mean_a": 0.3490467152247826,
+          "mean_b": 0.37011390489836526,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ MOS",
+          "v": "V-NRMOS-DISTILL"
+        },
+        {
+          "better": "higher",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": 0.9388560891749494,
+            "lo": 0.07151524169654076,
+            "mean": 0.4826768716332934,
+            "p_fail": 0.9905009499050095
+          },
+          "mean_a": -7.195702937818609,
+          "mean_b": -6.713026066185317,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-VACUUM"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -2.672301443749219,
+            "lo": -5.1875952448171105,
+            "mean": -3.833712002204047,
+            "p_fail": 1.0
+          },
+          "mean_a": 79.15957461210742,
+          "mean_b": 75.32586260990338,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "%",
+          "v": "V-TSOS"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 15,
+            "hi": 8.662850574712627,
+            "lo": -66.9878620689655,
+            "mean": -28.524137931034485,
+            "p_fail": 0.9316068393160684
+          },
+          "mean_a": 241.76551724137937,
+          "mean_b": 213.24137931034485,
+          "one_sided": 0,
+          "pairs": 29,
+          "unit": "ms",
+          "v": "V-SWALLOW"
+        },
+        {
+          "better": "lower",
+          "call": "down",
+          "diff": {
+            "groups": 16,
+            "hi": 0.9382247333617395,
+            "lo": 0.08605292937032136,
+            "mean": 0.4826768716332934,
+            "p_fail": 0.0066993300669933005
+          },
+          "mean_a": -7.195702937818609,
+          "mean_b": -6.713026066185317,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-NR"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 10,
+            "hi": 1.079547214850452,
+            "lo": -0.3537759351694276,
+            "mean": 0.35988331764364684,
+            "p_fail": 0.1645835416458354
+          },
+          "mean_a": -7.124519723768034,
+          "mean_b": -6.764636406124389,
+          "one_sided": 0,
+          "pairs": 19,
+          "unit": "dB",
+          "v": "V-INTF"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.09066423154597153,
+            "lo": -3.0892463374554864,
+            "mean": -1.3200346841713877,
+            "p_fail": 0.9632036796320368
+          },
+          "mean_a": 9.03997357207657,
+          "mean_b": 7.71993888790518,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-BGSTAB"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.007656282380870749,
+            "lo": -0.05848402638658254,
+            "mean": -0.03171386851685314,
+            "p_fail": 0.9963003699630038
+          },
+          "mean_a": 1.532100909923003,
+          "mean_b": 1.5003870414061498,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "×",
+          "v": "V-MUSIC"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 4,
+            "hi": 66.66666666666667,
+            "lo": 0.0,
+            "mean": 28.571428571428573,
+            "p_fail": 0.06179382061793821
+          },
+          "mean_a": 71.42857142857143,
+          "mean_b": 100.0,
+          "one_sided": 0,
+          "pairs": 7,
+          "unit": "%",
+          "v": "V-LEAK"
+        },
+        {
+          "better": "higher",
+          "call": "down",
+          "diff": {
+            "groups": 14,
+            "hi": -0.2404973274079414,
+            "lo": -0.833616497323236,
+            "mean": -0.5180950336505327,
+            "p_fail": 0.00009999000099990002
+          },
+          "mean_a": 2.727218938788437,
+          "mean_b": 2.2091239051379046,
+          "one_sided": 0,
+          "pairs": 28,
+          "unit": "dB",
+          "v": "V-PSE-OVL"
+        }
+      ],
+      "only_a": [],
+      "only_b": [],
+      "pairs": 32,
+      "scope": "bus-metro-cabin",
+      "unverified_pairs": 0,
+      "vetoes": [
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "逐段判定不过",
+          "undecided": [],
+          "v": "V-NAN"
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "逐段判定不过",
+          "undecided": [],
+          "v": "V-LAT"
+        },
+        {
+          "a": 2,
+          "b": 2,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "单段值越过新规则的线",
+          "undecided": [
+            "bus-metro-cabin-s01-ext"
+          ],
+          "v": "V-SPLVL"
+        },
+        {
+          "a": 5,
+          "b": 7,
+          "gone_in_b": [],
+          "new_in_b": [
+            "bus-metro-cabin-c01-mba",
+            "bus-metro-cabin-c08-ext"
+          ],
+          "rule": "比原声多错 ≥ fail_chars 字",
+          "undecided": [
+            "bus-metro-cabin-c08-mba",
+            "bus-metro-cabin-s00-ext",
+            "bus-metro-cabin-s02-mba"
+          ],
+          "v": "V-EAT-ASR"
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "个",
+          "v": "V-NAN"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 43.66666666666668,
+          "mean_b": 43.66666666666668,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "ms",
+          "v": "V-LAT"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.06884911679609697,
+            "lo": -0.014961133313645585,
+            "mean": 0.0213873699819562,
+            "p_fail": 0.8482151784821518
+          },
+          "mean_a": -1.1437449812800513,
+          "mean_b": -1.122357611298095,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-SPLVL"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.8449201101811682,
+            "lo": -1.695884167412068,
+            "mean": -0.4523727804033175,
+            "p_fail": 0.7557244275572442
+          },
+          "mean_a": 9.493040052371061,
+          "mean_b": 9.040667271967743,
+          "one_sided": 1,
+          "pairs": 31,
+          "unit": "百分点",
+          "v": "V-EAT-ASR"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.330189625792551,
+            "lo": -0.5861262041502266,
+            "mean": -0.11638369637723102,
+            "p_fail": 0.6864313568643136
+          },
+          "mean_a": 8.287338120045028,
+          "mean_b": 8.170954423667796,
+          "one_sided": 0,
+          "pairs": 31,
+          "unit": "dB",
+          "v": "V-ONSET"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 1.0,
+          "mean_b": 1.0,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "比例",
+          "v": "V-SIM-GATE"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.13400572741597838,
+            "lo": -0.3004722995542677,
+            "mean": -0.20769300974241478,
+            "p_fail": 1.0
+          },
+          "mean_a": 1.7254113254769619,
+          "mean_b": 1.5177183157345473,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-WEAK"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.11360044224351888,
+            "lo": -1.1843996224193731,
+            "mean": -0.35772784343233877,
+            "p_fail": 0.7262273772622738
+          },
+          "mean_a": 2.4058382116466697,
+          "mean_b": 2.04811036821433,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB²",
+          "v": "V-PUMPV"
+        },
+        {
+          "better": "lower",
+          "call": "down",
+          "diff": {
+            "groups": 16,
+            "hi": 15.625,
+            "lo": 2.96875,
+            "mean": 9.21875,
+            "p_fail": 0.0024997500249975004
+          },
+          "mean_a": 178.125,
+          "mean_b": 187.34375,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "个/分钟",
+          "v": "V-CLICK"
+        },
+        {
+          "better": "higher",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": 0.005894929926400595,
+            "lo": 0.002548628307637253,
+            "mean": 0.004242017710122114,
+            "p_fail": 1.0
+          },
+          "mean_a": 0.07641040045706197,
+          "mean_b": 0.08065241816718413,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ",
+          "v": "V-ESTOI"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0019128339128083177,
+            "lo": -0.01886498696962633,
+            "mean": -0.00846247882950691,
+            "p_fail": 0.944905509449055
+          },
+          "mean_a": 0.2782997920482865,
+          "mean_b": 0.26983731321877974,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-TIMBRE"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0013574044220149495,
+            "lo": -0.02197218919172883,
+            "mean": -0.01003730297088623,
+            "p_fail": 0.0433956604339566
+          },
+          "mean_a": 0.42123309150338173,
+          "mean_b": 0.4111957885324955,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ MOS",
+          "v": "V-NRMOS-SCOREQ"
+        },
+        {
+          "better": "higher",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": 0.03955573675533139,
+            "lo": 0.010821427141005783,
+            "mean": 0.024631494656205198,
+            "p_fail": 1.0
+          },
+          "mean_a": 0.3878225019822517,
+          "mean_b": 0.41245399663845694,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ MOS",
+          "v": "V-NRMOS-DISTILL"
+        },
+        {
+          "better": "higher",
+          "call": "down",
+          "diff": {
+            "groups": 16,
+            "hi": -0.4579229557901158,
+            "lo": -0.9765540297168896,
+            "mean": -0.6996858006474123,
+            "p_fail": 0.00009999000099990002
+          },
+          "mean_a": -10.597088141483113,
+          "mean_b": -11.296773942130526,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-VACUUM"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -2.41878637861089,
+            "lo": -3.9858598488863386,
+            "mean": -3.2062458258150732,
+            "p_fail": 1.0
+          },
+          "mean_a": 84.70893393352084,
+          "mean_b": 81.50268810770578,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "%",
+          "v": "V-TSOS"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -18.476817204301092,
+            "lo": -100.80129032258067,
+            "mean": -56.41290322580647,
+            "p_fail": 1.0
+          },
+          "mean_a": 357.72903225806454,
+          "mean_b": 301.3161290322581,
+          "one_sided": 0,
+          "pairs": 31,
+          "unit": "ms",
+          "v": "V-SWALLOW"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.45430365904710723,
+            "lo": -0.9686432842984745,
+            "mean": -0.6996858006474123,
+            "p_fail": 1.0
+          },
+          "mean_a": -10.597088141483113,
+          "mean_b": -11.296773942130526,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-NR"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 9,
+            "hi": -0.032769837326103876,
+            "lo": -0.7309822875402291,
+            "mean": -0.3186067811028427,
+            "p_fail": 0.9934006599340066
+          },
+          "mean_a": -5.421192428112907,
+          "mean_b": -5.73979920921575,
+          "one_sided": 0,
+          "pairs": 18,
+          "unit": "dB",
+          "v": "V-INTF"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 6,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "one_sided": 0,
+          "pairs": 12,
+          "unit": "比例",
+          "v": "V-SIM-FA"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.34706682804569156,
+            "lo": -1.326138691647133,
+            "mean": -0.43914894830935813,
+            "p_fail": 0.8483151684831517
+          },
+          "mean_a": 12.979982585748989,
+          "mean_b": 12.540833637439636,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-BGSTAB"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 5,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 88.88888888888889,
+          "mean_b": 88.88888888888889,
+          "one_sided": 0,
+          "pairs": 9,
+          "unit": "%",
+          "v": "V-LEAK"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 12,
+            "hi": 0.13848317649568687,
+            "lo": -0.0038746144165779325,
+            "mean": 0.06817508884732575,
+            "p_fail": 0.9693030696930307
+          },
+          "mean_a": 1.5636346736490785,
+          "mean_b": 1.6318097624964045,
+          "one_sided": 0,
+          "pairs": 24,
+          "unit": "dB",
+          "v": "V-PSE-OVL"
+        }
+      ],
+      "only_a": [],
+      "only_b": [],
+      "pairs": 32,
+      "scope": "cafe",
+      "unverified_pairs": 0,
+      "vetoes": [
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "逐段判定不过",
+          "undecided": [],
+          "v": "V-NAN"
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "逐段判定不过",
+          "undecided": [],
+          "v": "V-LAT"
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "单段值越过新规则的线",
+          "undecided": [],
+          "v": "V-SPLVL"
+        },
+        {
+          "a": 7,
+          "b": 5,
+          "gone_in_b": [
+            "cafe-c05-ext",
+            "cafe-s01-mba"
+          ],
+          "new_in_b": [],
+          "rule": "比原声多错 ≥ fail_chars 字",
+          "undecided": [
+            "cafe-c00-ext"
+          ],
+          "v": "V-EAT-ASR"
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "个",
+          "v": "V-NAN"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 43.66666666666668,
+          "mean_b": 43.66666666666668,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "ms",
+          "v": "V-LAT"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.03436766645355431,
+            "lo": -0.089603521839747,
+            "mean": -0.03069293860264724,
+            "p_fail": 0.16898310168983102
+          },
+          "mean_a": -2.1184618727160935,
+          "mean_b": -2.1491548113187418,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-SPLVL"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 4.473943982000445,
+            "lo": -2.428014286527158,
+            "mean": 0.9500960569960339,
+            "p_fail": 0.29087091290870914
+          },
+          "mean_a": 14.781842715703634,
+          "mean_b": 15.731938772699671,
+          "one_sided": 3,
+          "pairs": 29,
+          "unit": "百分点",
+          "v": "V-EAT-ASR"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 15,
+            "hi": 0.8815094750112366,
+            "lo": -0.20933697164507614,
+            "mean": 0.3419656230889823,
+            "p_fail": 0.11608839116088392
+          },
+          "mean_a": 9.257600234811013,
+          "mean_b": 9.599565857899997,
+          "one_sided": 0,
+          "pairs": 29,
+          "unit": "dB",
+          "v": "V-ONSET"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 1.0,
+          "mean_b": 1.0,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "比例",
+          "v": "V-SIM-GATE"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.17699713125870992,
+            "lo": -0.35405571884881476,
+            "mean": -0.2628393392678075,
+            "p_fail": 1.0
+          },
+          "mean_a": 3.541253491440135,
+          "mean_b": 3.2784141521723273,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-WEAK"
+        },
+        {
+          "better": "lower",
+          "call": "down",
+          "diff": {
+            "groups": 16,
+            "hi": 0.8348653998921514,
+            "lo": 0.07543083481992532,
+            "mean": 0.40600344358952306,
+            "p_fail": 0.0008999100089991
+          },
+          "mean_a": 6.866802903807288,
+          "mean_b": 7.272806347396812,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB²",
+          "v": "V-PUMPV"
+        },
+        {
+          "better": "lower",
+          "call": "down",
+          "diff": {
+            "groups": 16,
+            "hi": 24.21875,
+            "lo": 9.0625,
+            "mean": 16.40625,
+            "p_fail": 0.00009999000099990002
+          },
+          "mean_a": 194.84375,
+          "mean_b": 211.25,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "个/分钟",
+          "v": "V-CLICK"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.004661254513385027,
+            "lo": -0.0005446761884313259,
+            "mean": 0.002064259422525347,
+            "p_fail": 0.9376062393760624
+          },
+          "mean_a": 0.04499999303538502,
+          "mean_b": 0.0470642524579104,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ",
+          "v": "V-ESTOI"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.0003744997005536357,
+            "lo": -0.012397472054744903,
+            "mean": -0.006457988588737756,
+            "p_fail": 0.981001899810019
+          },
+          "mean_a": 0.3181472380003603,
+          "mean_b": 0.3116892494116226,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-TIMBRE"
+        },
+        {
+          "better": "higher",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": 0.02745063621550798,
+            "lo": 0.005570539832115174,
+            "mean": 0.01609434187412262,
+            "p_fail": 0.9986001399860014
+          },
+          "mean_a": 0.09296700730919838,
+          "mean_b": 0.109061349183321,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ MOS",
+          "v": "V-NRMOS-SCOREQ"
+        },
+        {
+          "better": "higher",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": 0.037004763788233246,
+            "lo": 0.013425494621818307,
+            "mean": 0.02510389251013599,
+            "p_fail": 1.0
+          },
+          "mean_a": 0.3319474458694458,
+          "mean_b": 0.35705133837958175,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ MOS",
+          "v": "V-NRMOS-DISTILL"
+        },
+        {
+          "better": "higher",
+          "call": "down",
+          "diff": {
+            "groups": 16,
+            "hi": -0.5541315212364105,
+            "lo": -0.9931389144117042,
+            "mean": -0.7635242530572054,
+            "p_fail": 0.00009999000099990002
+          },
+          "mean_a": -8.685558707738688,
+          "mean_b": -9.449082960795893,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-VACUUM"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.9768860127090613,
+            "lo": -2.0357757794572593,
+            "mean": -1.4596675591939077,
+            "p_fail": 1.0
+          },
+          "mean_a": 87.02862594908672,
+          "mean_b": 85.56895838989283,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "%",
+          "v": "V-TSOS"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 15,
+            "hi": 12.586666666666671,
+            "lo": -48.938186462324396,
+            "mean": -14.951724137931036,
+            "p_fail": 0.8385161483851615
+          },
+          "mean_a": 171.6965517241379,
+          "mean_b": 156.74482758620687,
+          "one_sided": 0,
+          "pairs": 29,
+          "unit": "ms",
+          "v": "V-SWALLOW"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.5585701169784991,
+            "lo": -0.9916530677656687,
+            "mean": -0.7635242530572054,
+            "p_fail": 1.0
+          },
+          "mean_a": -8.685558707738688,
+          "mean_b": -9.449082960795893,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-NR"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 7,
+            "hi": -0.12693325573767855,
+            "lo": -0.8688104613170781,
+            "mean": -0.4561765808474415,
+            "p_fail": 1.0
+          },
+          "mean_a": -5.841801957025116,
+          "mean_b": -6.297978537872558,
+          "one_sided": 0,
+          "pairs": 14,
+          "unit": "dB",
+          "v": "V-INTF"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 5,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "one_sided": 0,
+          "pairs": 9,
+          "unit": "比例",
+          "v": "V-SIM-FA"
+        },
+        {
+          "better": "lower",
+          "call": "down",
+          "diff": {
+            "groups": 16,
+            "hi": 1.746170020627694,
+            "lo": 0.567218060634641,
+            "mean": 1.1395683264974905,
+            "p_fail": 0.00009999000099990002
+          },
+          "mean_a": 9.232457669204546,
+          "mean_b": 10.372025995702037,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-BGSTAB"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 1,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 100.0,
+          "mean_b": 100.0,
+          "one_sided": 0,
+          "pairs": 2,
+          "unit": "%",
+          "v": "V-LEAK"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 11,
+            "hi": 0.47388340003170326,
+            "lo": -0.03222410958188285,
+            "mean": 0.17541942793210097,
+            "p_fail": 0.930906909309069
+          },
+          "mean_a": 1.6104729171319276,
+          "mean_b": 1.7858923450640278,
+          "one_sided": 0,
+          "pairs": 22,
+          "unit": "dB",
+          "v": "V-PSE-OVL"
+        }
+      ],
+      "only_a": [],
+      "only_b": [],
+      "pairs": 32,
+      "scope": "canteen",
+      "unverified_pairs": 0,
+      "vetoes": [
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "逐段判定不过",
+          "undecided": [],
+          "v": "V-NAN"
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "逐段判定不过",
+          "undecided": [],
+          "v": "V-LAT"
+        },
+        {
+          "a": 2,
+          "b": 2,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "单段值越过新规则的线",
+          "undecided": [],
+          "v": "V-SPLVL"
+        },
+        {
+          "a": 10,
+          "b": 11,
+          "gone_in_b": [
+            "canteen-c09-mba"
+          ],
+          "new_in_b": [
+            "canteen-s00-mba"
+          ],
+          "rule": "比原声多错 ≥ fail_chars 字",
+          "undecided": [
+            "canteen-c02-ext",
+            "canteen-s01-mba",
+            "canteen-s02-mba"
+          ],
+          "v": "V-EAT-ASR"
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "个",
+          "v": "V-NAN"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 43.66666666666668,
+          "mean_b": 43.66666666666668,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "ms",
+          "v": "V-LAT"
+        },
+        {
+          "better": "higher",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": 0.06698482505937432,
+            "lo": 0.008377598070588221,
+            "mean": 0.041538510622173536,
+            "p_fail": 0.9914008599140086
+          },
+          "mean_a": -1.5955482392645037,
+          "mean_b": -1.5540097286423307,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-SPLVL"
+        },
+        {
+          "better": "lower",
+          "call": "down",
+          "diff": {
+            "groups": 16,
+            "hi": 5.877069422464693,
+            "lo": 0.07921209322394633,
+            "mean": 2.718507294734807,
+            "p_fail": 0.020897910208979104
+          },
+          "mean_a": 10.197374730161272,
+          "mean_b": 12.915882024896078,
+          "one_sided": 2,
+          "pairs": 28,
+          "unit": "百分点",
+          "v": "V-EAT-ASR"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.10650169475894862,
+            "lo": -0.7688997420758301,
+            "mean": -0.33922853577404594,
+            "p_fail": 0.9308069193080692
+          },
+          "mean_a": 10.06580454871144,
+          "mean_b": 9.726576012937393,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-ONSET"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 1.0,
+          "mean_b": 1.0,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "比例",
+          "v": "V-SIM-GATE"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.12597651168094914,
+            "lo": -0.23354842986637592,
+            "mean": -0.18019992188969403,
+            "p_fail": 1.0
+          },
+          "mean_a": 1.6187568300923885,
+          "mean_b": 1.4385569082026948,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-WEAK"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.004967169779718109,
+            "lo": -0.1654893758557345,
+            "mean": -0.07189927602433852,
+            "p_fail": 0.9859014098590141
+          },
+          "mean_a": 0.9614923329321678,
+          "mean_b": 0.8895930569078293,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB²",
+          "v": "V-PUMPV"
+        },
+        {
+          "better": "lower",
+          "call": "down",
+          "diff": {
+            "groups": 16,
+            "hi": 19.0625,
+            "lo": 1.40625,
+            "mean": 9.84375,
+            "p_fail": 0.009999000099990002
+          },
+          "mean_a": 264.84375,
+          "mean_b": 274.6875,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "个/分钟",
+          "v": "V-CLICK"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0025027541043346016,
+            "lo": -0.0018669717742331854,
+            "mean": 0.0004923666276612955,
+            "p_fail": 0.6854314568543146
+          },
+          "mean_a": 0.10328821188731206,
+          "mean_b": 0.10378057851497334,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ",
+          "v": "V-ESTOI"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.0010448769254664868,
+            "lo": -0.014773515858755231,
+            "mean": -0.0075981479709555395,
+            "p_fail": 0.989001099890011
+          },
+          "mean_a": 0.25859011131464993,
+          "mean_b": 0.25099196334369445,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-TIMBRE"
+        },
+        {
+          "better": "higher",
+          "call": "down",
+          "diff": {
+            "groups": 16,
+            "hi": -0.00840879948809743,
+            "lo": -0.037937918305397035,
+            "mean": -0.022350534796714783,
+            "p_fail": 0.0006999300069993001
+          },
+          "mean_a": 0.38960418477654457,
+          "mean_b": 0.3672536499798298,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ MOS",
+          "v": "V-NRMOS-SCOREQ"
+        },
+        {
+          "better": "higher",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0512127588503062,
+            "lo": 0.01763958994609609,
+            "mean": 0.03316165817280606,
+            "p_fail": 1.0
+          },
+          "mean_a": 0.32963854509095347,
+          "mean_b": 0.36280020326375945,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ MOS",
+          "v": "V-NRMOS-DISTILL"
+        },
+        {
+          "better": "higher",
+          "call": "down",
+          "diff": {
+            "groups": 16,
+            "hi": -0.41408140855854386,
+            "lo": -1.1652260506228351,
+            "mean": -0.8054827417287412,
+            "p_fail": 0.00019998000199980003
+          },
+          "mean_a": -15.330272899833748,
+          "mean_b": -16.13575564156249,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-VACUUM"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -3.0279948263076997,
+            "lo": -5.134068224248143,
+            "mean": -4.054540576965238,
+            "p_fail": 1.0
+          },
+          "mean_a": 84.662564219969,
+          "mean_b": 80.60802364300375,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "%",
+          "v": "V-TSOS"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -61.59750000000003,
+            "lo": -338.1587499999999,
+            "mean": -174.50000000000006,
+            "p_fail": 1.0
+          },
+          "mean_a": 554.95,
+          "mean_b": 380.45,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "ms",
+          "v": "V-SWALLOW"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.3979206091500555,
+            "lo": -1.1514063963703494,
+            "mean": -0.8054827417287412,
+            "p_fail": 1.0
+          },
+          "mean_a": -15.330272899833748,
+          "mean_b": -16.13575564156249,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-NR"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 8,
+            "hi": -0.07074748648628537,
+            "lo": -0.9620115479186823,
+            "mean": -0.4988636787878411,
+            "p_fail": 0.988001199880012
+          },
+          "mean_a": -16.827797347738866,
+          "mean_b": -17.32666102652671,
+          "one_sided": 0,
+          "pairs": 16,
+          "unit": "dB",
+          "v": "V-INTF"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 3.9154940458781677,
+            "lo": -0.3569879212085307,
+            "mean": 1.3986755119795997,
+            "p_fail": 0.09429057094290572
+          },
+          "mean_a": 15.343414633761316,
+          "mean_b": 16.742090145740917,
+          "one_sided": 0,
+          "pairs": 31,
+          "unit": "dB",
+          "v": "V-BGSTAB"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.28383767433300516,
+            "lo": -1.7723521100539203,
+            "mean": -0.9280918620342131,
+            "p_fail": 1.0
+          },
+          "mean_a": 9.735682419306878,
+          "mean_b": 8.807590557272668,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "×",
+          "v": "V-MUSIC"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 6,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 15.476190476190476,
+          "mean_b": 15.476190476190476,
+          "one_sided": 0,
+          "pairs": 12,
+          "unit": "%",
+          "v": "V-LEAK"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 13,
+            "hi": 0.09613371985308183,
+            "lo": -0.09284060987218054,
+            "mean": 0.0027437620485693324,
+            "p_fail": 0.5312468753124687
+          },
+          "mean_a": 5.343557735900019,
+          "mean_b": 5.346301497948589,
+          "one_sided": 0,
+          "pairs": 26,
+          "unit": "dB",
+          "v": "V-PSE-OVL"
+        }
+      ],
+      "only_a": [],
+      "only_b": [],
+      "pairs": 32,
+      "scope": "car-passenger",
+      "unverified_pairs": 0,
+      "vetoes": [
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "逐段判定不过",
+          "undecided": [],
+          "v": "V-NAN"
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "逐段判定不过",
+          "undecided": [],
+          "v": "V-LAT"
+        },
+        {
+          "a": 1,
+          "b": 1,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "单段值越过新规则的线",
+          "undecided": [],
+          "v": "V-SPLVL"
+        },
+        {
+          "a": 8,
+          "b": 8,
+          "gone_in_b": [],
+          "new_in_b": [
+            "car-passenger-c01-ext"
+          ],
+          "rule": "比原声多错 ≥ fail_chars 字",
+          "undecided": [
+            "car-passenger-c04-ext",
+            "car-passenger-c06-ext",
+            "car-passenger-s03-mba",
+            "car-passenger-s04-mba"
+          ],
+          "v": "V-EAT-ASR"
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "个",
+          "v": "V-NAN"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 43.66666666666668,
+          "mean_b": 43.66666666666668,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "ms",
+          "v": "V-LAT"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.048081257600577715,
+            "lo": -0.01464241926526183,
+            "mean": 0.012048580986512347,
+            "p_fail": 0.756024397560244
+          },
+          "mean_a": -1.2241466287093694,
+          "mean_b": -1.212098047722857,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-SPLVL"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 5.325583420411003,
+            "lo": -0.48047826177957526,
+            "mean": 1.8709979047854464,
+            "p_fail": 0.09919008099190081
+          },
+          "mean_a": 8.018606938935083,
+          "mean_b": 9.889604843720527,
+          "one_sided": 1,
+          "pairs": 31,
+          "unit": "百分点",
+          "v": "V-EAT-ASR"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 13,
+            "hi": 0.1199987919937593,
+            "lo": -0.5613958856528151,
+            "mean": -0.20672052672124866,
+            "p_fail": 0.8798120187981202
+          },
+          "mean_a": 6.390932196460631,
+          "mean_b": 6.184211669739383,
+          "one_sided": 0,
+          "pairs": 26,
+          "unit": "dB",
+          "v": "V-ONSET"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 1.0,
+          "mean_b": 1.0,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "比例",
+          "v": "V-SIM-GATE"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.17298073518236554,
+            "lo": -0.30771581283036775,
+            "mean": -0.23396637735244566,
+            "p_fail": 1.0
+          },
+          "mean_a": 2.703393464886703,
+          "mean_b": 2.469427087534257,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-WEAK"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.36902709397826916,
+            "lo": -2.122559450373564,
+            "mean": -0.5500874853509786,
+            "p_fail": 0.6622337766223377
+          },
+          "mean_a": 6.016015783452405,
+          "mean_b": 5.465928298101429,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB²",
+          "v": "V-PUMPV"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 7.1875,
+            "lo": -1.71875,
+            "mean": 2.8125,
+            "p_fail": 0.11728827117288271
+          },
+          "mean_a": 152.5,
+          "mean_b": 155.3125,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "个/分钟",
+          "v": "V-CLICK"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0027735215771546758,
+            "lo": -0.0019990666359450842,
+            "mean": 0.0003081778565768604,
+            "p_fail": 0.5889411058894111
+          },
+          "mean_a": 0.06294063857121886,
+          "mean_b": 0.06324881642779571,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ",
+          "v": "V-ESTOI"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.0060432542820681836,
+            "lo": -0.02903991327179228,
+            "mean": -0.016342519823694435,
+            "p_fail": 0.9999000099990001
+          },
+          "mean_a": 0.35696434146445516,
+          "mean_b": 0.3406218216407607,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-TIMBRE"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.009755156468600033,
+            "lo": -0.01440368182957172,
+            "mean": -0.002171877771615982,
+            "p_fail": 0.36946305369463056
+          },
+          "mean_a": 0.2232642024755478,
+          "mean_b": 0.2210923247039318,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ MOS",
+          "v": "V-NRMOS-SCOREQ"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.024876772115627943,
+            "lo": -0.00809064735658465,
+            "mean": 0.008466223875681543,
+            "p_fail": 0.8413158684131586
+          },
+          "mean_a": 0.4019650593400001,
+          "mean_b": 0.4104312832156817,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ MOS",
+          "v": "V-NRMOS-DISTILL"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.18888705408400996,
+            "lo": -0.3626060163006033,
+            "mean": -0.09685337249961012,
+            "p_fail": 0.24477552244775522
+          },
+          "mean_a": -8.703618976525094,
+          "mean_b": -8.8004723490247,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-VACUUM"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -1.8130334394392589,
+            "lo": -4.487728038169021,
+            "mean": -3.094052222713312,
+            "p_fail": 1.0
+          },
+          "mean_a": 77.62470637249783,
+          "mean_b": 74.53065414978451,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "%",
+          "v": "V-TSOS"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 13,
+            "hi": 51.07692307692309,
+            "lo": -181.5384615384616,
+            "mean": -54.03076923076924,
+            "p_fail": 0.8051194880511949
+          },
+          "mean_a": 314.40000000000003,
+          "mean_b": 260.3692307692308,
+          "one_sided": 0,
+          "pairs": 26,
+          "unit": "ms",
+          "v": "V-SWALLOW"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.18581214226023376,
+            "lo": -0.3610331142145264,
+            "mean": -0.09685337249961012,
+            "p_fail": 0.7615238476152385
+          },
+          "mean_a": -8.703618976525094,
+          "mean_b": -8.8004723490247,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-NR"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 8,
+            "hi": -0.09150318142748781,
+            "lo": -0.6240350786638506,
+            "mean": -0.3381697820737648,
+            "p_fail": 0.9995000499950005
+          },
+          "mean_a": -8.870258246795787,
+          "mean_b": -9.20842802886955,
+          "one_sided": 0,
+          "pairs": 16,
+          "unit": "dB",
+          "v": "V-INTF"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 7,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "one_sided": 0,
+          "pairs": 14,
+          "unit": "比例",
+          "v": "V-SIM-FA"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.6380388493000103,
+            "lo": -1.0357228578527864,
+            "mean": -0.21246042479933103,
+            "p_fail": 0.6991300869913009
+          },
+          "mean_a": 14.052064840790445,
+          "mean_b": 13.839604415991113,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-BGSTAB"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 4,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 73.21428571428572,
+          "mean_b": 73.21428571428572,
+          "one_sided": 0,
+          "pairs": 8,
+          "unit": "%",
+          "v": "V-LEAK"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 10,
+            "hi": 0.23392065630929385,
+            "lo": -0.3065873182494819,
+            "mean": -0.03046521186782991,
+            "p_fail": 0.42105789421057893
+          },
+          "mean_a": 3.1755600769633396,
+          "mean_b": 3.1450948650955097,
+          "one_sided": 0,
+          "pairs": 20,
+          "unit": "dB",
+          "v": "V-PSE-OVL"
+        }
+      ],
+      "only_a": [],
+      "only_b": [],
+      "pairs": 32,
+      "scope": "cowork",
+      "unverified_pairs": 0,
+      "vetoes": [
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "逐段判定不过",
+          "undecided": [],
+          "v": "V-NAN"
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "逐段判定不过",
+          "undecided": [],
+          "v": "V-LAT"
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "单段值越过新规则的线",
+          "undecided": [],
+          "v": "V-SPLVL"
+        },
+        {
+          "a": 3,
+          "b": 5,
+          "gone_in_b": [],
+          "new_in_b": [
+            "cowork-c00-ext",
+            "cowork-s04-mba"
+          ],
+          "rule": "比原声多错 ≥ fail_chars 字",
+          "undecided": [
+            "cowork-s02-mba"
+          ],
+          "v": "V-EAT-ASR"
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "个",
+          "v": "V-NAN"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 43.66666666666668,
+          "mean_b": 43.66666666666668,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "ms",
+          "v": "V-LAT"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 10,
+            "hi": 0.015523253727708356,
+            "lo": -0.027466342138238092,
+            "mean": -0.003917734799294519,
+            "p_fail": 0.36736326367363265
+          },
+          "mean_a": -0.8512264221604767,
+          "mean_b": -0.8551441569597712,
+          "one_sided": 0,
+          "pairs": 18,
+          "unit": "dB",
+          "v": "V-SPLVL"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.10136846114018819,
+            "lo": -2.1724267435786677,
+            "mean": -1.0114792581317937,
+            "p_fail": 0.9872012798720128
+          },
+          "mean_a": 6.356169550348322,
+          "mean_b": 5.344690292216529,
+          "one_sided": 2,
+          "pairs": 29,
+          "unit": "百分点",
+          "v": "V-EAT-ASR"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.020537909876142672,
+            "lo": -0.46153172593977293,
+            "mean": -0.19907323050615394,
+            "p_fail": 0.960903909609039
+          },
+          "mean_a": 4.275494556573145,
+          "mean_b": 4.076421326066991,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-ONSET"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 1.0,
+          "mean_b": 1.0,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "比例",
+          "v": "V-SIM-GATE"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.18529873775029232,
+            "lo": -0.3084177866205324,
+            "mean": -0.245614615752493,
+            "p_fail": 1.0
+          },
+          "mean_a": 2.63628878127766,
+          "mean_b": 2.3906741655251667,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-WEAK"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.3486496881792514,
+            "lo": -0.0713402369479411,
+            "mean": 0.12099116528053362,
+            "p_fail": 0.12718728127187282
+          },
+          "mean_a": 3.7045235600907924,
+          "mean_b": 3.825514725371325,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB²",
+          "v": "V-PUMPV"
+        },
+        {
+          "better": "lower",
+          "call": "down",
+          "diff": {
+            "groups": 16,
+            "hi": 11.875,
+            "lo": 1.40625,
+            "mean": 6.71875,
+            "p_fail": 0.007599240075992401
+          },
+          "mean_a": 190.15625,
+          "mean_b": 196.875,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "个/分钟",
+          "v": "V-CLICK"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0019561364143478163,
+            "lo": -0.0004151623017825235,
+            "mean": 0.0007707970878471386,
+            "p_fail": 0.9035096490350965
+          },
+          "mean_a": 0.03285909208383622,
+          "mean_b": 0.033629889171683365,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ",
+          "v": "V-ESTOI"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.004884942427109818,
+            "lo": -0.024291652152486694,
+            "mean": -0.013711998112034727,
+            "p_fail": 0.9999000099990001
+          },
+          "mean_a": 0.24536925001786986,
+          "mean_b": 0.23165725190583517,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-TIMBRE"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.013649617508053777,
+            "lo": -0.0016240302473306655,
+            "mean": 0.006013374775648117,
+            "p_fail": 0.9377062293770623
+          },
+          "mean_a": 0.3794170245528221,
+          "mean_b": 0.38543039932847023,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ MOS",
+          "v": "V-NRMOS-SCOREQ"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.012383729840318325,
+            "lo": -0.006965526783218051,
+            "mean": 0.002668566380937862,
+            "p_fail": 0.7047295270472953
+          },
+          "mean_a": 0.4592099419484535,
+          "mean_b": 0.4618785083293914,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ MOS",
+          "v": "V-NRMOS-DISTILL"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 5,
+            "hi": 0.804186699225721,
+            "lo": -0.417498321054817,
+            "mean": 0.026595039652047743,
+            "p_fail": 0.5388461153884612
+          },
+          "mean_a": -10.550993864660988,
+          "mean_b": -10.524398825008939,
+          "one_sided": 0,
+          "pairs": 9,
+          "unit": "dB",
+          "v": "V-VACUUM"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -3.7154178703013736,
+            "lo": -6.341659400886594,
+            "mean": -5.046925702981387,
+            "p_fail": 1.0
+          },
+          "mean_a": 72.74006542469388,
+          "mean_b": 67.69313972171248,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "%",
+          "v": "V-TSOS"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -3.3487500000000145,
+            "lo": -196.36124999999993,
+            "mean": -83.85000000000001,
+            "p_fail": 0.9862013798620138
+          },
+          "mean_a": 348.55,
+          "mean_b": 264.70000000000005,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "ms",
+          "v": "V-SWALLOW"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 5,
+            "hi": 0.804186699225721,
+            "lo": -0.417498321054817,
+            "mean": 0.026595039652047743,
+            "p_fail": 0.45715428457154283
+          },
+          "mean_a": -10.550993864660988,
+          "mean_b": -10.524398825008939,
+          "one_sided": 0,
+          "pairs": 9,
+          "unit": "dB",
+          "v": "V-NR"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 14,
+            "hi": 0.033815329380021186,
+            "lo": -0.06993969259054648,
+            "mean": -0.013828569198096068,
+            "p_fail": 0.6859314068593141
+          },
+          "mean_a": -2.874716983423584,
+          "mean_b": -2.888545552621679,
+          "one_sided": 0,
+          "pairs": 28,
+          "unit": "dB",
+          "v": "V-INTF"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 14,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "one_sided": 0,
+          "pairs": 28,
+          "unit": "比例",
+          "v": "V-SIM-FA"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 6,
+            "hi": 1.3486930772111214,
+            "lo": -0.734407655757892,
+            "mean": 0.10439898759419881,
+            "p_fail": 0.45065493450654937
+          },
+          "mean_a": 17.454494937849024,
+          "mean_b": 17.558893925443222,
+          "one_sided": 0,
+          "pairs": 10,
+          "unit": "dB",
+          "v": "V-BGSTAB"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 13,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 98.07692307692308,
+          "mean_b": 98.07692307692308,
+          "one_sided": 0,
+          "pairs": 26,
+          "unit": "%",
+          "v": "V-LEAK"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 14,
+            "hi": 0.143151734848266,
+            "lo": -0.005274927787481924,
+            "mean": 0.06783858976838185,
+            "p_fail": 0.9655034496550345
+          },
+          "mean_a": 1.6772949703895732,
+          "mean_b": 1.745133560157955,
+          "one_sided": 0,
+          "pairs": 28,
+          "unit": "dB",
+          "v": "V-PSE-OVL"
+        }
+      ],
+      "only_a": [],
+      "only_b": [],
+      "pairs": 32,
+      "scope": "home-family",
+      "unverified_pairs": 0,
+      "vetoes": [
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "逐段判定不过",
+          "undecided": [],
+          "v": "V-NAN"
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "逐段判定不过",
+          "undecided": [],
+          "v": "V-LAT"
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "单段值越过新规则的线",
+          "undecided": [
+            "home-family-c00-ext",
+            "home-family-c00-mba",
+            "home-family-c01-ext",
+            "home-family-c01-mba",
+            "home-family-c02-ext",
+            "home-family-c02-mba",
+            "home-family-c06-ext",
+            "home-family-c06-mba",
+            "home-family-c08-ext",
+            "home-family-c08-mba",
+            "home-family-c09-mba",
+            "home-family-s00-mba",
+            "home-family-s05-ext",
+            "home-family-s05-mba"
+          ],
+          "v": "V-SPLVL"
+        },
+        {
+          "a": 1,
+          "b": 1,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "比原声多错 ≥ fail_chars 字",
+          "undecided": [
+            "home-family-s00-ext",
+            "home-family-s01-ext",
+            "home-family-s05-ext"
+          ],
+          "v": "V-EAT-ASR"
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "个",
+          "v": "V-NAN"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 43.66666666666668,
+          "mean_b": 43.66666666666668,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "ms",
+          "v": "V-LAT"
+        },
+        {
+          "better": "higher",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": 0.027614618820367,
+            "lo": 0.014643496461468564,
+            "mean": 0.021184707913293965,
+            "p_fail": 1.0
+          },
+          "mean_a": -0.5155784622019512,
+          "mean_b": -0.49439375428865723,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-SPLVL"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.562005928853755,
+            "lo": -0.7713884992987377,
+            "mean": -0.024504335075863776,
+            "p_fail": 0.5444455554444556
+          },
+          "mean_a": 1.5252824969690326,
+          "mean_b": 1.5007781618931688,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "百分点",
+          "v": "V-EAT-ASR"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.016019013812325827,
+            "lo": -0.42813413022429353,
+            "mean": -0.2189215718436327,
+            "p_fail": 0.9834016598340166
+          },
+          "mean_a": 4.504302137347022,
+          "mean_b": 4.28538056550339,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-ONSET"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 1.0,
+          "mean_b": 1.0,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "比例",
+          "v": "V-SIM-GATE"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.178573002699893,
+            "lo": -0.3178197919872751,
+            "mean": -0.25032311602314194,
+            "p_fail": 1.0
+          },
+          "mean_a": 2.5108971155137563,
+          "mean_b": 2.260573999490615,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-WEAK"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.18590444624313615,
+            "lo": -1.203917373980796,
+            "mean": -0.326474223971523,
+            "p_fail": 0.6858314168583142
+          },
+          "mean_a": 3.062930642119367,
+          "mean_b": 2.736456418147843,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB²",
+          "v": "V-PUMPV"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 2.1875,
+            "lo": -2.1875,
+            "mean": 0.0,
+            "p_fail": 0.5258474152584741
+          },
+          "mean_a": 65.15625,
+          "mean_b": 65.15625,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "个/分钟",
+          "v": "V-CLICK"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0014278888368224408,
+            "lo": -0.0007032458077698589,
+            "mean": 0.0003695679723417066,
+            "p_fail": 0.7545245475452454
+          },
+          "mean_a": 0.05716282265335515,
+          "mean_b": 0.057532390625696844,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ",
+          "v": "V-ESTOI"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.004308238490990736,
+            "lo": -0.01526302717296829,
+            "mean": -0.0062606314611198645,
+            "p_fail": 0.8896110388961104
+          },
+          "mean_a": 0.20809127919037043,
+          "mean_b": 0.20183064772925055,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-TIMBRE"
+        },
+        {
+          "better": "higher",
+          "call": "down",
+          "diff": {
+            "groups": 16,
+            "hi": -0.016937464475631714,
+            "lo": -0.03974583996459841,
+            "mean": -0.02853906899690628,
+            "p_fail": 0.00009999000099990002
+          },
+          "mean_a": 0.14236697927117348,
+          "mean_b": 0.1138279102742672,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ MOS",
+          "v": "V-NRMOS-SCOREQ"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0002953692339360772,
+            "lo": -0.02103493148460986,
+            "mean": -0.010238953555623695,
+            "p_fail": 0.0292970702929707
+          },
+          "mean_a": 0.3552487523605426,
+          "mean_b": 0.34500979880491883,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ MOS",
+          "v": "V-NRMOS-DISTILL"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.23834830271040677,
+            "lo": -0.32327070529889856,
+            "mean": -0.05139796868101443,
+            "p_fail": 0.3538646135386461
+          },
+          "mean_a": -9.167848491907753,
+          "mean_b": -9.219246460588769,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-VACUUM"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -3.934283975390919,
+            "lo": -6.3253669635494765,
+            "mean": -5.0791852576676915,
+            "p_fail": 1.0
+          },
+          "mean_a": 56.604734506480554,
+          "mean_b": 51.52554924881284,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "%",
+          "v": "V-TSOS"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -25.150000000000002,
+            "lo": -104.85125,
+            "mean": -58.75000000000001,
+            "p_fail": 1.0
+          },
+          "mean_a": 289.3,
+          "mean_b": 230.55,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "ms",
+          "v": "V-SWALLOW"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.003965458711068526,
+            "lo": -0.44103409511312985,
+            "mean": -0.16684453908398317,
+            "p_fail": 0.9651034896510349
+          },
+          "mean_a": 3.2508557304202443,
+          "mean_b": 3.0840111913362622,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "×",
+          "v": "V-MUSIC"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.23991889262140229,
+            "lo": -0.3282354239225092,
+            "mean": -0.05139796868101443,
+            "p_fail": 0.6474352564743525
+          },
+          "mean_a": -9.167848491907753,
+          "mean_b": -9.219246460588769,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-NR"
+        }
+      ],
+      "only_a": [],
+      "only_b": [],
+      "pairs": 32,
+      "scope": "home-quiet",
+      "unverified_pairs": 0,
+      "vetoes": [
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "逐段判定不过",
+          "undecided": [],
+          "v": "V-NAN"
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "逐段判定不过",
+          "undecided": [],
+          "v": "V-LAT"
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "单段值越过新规则的线",
+          "undecided": [],
+          "v": "V-SPLVL"
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "比原声多错 ≥ fail_chars 字",
+          "undecided": [],
+          "v": "V-EAT-ASR"
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "个",
+          "v": "V-NAN"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 43.66666666666668,
+          "mean_b": 43.66666666666668,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "ms",
+          "v": "V-LAT"
+        },
+        {
+          "better": "higher",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": 0.029751389625110092,
+            "lo": 0.013121710001433846,
+            "mean": 0.02182820506993932,
+            "p_fail": 1.0
+          },
+          "mean_a": -0.5065557772666627,
+          "mean_b": -0.4847275721967233,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-SPLVL"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.22997835497835498,
+            "lo": -1.3821004024777066,
+            "mean": -0.558175983003172,
+            "p_fail": 0.9194080591940806
+          },
+          "mean_a": 0.8180229162372019,
+          "mean_b": 0.25984693323402996,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "百分点",
+          "v": "V-EAT-ASR"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.34014194250403507,
+            "lo": -0.25098414854474566,
+            "mean": 0.05661500154967297,
+            "p_fail": 0.34066593340665935
+          },
+          "mean_a": 2.1345148262154208,
+          "mean_b": 2.191129827765094,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-ONSET"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 1.0,
+          "mean_b": 1.0,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "比例",
+          "v": "V-SIM-GATE"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.12875605841945195,
+            "lo": -0.25404351911460116,
+            "mean": -0.19152909599829546,
+            "p_fail": 1.0
+          },
+          "mean_a": 2.442800740404868,
+          "mean_b": 2.2512716444065717,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-WEAK"
+        },
+        {
+          "better": "lower",
+          "call": "down",
+          "diff": {
+            "groups": 16,
+            "hi": 0.4935650045479145,
+            "lo": 0.018456434497314322,
+            "mean": 0.23373648058859126,
+            "p_fail": 0.015998400159984
+          },
+          "mean_a": 3.844003873642116,
+          "mean_b": 4.0777403542307065,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB²",
+          "v": "V-PUMPV"
+        },
+        {
+          "better": "lower",
+          "call": "down",
+          "diff": {
+            "groups": 16,
+            "hi": 6.09375,
+            "lo": 0.625,
+            "mean": 3.125,
+            "p_fail": 0.007099290070992901
+          },
+          "mean_a": 54.375,
+          "mean_b": 57.5,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "个/分钟",
+          "v": "V-CLICK"
+        },
+        {
+          "better": "higher",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0021336561975327318,
+            "lo": 0.0001968655376513999,
+            "mean": 0.0011370618927236016,
+            "p_fail": 0.9916008399160084
+          },
+          "mean_a": 0.0377470807971728,
+          "mean_b": 0.03888414268989641,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ",
+          "v": "V-ESTOI"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.0013459865134613645,
+            "lo": -0.011176860747871982,
+            "mean": -0.006068229681513035,
+            "p_fail": 0.9955004499550045
+          },
+          "mean_a": 0.21739725049297637,
+          "mean_b": 0.21132902081146335,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-TIMBRE"
+        },
+        {
+          "better": "higher",
+          "call": "down",
+          "diff": {
+            "groups": 16,
+            "hi": -0.006129216682165863,
+            "lo": -0.026608542259782552,
+            "mean": -0.016048211604356766,
+            "p_fail": 0.00029997000299970003
+          },
+          "mean_a": 0.16961906477808952,
+          "mean_b": 0.15357085317373276,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ MOS",
+          "v": "V-NRMOS-SCOREQ"
+        },
+        {
+          "better": "higher",
+          "call": "down",
+          "diff": {
+            "groups": 16,
+            "hi": -0.00021221063410248623,
+            "lo": -0.01939895345518982,
+            "mean": -0.00914718583226208,
+            "p_fail": 0.021597840215978402
+          },
+          "mean_a": 0.2912990332891544,
+          "mean_b": 0.28215184745689237,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ MOS",
+          "v": "V-NRMOS-DISTILL"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.22704076021723432,
+            "lo": -0.22650471614890735,
+            "mean": -0.025627857492410477,
+            "p_fail": 0.38196180381961803
+          },
+          "mean_a": -7.078673686967764,
+          "mean_b": -7.104301544460173,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-VACUUM"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -3.068979396749409,
+            "lo": -4.972717740365679,
+            "mean": -4.005605065409712,
+            "p_fail": 1.0
+          },
+          "mean_a": 47.69183603605244,
+          "mean_b": 43.68623097064275,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "%",
+          "v": "V-TSOS"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.30000000000000027,
+            "lo": -32.55,
+            "mean": -14.45,
+            "p_fail": 0.9719028097190281
+          },
+          "mean_a": 166.35000000000002,
+          "mean_b": 151.9,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "ms",
+          "v": "V-SWALLOW"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.009263796224584793,
+            "lo": -0.26949877055778787,
+            "mean": -0.1075732635046379,
+            "p_fail": 0.9582041795820418
+          },
+          "mean_a": 3.6496398653352053,
+          "mean_b": 3.542066601830567,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "×",
+          "v": "V-MUSIC"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.22556906481594566,
+            "lo": -0.2221963071284492,
+            "mean": -0.025627857492410477,
+            "p_fail": 0.6092390760923908
+          },
+          "mean_a": -7.078673686967764,
+          "mean_b": -7.104301544460173,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-NR"
+        }
+      ],
+      "only_a": [],
+      "only_b": [],
+      "pairs": 32,
+      "scope": "hotel-room",
+      "unverified_pairs": 0,
+      "vetoes": [
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "逐段判定不过",
+          "undecided": [],
+          "v": "V-NAN"
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "逐段判定不过",
+          "undecided": [],
+          "v": "V-LAT"
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "单段值越过新规则的线",
+          "undecided": [],
+          "v": "V-SPLVL"
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "比原声多错 ≥ fail_chars 字",
+          "undecided": [],
+          "v": "V-EAT-ASR"
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "个",
+          "v": "V-NAN"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 43.66666666666668,
+          "mean_b": 43.66666666666668,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "ms",
+          "v": "V-LAT"
+        },
+        {
+          "better": "higher",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": 0.023440211488279745,
+            "lo": 0.011698242296900361,
+            "mean": 0.01759021611211245,
+            "p_fail": 1.0
+          },
+          "mean_a": -0.4202061876399297,
+          "mean_b": -0.4026159715278172,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-SPLVL"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.5739795918367347,
+            "lo": -0.6696428571428571,
+            "mean": -0.03188775510204078,
+            "p_fail": 0.651034896510349
+          },
+          "mean_a": 1.0703540609636668,
+          "mean_b": 1.038466305861626,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "百分点",
+          "v": "V-EAT-ASR"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 14,
+            "hi": 0.2169847059261093,
+            "lo": -0.07501127573030268,
+            "mean": 0.06565222703180115,
+            "p_fail": 0.19318068193180682
+          },
+          "mean_a": 2.7352111084924995,
+          "mean_b": 2.800863335524301,
+          "one_sided": 0,
+          "pairs": 28,
+          "unit": "dB",
+          "v": "V-ONSET"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 1.0,
+          "mean_b": 1.0,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "比例",
+          "v": "V-SIM-GATE"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.28657863304749426,
+            "lo": -0.4746553577259701,
+            "mean": -0.3809386276845394,
+            "p_fail": 1.0
+          },
+          "mean_a": 4.283854629392481,
+          "mean_b": 3.902916001707941,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-WEAK"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 1.0923652632493779,
+            "lo": -0.31739009400777585,
+            "mean": 0.2976586659604435,
+            "p_fail": 0.21277872212778723
+          },
+          "mean_a": 16.26380614593847,
+          "mean_b": 16.561464811898922,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB²",
+          "v": "V-PUMPV"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 5.625,
+            "lo": -1.09375,
+            "mean": 2.1875,
+            "p_fail": 0.10988901109889011
+          },
+          "mean_a": 50.3125,
+          "mean_b": 52.5,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "个/分钟",
+          "v": "V-CLICK"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0020673855314239068,
+            "lo": -0.0005590213894628024,
+            "mean": 0.0006596808190450741,
+            "p_fail": 0.8362163783621638
+          },
+          "mean_a": 0.016419371482248826,
+          "mean_b": 0.017079052301293904,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ",
+          "v": "V-ESTOI"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.0013330598325077708,
+            "lo": -0.017248071475791563,
+            "mean": -0.009330700086370986,
+            "p_fail": 0.9889011098890111
+          },
+          "mean_a": 0.28095742754174935,
+          "mean_b": 0.2716267274553783,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-TIMBRE"
+        },
+        {
+          "better": "higher",
+          "call": "down",
+          "diff": {
+            "groups": 16,
+            "hi": -0.010651910491287709,
+            "lo": -0.042659408040344717,
+            "mean": -0.02728833258152008,
+            "p_fail": 0.0015998400159984002
+          },
+          "mean_a": 0.07710333541035652,
+          "mean_b": 0.04981500282883644,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ MOS",
+          "v": "V-NRMOS-SCOREQ"
+        },
+        {
+          "better": "higher",
+          "call": "down",
+          "diff": {
+            "groups": 16,
+            "hi": -0.0026276645871500465,
+            "lo": -0.03734139129519472,
+            "mean": -0.020412632574637782,
+            "p_fail": 0.012798720127987202
+          },
+          "mean_a": 0.43552812313040096,
+          "mean_b": 0.41511549055576313,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ MOS",
+          "v": "V-NRMOS-DISTILL"
+        },
+        {
+          "better": "higher",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": 0.9240220535529211,
+            "lo": 0.2507509340175664,
+            "mean": 0.5854846463454686,
+            "p_fail": 0.9999000099990001
+          },
+          "mean_a": -9.972652365255012,
+          "mean_b": -9.387167718909541,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-VACUUM"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -4.014648913166893,
+            "lo": -5.764753395960817,
+            "mean": -4.877445717062816,
+            "p_fail": 1.0
+          },
+          "mean_a": 58.95666059278024,
+          "mean_b": 54.07921487571742,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "%",
+          "v": "V-TSOS"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 14,
+            "hi": -15.942857142857147,
+            "lo": -67.3714285714286,
+            "mean": -40.742857142857154,
+            "p_fail": 0.9998000199980002
+          },
+          "mean_a": 169.6,
+          "mean_b": 128.85714285714283,
+          "one_sided": 0,
+          "pairs": 28,
+          "unit": "ms",
+          "v": "V-SWALLOW"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0925355158047358,
+            "lo": -0.2504963710330582,
+            "mean": -0.056323799332636204,
+            "p_fail": 0.7333266673332667
+          },
+          "mean_a": 2.1761341106730243,
+          "mean_b": 2.119810311340388,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "×",
+          "v": "V-MUSIC"
+        },
+        {
+          "better": "lower",
+          "call": "down",
+          "diff": {
+            "groups": 16,
+            "hi": 0.9160569241208807,
+            "lo": 0.26028860530356807,
+            "mean": 0.5854846463454686,
+            "p_fail": 0.00029997000299970003
+          },
+          "mean_a": -9.972652365255012,
+          "mean_b": -9.387167718909541,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-NR"
+        }
+      ],
+      "only_a": [],
+      "only_b": [],
+      "pairs": 32,
+      "scope": "library-classroom",
+      "unverified_pairs": 0,
+      "vetoes": [
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "逐段判定不过",
+          "undecided": [],
+          "v": "V-NAN"
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "逐段判定不过",
+          "undecided": [],
+          "v": "V-LAT"
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "单段值越过新规则的线",
+          "undecided": [],
+          "v": "V-SPLVL"
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "比原声多错 ≥ fail_chars 字",
+          "undecided": [],
+          "v": "V-EAT-ASR"
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "个",
+          "v": "V-NAN"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 43.66666666666668,
+          "mean_b": 43.66666666666668,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "ms",
+          "v": "V-LAT"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.007898195336056436,
+            "lo": -0.061341937408130896,
+            "mean": -0.01994287225422875,
+            "p_fail": 0.12668733126687332
+          },
+          "mean_a": -1.5165803418228592,
+          "mean_b": -1.536523214077088,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-SPLVL"
+        },
+        {
+          "better": "lower",
+          "call": "down",
+          "diff": {
+            "groups": 16,
+            "hi": 1.8019261923872123,
+            "lo": 0.27041866179797247,
+            "mean": 1.0287269507659318,
+            "p_fail": 0.004299570042995701
+          },
+          "mean_a": 5.023874638614607,
+          "mean_b": 6.052601589380537,
+          "one_sided": 1,
+          "pairs": 29,
+          "unit": "百分点",
+          "v": "V-EAT-ASR"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 4,
+            "hi": 0.48151179501067987,
+            "lo": -2.0203875759887073,
+            "mean": -0.5318380878418371,
+            "p_fail": 0.7264273572642735
+          },
+          "mean_a": 3.895791409537399,
+          "mean_b": 3.363953321695562,
+          "one_sided": 0,
+          "pairs": 8,
+          "unit": "dB",
+          "v": "V-ONSET"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 1.0,
+          "mean_b": 1.0,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "比例",
+          "v": "V-SIM-GATE"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.24766328167818988,
+            "lo": -0.42558286136986423,
+            "mean": -0.33903628303222716,
+            "p_fail": 1.0
+          },
+          "mean_a": 5.341415653382101,
+          "mean_b": 5.002379370349874,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-WEAK"
+        },
+        {
+          "better": "lower",
+          "call": "down",
+          "diff": {
+            "groups": 16,
+            "hi": 2.693404386973915,
+            "lo": 0.6415120119979161,
+            "mean": 1.5934157861120672,
+            "p_fail": 0.00009999000099990002
+          },
+          "mean_a": 15.86401111608174,
+          "mean_b": 17.457426902193806,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB²",
+          "v": "V-PUMPV"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 8.28125,
+            "lo": -1.25,
+            "mean": 3.125,
+            "p_fail": 0.1024897510248975
+          },
+          "mean_a": 68.90625,
+          "mean_b": 72.03125,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "个/分钟",
+          "v": "V-CLICK"
+        },
+        {
+          "better": "higher",
+          "call": "down",
+          "diff": {
+            "groups": 16,
+            "hi": -0.0012175104386055499,
+            "lo": -0.004975625937508094,
+            "mean": -0.00299950570426228,
+            "p_fail": 0.00019998000199980003
+          },
+          "mean_a": -0.03843946274191444,
+          "mean_b": -0.04143896844617672,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ",
+          "v": "V-ESTOI"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.006520155045845318,
+            "lo": -0.028003802061371076,
+            "mean": -0.010782158285620375,
+            "p_fail": 0.8922107789221078
+          },
+          "mean_a": 0.8204244107723122,
+          "mean_b": 0.809642252486692,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-TIMBRE"
+        },
+        {
+          "better": "higher",
+          "call": "down",
+          "diff": {
+            "groups": 16,
+            "hi": -0.004906578361988068,
+            "lo": -0.01748312637209892,
+            "mean": -0.010877367109060287,
+            "p_fail": 0.00019998000199980003
+          },
+          "mean_a": 0.10939348116517067,
+          "mean_b": 0.09851611405611038,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ MOS",
+          "v": "V-NRMOS-SCOREQ"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.007439940391729265,
+            "lo": -0.014055956589678875,
+            "mean": -0.00406381860375403,
+            "p_fail": 0.22577742225777422
+          },
+          "mean_a": 0.2747891917824745,
+          "mean_b": 0.2707253731787204,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ MOS",
+          "v": "V-NRMOS-DISTILL"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.20011040237712135,
+            "lo": -0.524463440696354,
+            "mean": -0.1586515320821582,
+            "p_fail": 0.19658034196580343
+          },
+          "mean_a": -10.88388343257665,
+          "mean_b": -11.042534964658808,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-VACUUM"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -2.546731200061892,
+            "lo": -4.616823972587943,
+            "mean": -3.5612060950256845,
+            "p_fail": 1.0
+          },
+          "mean_a": 82.67165290773002,
+          "mean_b": 79.11044681270432,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "%",
+          "v": "V-TSOS"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 4,
+            "hi": 0.0,
+            "lo": -8.399999999999999,
+            "mean": -4.199999999999999,
+            "p_fail": 1.0
+          },
+          "mean_a": 151.20000000000005,
+          "mean_b": 147.00000000000003,
+          "one_sided": 0,
+          "pairs": 8,
+          "unit": "ms",
+          "v": "V-SWALLOW"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.19376239087804864,
+            "lo": -0.5155380681834612,
+            "mean": -0.1586515320821582,
+            "p_fail": 0.808019198080192
+          },
+          "mean_a": -10.88388343257665,
+          "mean_b": -11.042534964658808,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-NR"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.8752781693264949,
+            "lo": -0.16539394834652738,
+            "mean": 0.2949187166236418,
+            "p_fail": 0.12308769123087691
+          },
+          "mean_a": 2.6637196064810085,
+          "mean_b": 2.9586383231046494,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-BGSTAB"
+        }
+      ],
+      "only_a": [],
+      "only_b": [],
+      "pairs": 32,
+      "scope": "meeting-room",
+      "unverified_pairs": 0,
+      "vetoes": [
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "逐段判定不过",
+          "undecided": [],
+          "v": "V-NAN"
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "逐段判定不过",
+          "undecided": [],
+          "v": "V-LAT"
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "单段值越过新规则的线",
+          "undecided": [],
+          "v": "V-SPLVL"
+        },
+        {
+          "a": 3,
+          "b": 4,
+          "gone_in_b": [],
+          "new_in_b": [
+            "meeting-room-c07-mba"
+          ],
+          "rule": "比原声多错 ≥ fail_chars 字",
+          "undecided": [
+            "meeting-room-c01-mba",
+            "meeting-room-c04-ext",
+            "meeting-room-s01-ext"
+          ],
+          "v": "V-EAT-ASR"
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "个",
+          "v": "V-NAN"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 43.66666666666668,
+          "mean_b": 43.66666666666668,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "ms",
+          "v": "V-LAT"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.036282314312427795,
+            "lo": -0.04305548024108842,
+            "mean": -0.001981107284470429,
+            "p_fail": 0.47665233476652336
+          },
+          "mean_a": -0.8304053106201759,
+          "mean_b": -0.8323864179046464,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-SPLVL"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 1.1935821963570183,
+            "lo": -0.33764479767284816,
+            "mean": 0.39638633490900926,
+            "p_fail": 0.1563843615638436
+          },
+          "mean_a": 3.877373008789559,
+          "mean_b": 4.2737593436985675,
+          "one_sided": 1,
+          "pairs": 30,
+          "unit": "百分点",
+          "v": "V-EAT-ASR"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 13,
+            "hi": 0.35303092053795215,
+            "lo": -0.07549318347340273,
+            "mean": 0.1189757589955121,
+            "p_fail": 0.1376862313768623
+          },
+          "mean_a": 3.653597494246615,
+          "mean_b": 3.7725732532421263,
+          "one_sided": 0,
+          "pairs": 25,
+          "unit": "dB",
+          "v": "V-ONSET"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 1.0,
+          "mean_b": 1.0,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "比例",
+          "v": "V-SIM-GATE"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.2105361572669979,
+            "lo": -0.31310222861787596,
+            "mean": -0.25894982326453286,
+            "p_fail": 1.0
+          },
+          "mean_a": 2.9098442753058786,
+          "mean_b": 2.650894452041346,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-WEAK"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.2799092459970668,
+            "lo": -0.11933734579561041,
+            "mean": 0.06349008812056575,
+            "p_fail": 0.27977202279772023
+          },
+          "mean_a": 2.8771887422904063,
+          "mean_b": 2.9406788304109726,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB²",
+          "v": "V-PUMPV"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 5.9375,
+            "lo": -1.71875,
+            "mean": 2.1875,
+            "p_fail": 0.14658534146585342
+          },
+          "mean_a": 105.9375,
+          "mean_b": 108.125,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "个/分钟",
+          "v": "V-CLICK"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0015919326815893558,
+            "lo": -0.0009169964246923724,
+            "mean": 0.000379700199607938,
+            "p_fail": 0.7298270172982702
+          },
+          "mean_a": 0.048196330090941736,
+          "mean_b": 0.048576030290549695,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ",
+          "v": "V-ESTOI"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.005657612067704238,
+            "lo": -0.01166336676115314,
+            "mean": -0.003917542554689708,
+            "p_fail": 0.8149185081491851
+          },
+          "mean_a": 0.24370139051169434,
+          "mean_b": 0.2397838479570046,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-TIMBRE"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.00011397767812012983,
+            "lo": -0.020422777254134404,
+            "mean": -0.009745344519615173,
+            "p_fail": 0.0263973602639736
+          },
+          "mean_a": 0.13730550929903984,
+          "mean_b": 0.12756016477942467,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ MOS",
+          "v": "V-NRMOS-SCOREQ"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.007315417906890366,
+            "lo": -0.009745687929292493,
+            "mean": -0.001222461462020874,
+            "p_fail": 0.38816118388161186
+          },
+          "mean_a": 0.36983761067191756,
+          "mean_b": 0.36861514920989674,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ MOS",
+          "v": "V-NRMOS-DISTILL"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.14871842030630505,
+            "lo": -0.74561349721182,
+            "mean": -0.29306015077907,
+            "p_fail": 0.09719028097190281
+          },
+          "mean_a": -10.872502612333157,
+          "mean_b": -11.165562763112224,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-VACUUM"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -3.150340459814419,
+            "lo": -5.718646734944384,
+            "mean": -4.493060817938143,
+            "p_fail": 1.0
+          },
+          "mean_a": 61.60145166944725,
+          "mean_b": 57.108390851509114,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "%",
+          "v": "V-TSOS"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 13,
+            "hi": 88.93333333333334,
+            "lo": -38.669230769230744,
+            "mean": 10.112000000000002,
+            "p_fail": 0.39846015398460155
+          },
+          "mean_a": 181.12,
+          "mean_b": 191.232,
+          "one_sided": 0,
+          "pairs": 25,
+          "unit": "ms",
+          "v": "V-SWALLOW"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.1618395406759178,
+            "lo": -0.7531169781455561,
+            "mean": -0.29306015077907,
+            "p_fail": 0.8959104089591041
+          },
+          "mean_a": -10.872502612333157,
+          "mean_b": -11.165562763112224,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-NR"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 10,
+            "hi": 0.004394326397307031,
+            "lo": -0.17901640811731928,
+            "mean": -0.0879294314603557,
+            "p_fail": 0.9682031796820318
+          },
+          "mean_a": -3.73086532426877,
+          "mean_b": -3.8187947557291264,
+          "one_sided": 0,
+          "pairs": 19,
+          "unit": "dB",
+          "v": "V-INTF"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 8,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "one_sided": 0,
+          "pairs": 16,
+          "unit": "比例",
+          "v": "V-SIM-FA"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.06784512052651467,
+            "lo": -1.0393039194680573,
+            "mean": -0.48013288909814333,
+            "p_fail": 0.9576042395760423
+          },
+          "mean_a": 11.79882432255471,
+          "mean_b": 11.31869143345656,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-BGSTAB"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 6,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 100.0,
+          "mean_b": 100.0,
+          "one_sided": 0,
+          "pairs": 12,
+          "unit": "%",
+          "v": "V-LEAK"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 15,
+            "hi": 0.06010338694323252,
+            "lo": -0.002498758759100276,
+            "mean": 0.02906295775388253,
+            "p_fail": 0.9631036896310369
+          },
+          "mean_a": 1.8683738471459999,
+          "mean_b": 1.897436804899882,
+          "one_sided": 0,
+          "pairs": 30,
+          "unit": "dB",
+          "v": "V-PSE-OVL"
+        }
+      ],
+      "only_a": [],
+      "only_b": [],
+      "pairs": 32,
+      "scope": "open-office",
+      "unverified_pairs": 0,
+      "vetoes": [
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "逐段判定不过",
+          "undecided": [],
+          "v": "V-NAN"
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "逐段判定不过",
+          "undecided": [],
+          "v": "V-LAT"
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "单段值越过新规则的线",
+          "undecided": [],
+          "v": "V-SPLVL"
+        },
+        {
+          "a": 3,
+          "b": 3,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "比原声多错 ≥ fail_chars 字",
+          "undecided": [
+            "open-office-c08-ext",
+            "open-office-s02-mba"
+          ],
+          "v": "V-EAT-ASR"
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "个",
+          "v": "V-NAN"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 43.66666666666668,
+          "mean_b": 43.66666666666668,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "ms",
+          "v": "V-LAT"
+        },
+        {
+          "better": "higher",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": 0.03589422556273196,
+            "lo": 0.025624143779072968,
+            "mean": 0.03064407274263481,
+            "p_fail": 1.0
+          },
+          "mean_a": -0.434099617354647,
+          "mean_b": -0.4034555446120122,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-SPLVL"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.8060515873015872,
+            "lo": -0.33482142857142855,
+            "mean": 0.1942791005291005,
+            "p_fail": 0.2803719628037196
+          },
+          "mean_a": 0.35292181776556775,
+          "mean_b": 0.5472009182946682,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "百分点",
+          "v": "V-EAT-ASR"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.010779600083428929,
+            "lo": -0.18633451125400366,
+            "mean": -0.08557402596192198,
+            "p_fail": 0.9913008699130087
+          },
+          "mean_a": 0.7606582677040262,
+          "mean_b": 0.6750842417421044,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-ONSET"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 1.0,
+          "mean_b": 1.0,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "比例",
+          "v": "V-SIM-GATE"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.21442140665439258,
+            "lo": -0.32136491211534873,
+            "mean": -0.2729999997399904,
+            "p_fail": 1.0
+          },
+          "mean_a": 3.453650420943794,
+          "mean_b": 3.1806504212038034,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-WEAK"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 1.26945629838896,
+            "lo": -0.0872657523311092,
+            "mean": 0.43170343818521334,
+            "p_fail": 0.0973902609739026
+          },
+          "mean_a": 5.90843959855168,
+          "mean_b": 6.340143036736894,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB²",
+          "v": "V-PUMPV"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 2.65625,
+            "lo": -0.46875,
+            "mean": 1.09375,
+            "p_fail": 0.10478952104789521
+          },
+          "mean_a": 13.75,
+          "mean_b": 14.84375,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "个/分钟",
+          "v": "V-CLICK"
+        },
+        {
+          "better": "higher",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0022161057082024692,
+            "lo": 0.00047228399068592673,
+            "mean": 0.0012932920722244431,
+            "p_fail": 0.9999000099990001
+          },
+          "mean_a": 0.010716375685783815,
+          "mean_b": 0.012009667758008259,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ",
+          "v": "V-ESTOI"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.02042927290839672,
+            "lo": -0.002651682592967956,
+            "mean": 0.007432566696846348,
+            "p_fail": 0.09199080091990801
+          },
+          "mean_a": 0.18845256766723575,
+          "mean_b": 0.19588513436408214,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-TIMBRE"
+        },
+        {
+          "better": "higher",
+          "call": "down",
+          "diff": {
+            "groups": 16,
+            "hi": -0.021794945467263464,
+            "lo": -0.04267378104850649,
+            "mean": -0.03204207867383957,
+            "p_fail": 0.00009999000099990002
+          },
+          "mean_a": 0.18470146134495735,
+          "mean_b": 0.15265938267111778,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ MOS",
+          "v": "V-NRMOS-SCOREQ"
+        },
+        {
+          "better": "higher",
+          "call": "down",
+          "diff": {
+            "groups": 16,
+            "hi": -0.014393943858643414,
+            "lo": -0.02843671251709264,
+            "mean": -0.021493182207147313,
+            "p_fail": 0.00009999000099990002
+          },
+          "mean_a": 0.17994218754271668,
+          "mean_b": 0.15844900533556938,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ MOS",
+          "v": "V-NRMOS-DISTILL"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.19548738625215223,
+            "lo": -0.1130387208065592,
+            "mean": 0.04210055806792501,
+            "p_fail": 0.7067293270672933
+          },
+          "mean_a": -10.839914485755402,
+          "mean_b": -10.797813927687475,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-VACUUM"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -5.012370550136817,
+            "lo": -7.023078501649833,
+            "mean": -5.975758463295458,
+            "p_fail": 1.0
+          },
+          "mean_a": 56.1874948971211,
+          "mean_b": 50.21173643382564,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "%",
+          "v": "V-TSOS"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -13.100000000000001,
+            "lo": -71.25124999999998,
+            "mean": -38.5,
+            "p_fail": 1.0
+          },
+          "mean_a": 204.9,
+          "mean_b": 166.4,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "ms",
+          "v": "V-SWALLOW"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.6316310062876388,
+            "lo": -2.411891653930167,
+            "mean": -1.4563127141876455,
+            "p_fail": 1.0
+          },
+          "mean_a": 11.875521190936812,
+          "mean_b": 10.419208476749168,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "×",
+          "v": "V-MUSIC"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.19824364033761369,
+            "lo": -0.11587012040902442,
+            "mean": 0.04210055806792501,
+            "p_fail": 0.30686931306869314
+          },
+          "mean_a": -10.839914485755402,
+          "mean_b": -10.797813927687475,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-NR"
+        }
+      ],
+      "only_a": [],
+      "only_b": [],
+      "pairs": 32,
+      "scope": "phone-booth",
+      "unverified_pairs": 0,
+      "vetoes": [
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "逐段判定不过",
+          "undecided": [],
+          "v": "V-NAN"
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "逐段判定不过",
+          "undecided": [],
+          "v": "V-LAT"
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "单段值越过新规则的线",
+          "undecided": [],
+          "v": "V-SPLVL"
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "比原声多错 ≥ fail_chars 字",
+          "undecided": [],
+          "v": "V-EAT-ASR"
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "个",
+          "v": "V-NAN"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 43.66666666666668,
+          "mean_b": 43.66666666666668,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "ms",
+          "v": "V-LAT"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.021067376256994313,
+            "lo": -0.12379140434722302,
+            "mean": -0.04549702926178391,
+            "p_fail": 0.09729027097290271
+          },
+          "mean_a": -1.9368169836653233,
+          "mean_b": -1.9823140129271075,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-SPLVL"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 15,
+            "hi": 2.5647073981810653,
+            "lo": -1.121622474420985,
+            "mean": 0.8718414681172914,
+            "p_fail": 0.1782821717828217
+          },
+          "mean_a": 14.281041849797884,
+          "mean_b": 15.152883317915176,
+          "one_sided": 5,
+          "pairs": 25,
+          "unit": "百分点",
+          "v": "V-EAT-ASR"
+        },
+        {
+          "better": "lower",
+          "call": "down",
+          "diff": {
+            "groups": 16,
+            "hi": 0.9488760946330704,
+            "lo": 0.044007352601397536,
+            "mean": 0.4821157027318962,
+            "p_fail": 0.0156984301569843
+          },
+          "mean_a": 9.763057976963228,
+          "mean_b": 10.245173679695124,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-ONSET"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 1.0,
+          "mean_b": 1.0,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "比例",
+          "v": "V-SIM-GATE"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.20224858985299052,
+            "lo": -0.36106392030212076,
+            "mean": -0.2800529191756022,
+            "p_fail": 1.0
+          },
+          "mean_a": 3.0354719704920665,
+          "mean_b": 2.7554190513164647,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-WEAK"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.2874024352749533,
+            "lo": -0.08318613487648358,
+            "mean": 0.08615838536430306,
+            "p_fail": 0.18238176182381763
+          },
+          "mean_a": 4.430233679207415,
+          "mean_b": 4.516392064571718,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB²",
+          "v": "V-PUMPV"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 5.0,
+            "lo": -1.875,
+            "mean": 1.5625,
+            "p_fail": 0.1999800019998
+          },
+          "mean_a": 121.25,
+          "mean_b": 122.8125,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "个/分钟",
+          "v": "V-CLICK"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0000691774747374536,
+            "lo": -0.004073858980693281,
+            "mean": -0.001976470968793223,
+            "p_fail": 0.029697030296970302
+          },
+          "mean_a": 0.0709089947324683,
+          "mean_b": 0.0689325237636751,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ",
+          "v": "V-ESTOI"
+        },
+        {
+          "better": "lower",
+          "call": "down",
+          "diff": {
+            "groups": 16,
+            "hi": 0.05184080200185846,
+            "lo": 0.006470959623329445,
+            "mean": 0.027080288248508243,
+            "p_fail": 0.0021997800219978004
+          },
+          "mean_a": 0.3795316558217739,
+          "mean_b": 0.406611944070282,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-TIMBRE"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.010471135191619395,
+            "lo": -0.008243088424205777,
+            "mean": 0.0013077817857265472,
+            "p_fail": 0.6081391860813918
+          },
+          "mean_a": 0.17142742313444614,
+          "mean_b": 0.1727352049201727,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ MOS",
+          "v": "V-NRMOS-SCOREQ"
+        },
+        {
+          "better": "higher",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": 0.016866625286638747,
+            "lo": 0.004673931064705087,
+            "mean": 0.01075326775511104,
+            "p_fail": 0.9999000099990001
+          },
+          "mean_a": 0.30601630980769795,
+          "mean_b": 0.31676957756280893,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ MOS",
+          "v": "V-NRMOS-DISTILL"
+        },
+        {
+          "better": "higher",
+          "call": "down",
+          "diff": {
+            "groups": 16,
+            "hi": -0.14622512511249194,
+            "lo": -0.9331442070991275,
+            "mean": -0.5417059403869356,
+            "p_fail": 0.0037996200379962005
+          },
+          "mean_a": -14.783904430779177,
+          "mean_b": -15.325610371166114,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-VACUUM"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.8435776055336984,
+            "lo": -2.5203175620297396,
+            "mean": -1.6148552539192944,
+            "p_fail": 1.0
+          },
+          "mean_a": 90.84362574096838,
+          "mean_b": 89.22877048704906,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "%",
+          "v": "V-TSOS"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 154.25249999999994,
+            "lo": -22.099999999999994,
+            "mean": 56.95,
+            "p_fail": 0.10288971102889712
+          },
+          "mean_a": 959.4500000000002,
+          "mean_b": 1016.4,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "ms",
+          "v": "V-SWALLOW"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.1577249046022917,
+            "lo": -0.9240798390157992,
+            "mean": -0.5417059403869356,
+            "p_fail": 0.997000299970003
+          },
+          "mean_a": -14.783904430779177,
+          "mean_b": -15.325610371166114,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-NR"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 13,
+            "hi": -0.045901437216598055,
+            "lo": -0.8906029413861895,
+            "mean": -0.3722471312078095,
+            "p_fail": 0.995000499950005
+          },
+          "mean_a": -7.7699406403626705,
+          "mean_b": -8.142187771570478,
+          "one_sided": 0,
+          "pairs": 26,
+          "unit": "dB",
+          "v": "V-INTF"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.05317043862721244,
+            "lo": -1.8194950389242706,
+            "mean": -0.8243412869198868,
+            "p_fail": 0.9835016498350165
+          },
+          "mean_a": 9.088746137276745,
+          "mean_b": 8.26440485035686,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-BGSTAB"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -2.279514954141785,
+            "lo": -10.638010513856603,
+            "mean": -5.551030658539227,
+            "p_fail": 1.0
+          },
+          "mean_a": 26.684852955231193,
+          "mean_b": 21.133822296691957,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "×",
+          "v": "V-MUSIC"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 5,
+            "hi": 0.0,
+            "lo": -30.0,
+            "mean": -10.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 100.0,
+          "mean_b": 90.0,
+          "one_sided": 0,
+          "pairs": 10,
+          "unit": "%",
+          "v": "V-LEAK"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 15,
+            "hi": 0.02178357798378264,
+            "lo": -0.10058313161146679,
+            "mean": -0.03575700769761709,
+            "p_fail": 0.12378762123787622
+          },
+          "mean_a": 3.4965462000355507,
+          "mean_b": 3.460789192337933,
+          "one_sided": 0,
+          "pairs": 30,
+          "unit": "dB",
+          "v": "V-PSE-OVL"
+        }
+      ],
+      "only_a": [],
+      "only_b": [],
+      "pairs": 32,
+      "scope": "rail-air-cabin",
+      "unverified_pairs": 0,
+      "vetoes": [
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "逐段判定不过",
+          "undecided": [],
+          "v": "V-NAN"
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "逐段判定不过",
+          "undecided": [],
+          "v": "V-LAT"
+        },
+        {
+          "a": 5,
+          "b": 4,
+          "gone_in_b": [
+            "rail-air-cabin-s05-mba"
+          ],
+          "new_in_b": [],
+          "rule": "单段值越过新规则的线",
+          "undecided": [],
+          "v": "V-SPLVL"
+        },
+        {
+          "a": 12,
+          "b": 11,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "比原声多错 ≥ fail_chars 字",
+          "undecided": [
+            "rail-air-cabin-c01-mba",
+            "rail-air-cabin-c04-ext",
+            "rail-air-cabin-c07-ext",
+            "rail-air-cabin-c07-mba",
+            "rail-air-cabin-s02-mba",
+            "rail-air-cabin-s03-ext",
+            "rail-air-cabin-s05-ext"
+          ],
+          "v": "V-EAT-ASR"
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "个",
+          "v": "V-NAN"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 43.66666666666668,
+          "mean_b": 43.66666666666668,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "ms",
+          "v": "V-LAT"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.013288683135796887,
+            "lo": -0.030570823386722925,
+            "mean": -0.007025794686241621,
+            "p_fail": 0.27997200279972
+          },
+          "mean_a": -0.943505329718685,
+          "mean_b": -0.9505311244049267,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-SPLVL"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 1.298186072050903,
+            "lo": -0.5717108977978543,
+            "mean": 0.29736155551372945,
+            "p_fail": 0.27077292270772924
+          },
+          "mean_a": 4.41643107824458,
+          "mean_b": 4.713792633758309,
+          "one_sided": 2,
+          "pairs": 30,
+          "unit": "百分点",
+          "v": "V-EAT-ASR"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.29911741260887953,
+            "lo": -0.007538969448818244,
+            "mean": 0.14645376090578144,
+            "p_fail": 0.030896910308969103
+          },
+          "mean_a": 6.45237170669721,
+          "mean_b": 6.5988254676029925,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-ONSET"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 1.0,
+          "mean_b": 1.0,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "比例",
+          "v": "V-SIM-GATE"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.14068585157607993,
+            "lo": -0.2998763201329227,
+            "mean": -0.2184830066623531,
+            "p_fail": 1.0
+          },
+          "mean_a": 1.6401971258823604,
+          "mean_b": 1.4217141192200071,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-WEAK"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.15717343595062266,
+            "lo": -0.0570515325395897,
+            "mean": 0.037715305917173474,
+            "p_fail": 0.2683731626837316
+          },
+          "mean_a": 0.8190834160227324,
+          "mean_b": 0.856798721939906,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB²",
+          "v": "V-PUMPV"
+        },
+        {
+          "better": "lower",
+          "call": "down",
+          "diff": {
+            "groups": 16,
+            "hi": 12.96875,
+            "lo": 2.03125,
+            "mean": 7.34375,
+            "p_fail": 0.0022997700229977
+          },
+          "mean_a": 115.46875,
+          "mean_b": 122.8125,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "个/分钟",
+          "v": "V-CLICK"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0013803003593821973,
+            "lo": -0.0002631504886711136,
+            "mean": 0.0005403893384477252,
+            "p_fail": 0.9011098890110989
+          },
+          "mean_a": 0.11454728621114652,
+          "mean_b": 0.1150876755495942,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ",
+          "v": "V-ESTOI"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.0034176185000681313,
+            "lo": -0.017380553482681565,
+            "mean": -0.009704181569313953,
+            "p_fail": 0.9995000499950005
+          },
+          "mean_a": 0.19717870196928575,
+          "mean_b": 0.18747452039997178,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-TIMBRE"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0024487376213073713,
+            "lo": -0.014059336110949514,
+            "mean": -0.0057046860456466675,
+            "p_fail": 0.09159084091590841
+          },
+          "mean_a": 0.4378158934414387,
+          "mean_b": 0.432111207395792,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ MOS",
+          "v": "V-NRMOS-SCOREQ"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.023029223270714282,
+            "lo": -0.007041374857847886,
+            "mean": 0.007984353229403503,
+            "p_fail": 0.8479152084791521
+          },
+          "mean_a": 0.361819051206112,
+          "mean_b": 0.36980340443551535,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ MOS",
+          "v": "V-NRMOS-DISTILL"
+        },
+        {
+          "better": "higher",
+          "call": "down",
+          "diff": {
+            "groups": 16,
+            "hi": -0.19454394585572335,
+            "lo": -0.7355734972572724,
+            "mean": -0.45001445210535285,
+            "p_fail": 0.00029997000299970003
+          },
+          "mean_a": -13.619265067694911,
+          "mean_b": -14.069279519800265,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-VACUUM"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -2.0945981074546784,
+            "lo": -4.263472179544794,
+            "mean": -3.1622391563067507,
+            "p_fail": 1.0
+          },
+          "mean_a": 84.29527224759863,
+          "mean_b": 81.13303309129186,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "%",
+          "v": "V-TSOS"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 22.150000000000002,
+            "lo": -54.60374999999998,
+            "mean": -14.45,
+            "p_fail": 0.7643235676432357
+          },
+          "mean_a": 307.0,
+          "mean_b": 292.54999999999995,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "ms",
+          "v": "V-SWALLOW"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.19328245025312848,
+            "lo": -0.7319146927658575,
+            "mean": -0.45001445210535285,
+            "p_fail": 1.0
+          },
+          "mean_a": -13.619265067694911,
+          "mean_b": -14.069279519800265,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-NR"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 4,
+            "hi": -0.2704632196818828,
+            "lo": -3.800057037930606,
+            "mean": -1.7414206997988755,
+            "p_fail": 0.9961003899610039
+          },
+          "mean_a": -11.386385778205451,
+          "mean_b": -13.127806478004327,
+          "one_sided": 0,
+          "pairs": 8,
+          "unit": "dB",
+          "v": "V-INTF"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.7093431329465548,
+            "lo": -1.8254142333043497,
+            "mean": -1.2604861154623244,
+            "p_fail": 1.0
+          },
+          "mean_a": 14.856232353091809,
+          "mean_b": 13.595746237629484,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-BGSTAB"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.1319876099834623,
+            "lo": -0.5188554177958755,
+            "mean": -0.29855010897404993,
+            "p_fail": 1.0
+          },
+          "mean_a": 5.530532967623448,
+          "mean_b": 5.231982858649401,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "×",
+          "v": "V-MUSIC"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 2,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 50.0,
+          "mean_b": 50.0,
+          "one_sided": 0,
+          "pairs": 4,
+          "unit": "%",
+          "v": "V-LEAK"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 5,
+            "hi": 0.13864373388475534,
+            "lo": -0.07307924304933033,
+            "mean": 0.023435017167696425,
+            "p_fail": 0.6304369563043696
+          },
+          "mean_a": 6.041837235854821,
+          "mean_b": 6.065272253022516,
+          "one_sided": 0,
+          "pairs": 10,
+          "unit": "dB",
+          "v": "V-PSE-OVL"
+        }
+      ],
+      "only_a": [],
+      "only_b": [],
+      "pairs": 32,
+      "scope": "street-outdoor",
+      "unverified_pairs": 0,
+      "vetoes": [
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "逐段判定不过",
+          "undecided": [],
+          "v": "V-NAN"
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "逐段判定不过",
+          "undecided": [],
+          "v": "V-LAT"
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "单段值越过新规则的线",
+          "undecided": [],
+          "v": "V-SPLVL"
+        },
+        {
+          "a": 3,
+          "b": 3,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "比原声多错 ≥ fail_chars 字",
+          "undecided": [
+            "street-outdoor-c05-mba",
+            "street-outdoor-s03-mba"
+          ],
+          "v": "V-EAT-ASR"
+        }
+      ]
+    },
+    {
+      "items": [
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 0.0,
+          "mean_b": 0.0,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "个",
+          "v": "V-NAN"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 43.66666666666668,
+          "mean_b": 43.66666666666668,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "ms",
+          "v": "V-LAT"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.06285575940706897,
+            "lo": -0.01210241946870981,
+            "mean": 0.018615217199078715,
+            "p_fail": 0.8203179682031797
+          },
+          "mean_a": -1.5611467148544018,
+          "mean_b": -1.542531497655323,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-SPLVL"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 2.13526815668804,
+            "lo": -2.246547407431642,
+            "mean": 0.04193906772752538,
+            "p_fail": 0.47685231476852313
+          },
+          "mean_a": 9.63733803038913,
+          "mean_b": 9.679277098116657,
+          "one_sided": 1,
+          "pairs": 31,
+          "unit": "百分点",
+          "v": "V-EAT-ASR"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.2855164380935892,
+            "lo": -0.248550129476369,
+            "mean": 0.015143223977124767,
+            "p_fail": 0.45235476452354767
+          },
+          "mean_a": 6.055505217218617,
+          "mean_b": 6.0706484411957415,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-ONSET"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.0,
+            "lo": 0.0,
+            "mean": 0.0,
+            "p_fail": 1.0
+          },
+          "mean_a": 1.0,
+          "mean_b": 1.0,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "比例",
+          "v": "V-SIM-GATE"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.17817680666760546,
+            "lo": -0.35002712479330017,
+            "mean": -0.2579014898749942,
+            "p_fail": 1.0
+          },
+          "mean_a": 2.7976971134992854,
+          "mean_b": 2.539795623624291,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-WEAK"
+        },
+        {
+          "better": "lower",
+          "call": "down",
+          "diff": {
+            "groups": 16,
+            "hi": 0.8997443611368838,
+            "lo": 0.09470522544684404,
+            "mean": 0.4545979127812027,
+            "p_fail": 0.0017998200179982
+          },
+          "mean_a": 4.8778015487103525,
+          "mean_b": 5.3323994614915575,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB²",
+          "v": "V-PUMPV"
+        },
+        {
+          "better": "lower",
+          "call": "down",
+          "diff": {
+            "groups": 16,
+            "hi": 23.125,
+            "lo": 10.0,
+            "mean": 16.40625,
+            "p_fail": 0.00009999000099990002
+          },
+          "mean_a": 172.65625,
+          "mean_b": 189.0625,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "个/分钟",
+          "v": "V-CLICK"
+        },
+        {
+          "better": "higher",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": 0.003183875141185628,
+            "lo": 0.0000583611398841014,
+            "mean": 0.001588714196080688,
+            "p_fail": 0.9792020797920208
+          },
+          "mean_a": 0.0804585505910894,
+          "mean_b": 0.08204726478717012,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ",
+          "v": "V-ESTOI"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.0008791575131259096,
+            "lo": -0.018721544944276646,
+            "mean": -0.009868171738982752,
+            "p_fail": 0.9858014198580142
+          },
+          "mean_a": 0.2848095951156614,
+          "mean_b": 0.2749414233766787,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-TIMBRE"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.001964675355702637,
+            "lo": -0.01306843077763915,
+            "mean": -0.005703248083591461,
+            "p_fail": 0.07079292070792921
+          },
+          "mean_a": 0.278645321726799,
+          "mean_b": 0.27294207364320755,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ MOS",
+          "v": "V-NRMOS-SCOREQ"
+        },
+        {
+          "better": "higher",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": 0.03717612610198559,
+            "lo": 0.01237116066428525,
+            "mean": 0.024608883385856956,
+            "p_fail": 0.9999000099990001
+          },
+          "mean_a": 0.2998118164638678,
+          "mean_b": 0.3244206998497247,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "Δ MOS",
+          "v": "V-NRMOS-DISTILL"
+        },
+        {
+          "better": "higher",
+          "call": "down",
+          "diff": {
+            "groups": 16,
+            "hi": -0.16771833321933793,
+            "lo": -0.48293866553323295,
+            "mean": -0.32701746740652204,
+            "p_fail": 0.00009999000099990002
+          },
+          "mean_a": -10.347163016779946,
+          "mean_b": -10.674180484186468,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-VACUUM"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -1.612958467451921,
+            "lo": -3.5245524074594274,
+            "mean": -2.5293017098921333,
+            "p_fail": 1.0
+          },
+          "mean_a": 87.87890843422498,
+          "mean_b": 85.34960672433287,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "%",
+          "v": "V-TSOS"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -54.79875000000003,
+            "lo": -319.35125,
+            "mean": -165.85,
+            "p_fail": 1.0
+          },
+          "mean_a": 615.1,
+          "mean_b": 449.25000000000006,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "ms",
+          "v": "V-SWALLOW"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.16735230282363558,
+            "lo": -0.48538549647119855,
+            "mean": -0.32701746740652204,
+            "p_fail": 1.0
+          },
+          "mean_a": -10.347163016779946,
+          "mean_b": -10.674180484186468,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-NR"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 7,
+            "hi": 0.19925342652058628,
+            "lo": -0.4318658098912062,
+            "mean": -0.11468585180170773,
+            "p_fail": 0.7422257774222578
+          },
+          "mean_a": -7.705323896926494,
+          "mean_b": -7.820009748728202,
+          "one_sided": 0,
+          "pairs": 14,
+          "unit": "dB",
+          "v": "V-INTF"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 16,
+            "hi": 0.6498123580138597,
+            "lo": -0.6976901918446115,
+            "mean": -0.032523547271665385,
+            "p_fail": 0.5345465453454654
+          },
+          "mean_a": 15.328992657440782,
+          "mean_b": 15.296469110169115,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "dB",
+          "v": "V-BGSTAB"
+        },
+        {
+          "better": "lower",
+          "call": "up",
+          "diff": {
+            "groups": 16,
+            "hi": -0.0185201482384079,
+            "lo": -0.16807445774659016,
+            "mean": -0.08040740166748538,
+            "p_fail": 0.9988001199880012
+          },
+          "mean_a": 2.024520209574966,
+          "mean_b": 1.9441128079074805,
+          "one_sided": 0,
+          "pairs": 32,
+          "unit": "×",
+          "v": "V-MUSIC"
+        },
+        {
+          "better": "lower",
+          "call": "unsure",
+          "diff": {
+            "groups": 5,
+            "hi": 13.333333333333332,
+            "lo": 0.0,
+            "mean": 4.444444444444445,
+            "p_fail": 0.33126687331266874
+          },
+          "mean_a": 68.0909090909091,
+          "mean_b": 72.53535353535354,
+          "one_sided": 0,
+          "pairs": 10,
+          "unit": "%",
+          "v": "V-LEAK"
+        },
+        {
+          "better": "higher",
+          "call": "unsure",
+          "diff": {
+            "groups": 12,
+            "hi": 0.03445990319441726,
+            "lo": -0.15821580894549175,
+            "mean": -0.041098700890619545,
+            "p_fail": 0.2626737326267373
+          },
+          "mean_a": 2.7533365402734837,
+          "mean_b": 2.7122378393828632,
+          "one_sided": 0,
+          "pairs": 24,
+          "unit": "dB",
+          "v": "V-PSE-OVL"
+        }
+      ],
+      "only_a": [],
+      "only_b": [],
+      "pairs": 32,
+      "scope": "transit-hub",
+      "unverified_pairs": 0,
+      "vetoes": [
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "逐段判定不过",
+          "undecided": [],
+          "v": "V-NAN"
+        },
+        {
+          "a": 0,
+          "b": 0,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "逐段判定不过",
+          "undecided": [],
+          "v": "V-LAT"
+        },
+        {
+          "a": 2,
+          "b": 2,
+          "gone_in_b": [],
+          "new_in_b": [],
+          "rule": "单段值越过新规则的线",
+          "undecided": [],
+          "v": "V-SPLVL"
+        },
+        {
+          "a": 5,
+          "b": 5,
+          "gone_in_b": [
+            "transit-hub-s04-mba"
+          ],
+          "new_in_b": [
+            "transit-hub-s01-mba"
+          ],
+          "rule": "比原声多错 ≥ fail_chars 字",
+          "undecided": [
+            "transit-hub-c09-ext"
+          ],
+          "v": "V-EAT-ASR"
+        }
+      ]
+    }
+  ]
+}
