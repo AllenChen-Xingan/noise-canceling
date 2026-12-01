@@ -353,7 +353,7 @@ def write_tables(path, st, ev_all, groups, ts, samples, recs, figs):
     dev_key, dev_diff = max(dev_gaps, key=lambda kv: kv[1]) if dev_gaps else ("—", 0.0)
     A("\n训练侧没有设备链：混音直接落在 −28 dBFS 目标电平上，只有峰值缩放与削波两处非线性。"
       "评测侧是配对同源的那两组（设备链 vpio = 0 dB、只有 4 段有 drive），两只麦克风实测的人声电平与 SNR 的中位数"
-      f"最大只差 {dev_diff:.2f} dB（出现在{dev_key}）；两只麦克风的频响差异没有比较（未量化）。\n")
+      f"最大只差 {dev_diff:.2f} dB，差距最大的一项是 {dev_key}；两只麦克风的频响差异没有比较（未量化）。\n")
 
     A("## 表 7 · 场景覆盖（评测 15 个场景 vs 训练噪声池）\n")
     rows = []
