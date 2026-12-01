@@ -1,0 +1,79 @@
+# 把独立账本（机 6）合并回主账本（大总管 12-01 批）。只在没有成绩单在跑时运行。
+# 用法：python3 merge-alt.py <主账本> <独立账本> <独立账本起点 json>  [--do]
+# 不带 --do 只核对、打印将要做的改动；带 --do 才写。写前存备份，写后逐项复核，差一笔就退出码非 0。
+import fcntl, hashlib, json, os, shutil, sys, time
+
+main, alt, start_f = sys.argv[1:4]
+do = "--do" in sys.argv[4:]
+md, ad = main + ".calls.jsonl", alt + ".calls.jsonl"
+
+
+def sha(p):
+    return hashlib.sha256(open(p, "rb").read()).hexdigest()
+
+
+def rows(p):
+    return sum(1 for _ in open(p)) if os.path.exists(p) else 0
+
+
+def fail(msg):
+    print("停：" + msg, flush=True)
+    sys.exit(2)
+
+
+start = json.load(open(start_f))
+a = json.load(open(alt))
+m0 = json.load(open(main))
+for name, d in (("主账本", m0), ("独立账本", a)):
+    if d.get("reserved_usd", 0) != 0:
+        fail(f"{name}还有在途预留 {d['reserved_usd']}，有成绩单在跑？")
+    if d.get("review"):
+        fail(f"{name}有待核项：{d['review']}")
+dc, du = a["calls"] - start["calls"], round(a["spent_usd"] - start["spent_usd"], 9)
+ar = rows(ad)
+if dc != ar:
+    fail(f"独立账本新增次数 {dc} ≠ 逐笔明细行数 {ar}")
+ok200 = sum(1 for l in open(ad) if json.loads(l).get("status") == 200) if ar else 0
+mr0 = rows(md)
+print(f"主账本 {m0['calls']} 次 {m0['spent_usd']:.6f} 美元，明细 {mr0} 行，sha256 {sha(main)}")
+print(f"独立账本新增 {dc} 次 {du:.6f} 美元，明细 {ar} 行（200 状态 {ok200}），sha256 {sha(alt)}")
+print(f"合并后应为 {m0['calls'] + dc} 次 {m0['spent_usd'] + du:.6f} 美元，明细 {mr0 + ar} 行")
+if not do:
+    sys.exit(0)
+
+ts = time.strftime("%Y%m%dT%H%M%SZ", time.gmtime())
+bj, bd = f"{main}.before-merge-{ts}.json", f"{md}.before-merge-{ts}"
+with open(main + ".lock", "a") as lk:
+    fcntl.flock(lk, fcntl.LOCK_EX)
+    m = json.load(open(main))
+    if m != m0:
+        fail("核对后主账本又变了，有进程在写")
+    shutil.copy2(main, bj)
+    shutil.copy2(md, bd)
+    m["calls"] += dc
+    m["spent_usd"] += du
+    m.setdefault("adjustments", []).append({
+        "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "kind": "merge-alt-ledger",
+        "from": os.path.basename(os.path.dirname(alt)), "calls": dc, "spent_usd": du,
+        "alt_sha256": sha(alt), "backup": os.path.basename(bj), "backup_sha256": sha(bj),
+        "note": "第二段两台并行，机 6 用独立账本，事后合并（大总管 2026-12-01 批）"})
+    with open(main + ".tmp", "w") as f:
+        json.dump(m, f, indent=2, ensure_ascii=False)
+    os.replace(main + ".tmp", main)
+    with open(md, "a") as out, open(ad) as src:
+        shutil.copyfileobj(src, out)
+    fcntl.flock(lk, fcntl.LOCK_UN)
+
+m1 = json.load(open(main))
+mr1 = rows(md)
+bad = []
+if m1["calls"] != m0["calls"] + dc:
+    bad.append(f"次数 {m1['calls']} ≠ {m0['calls'] + dc}")
+if abs(m1["spent_usd"] - (m0["spent_usd"] + du)) > 1e-9:
+    bad.append(f"金额 {m1['spent_usd']} ≠ {m0['spent_usd'] + du}")
+if mr1 != mr0 + ar:
+    bad.append(f"明细 {mr1} 行 ≠ {mr0 + ar}")
+if bad:
+    fail("合并后复核不过：" + "；".join(bad) + f"。备份在 {bj} 和 {bd}")
+print(f"合并完成：主账本 {m1['calls']} 次 {m1['spent_usd']:.6f} 美元，明细 {mr1} 行，sha256 {sha(main)}")
+print(f"备份：{bj}（sha256 {sha(bj)}）、{bd}")

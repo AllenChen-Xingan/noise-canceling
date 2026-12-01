@@ -51,3 +51,42 @@ ts_utc	action	resource_id	gpu	data_center	usd_per_hr	started_utc	ended_utc	hours
 2026-11-26T04:26:47Z	pod_delete	byvkixm3sfzju6	cpu3c x4	US-MO-1	0.1200	2026-11-26T03:39:30Z	2026-11-26T04:26:47Z	0.7881	0.0946		第三批续跑：R112 登记 build 10aa3a9fb8cef48f，C236 诊断与 3 段取回；日志已取回
 2026-11-26T07:37:32Z	pod_create	3h08g5wq4xr6fp	cpu3c x4	US-MO-1	0.1200	2026-11-26T07:37:32Z					max_hours=1.0
 2026-11-26T07:44:36Z	pod_delete	3h08g5wq4xr6fp	cpu3c x4	US-MO-1	0.1200	2026-11-26T07:37:32Z	2026-11-26T07:44:36Z	0.1178	0.0141		D112：first-batch 小文件取回后删，盘 168→153 GB
+2026-11-26T07:47:55Z	pod_create	sm5qjwcfp8slir	cpu3c x4	US-MO-1	0.1200	2026-11-26T07:47:55Z					max_hours=1.5
+2026-11-26T08:49:39Z	pod_delete	sm5qjwcfp8slir	cpu3c x4	US-MO-1	0.1200	2026-11-26T07:47:55Z	2026-11-26T08:49:39Z	1.0289	0.1235		第四批 A 段：C236 与办公室单音全量、办公室 3 位置 402 条筛查；日志已取回
+2026-11-26T14:42:57Z	pod_create	p8wburmyl2jz6o	cpu3c x4	US-MO-1	0.1200	2026-11-26T14:42:57Z					max_hours=2.0
+2026-11-26T16:11:08Z	pod_delete	p8wburmyl2jz6o	cpu3c x4	US-MO-1	0.1200	2026-11-26T14:42:57Z	2026-11-26T16:11:08Z	1.4697	0.1764		batch4b 重跑完成 + 按 D116 删 batch3
+2026-11-26T17:57:53Z	pod_create	60b5a4pkpzjzlq	cpu3c x4	US-MO-1	0.1200	2026-11-26T17:57:53Z					max_hours=0.75
+2026-11-26T18:22:12Z	pod_delete	60b5a4pkpzjzlq	cpu3c x4	US-MO-1	0.1200	2026-11-26T17:57:53Z	2026-11-26T18:22:12Z	0.4053	0.0486		plan-h100-b4 甲段完成
+2026-11-26T18:22:25Z	pod_create	o1hkngnpduv1jb	NVIDIA H100 80GB HBM3	US-MO-1	4.3900	2026-11-26T18:22:25Z					max_hours=1.2
+2026-11-26T19:21:25Z	pod_delete	o1hkngnpduv1jb	NVIDIA H100 80GB HBM3	US-MO-1	4.3900	2026-11-26T18:22:25Z	2026-11-26T19:21:25Z	0.9833	4.3168		plan-h100-b4 乙段完成（闸门过、消融 7 组全 0）
+2026-11-26T19:21:40Z	pod_create	r5i6id8wqrx7tv	cpu3c x4	US-MO-1	0.1200	2026-11-26T19:21:40Z					max_hours=2.0
+2026-11-26T20:25:31Z	pod_delete	r5i6id8wqrx7tv	cpu3c x4	US-MO-1	0.1200	2026-11-26T19:21:40Z	2026-11-26T20:25:31Z	1.0642	0.1277		第五批完成 + 按 D118 删 batch4
+2026-11-26T21:44:00Z	pod_create	w3hx88oodste3e	cpu3c x4	US-MO-1	0.1200	2026-11-26T21:44:00Z					max_hours=0.5
+2026-11-26T22:14:34Z	pod_delete	w3hx88oodste3e	cpu3c x4	US-MO-1	0.1200	2026-11-26T21:44:00Z	2026-11-26T22:14:34Z	0.5094	0.0611		正式训练甲段：到 0.5 小时时限机器自删，CPU 参照没跑完（单元测试 1015 s，远超估计 301 s） 删时已不存在
+2026-11-26T22:15:19Z	pod_create	2drq1wolg6m8or	cpu3c x4	US-MO-1	0.1200	2026-11-26T22:15:19Z					max_hours=0.4
+2026-11-26T22:24:51Z	pod_delete	2drq1wolg6m8or	cpu3c x4	US-MO-1	0.1200	2026-11-26T22:15:19Z	2026-11-26T22:24:51Z	0.1589	0.0191		正式训练甲段补跑：CPU 参照写出（f1e3b394，build df759bb8），盘剩 37 GB
+2026-11-26T22:25:07Z	pod_create	frjhmmbgot6ry1	NVIDIA H100 80GB HBM3	US-MO-1	4.3900	2026-11-26T22:25:07Z					max_hours=1.9
+2026-11-26T23:42:31Z	pod_delete	frjhmmbgot6ry1	NVIDIA H100 80GB HBM3	US-MO-1	4.3900	2026-11-26T22:25:07Z	2026-11-26T23:42:31Z	1.2900	5.6631		正式训练机 1：闸门过，第 1 批 3 个 A 全 0（36.1 分钟）；剩余时间不够第 2 批（D122），已打包取回
+2026-11-26T23:42:46Z	pod_create	rj7o1e6mblb9hj	NVIDIA H100 80GB HBM3	US-MO-1	4.3900	2026-11-26T23:42:46Z					max_hours=1.5
+2026-11-27T00:33:30Z	pod_delete	rj7o1e6mblb9hj	NVIDIA H100 80GB HBM3	US-MO-1	4.3900	2026-11-26T23:42:46Z	2026-11-27T00:33:30Z	0.8456	3.7120		正式训练机 2：第 2 批 3 个 B 全 0（38.7 分钟），6 个运行全部练完，已打包取回
+2026-11-27T01:38:27Z	pod_create	begw6apbx1rtl4	cpu3c x4	US-MO-1	0.1200	2026-11-27T01:38:27Z					max_hours=5.5
+2026-11-27T03:23:52Z	pod_delete	begw6apbx1rtl4	cpu3c x4	US-MO-1	0.1200	2026-11-27T01:38:27Z	2026-11-27T03:23:52Z	1.7569	0.2108		评测机 1：准备 + 回归过；原版离线推理到一半，收工停（人要求），部分结果已取回
+2026-12-01T01:40:32Z	pod_create	bfn1q3l9u0of0b	cpu3c x4	US-MO-1	0.1200	2026-12-01T01:40:32Z					max_hours=5.75
+2026-12-01T01:41:15Z	pod_create	vwh7dlr58nfg6a	cpu3c x4	US-MO-1	0.1200	2026-12-01T01:41:15Z					max_hours=5.75
+2026-12-01T01:42:03Z	pod_create	9b4d83alp3zh8k	cpu3c x4	US-MO-1	0.1200	2026-12-01T01:42:03Z					max_hours=3.0
+2026-12-01T01:42:36Z	pod_create	pp7jmrv8y82opq	cpu3c x4	US-MO-1	0.1200	2026-12-01T01:42:36Z					max_hours=4.5
+2026-12-01T04:12:29Z	pod_delete	9b4d83alp3zh8k	cpu3c x4	US-MO-1	0.1200	2026-12-01T01:42:03Z	2026-12-01T04:12:29Z	2.5072	0.3009		phase1 b-s2 offline done 1451 wav rc0
+2026-12-01T05:01:58Z	pod_delete	pp7jmrv8y82opq	cpu3c x4	US-MO-1	0.1200	2026-12-01T01:42:36Z	2026-12-01T05:01:58Z	3.3228	0.3987		phase1 a-s0 + orig formal2 offline done 1451 wav each rc0
+2026-12-01T05:05:50Z	pod_delete	bfn1q3l9u0of0b	cpu3c x4	US-MO-1	0.1200	2026-12-01T01:40:32Z	2026-12-01T05:05:50Z	3.4217	0.4106		phase1 a-s1 + a-s2 offline done 1451 wav each rc0
+2026-12-01T06:18:22Z	pod_delete	vwh7dlr58nfg6a	cpu3c x4	US-MO-1	0.1200	2026-12-01T01:41:15Z	2026-12-01T06:18:22Z	4.6186	0.5542		phase1 b-s0 + b-s1 offline done 1451 wav each rc0
+2026-12-01T12:04:18Z	pod_create	53rshxix1mlg7s	cpu3c x4	US-MO-1	0.1200	2026-12-01T12:04:18Z					max_hours=5.5
+2026-12-01T12:07:49Z	pod_delete	53rshxix1mlg7s	cpu3c x4	US-MO-1	0.1200	2026-12-01T12:04:18Z	2026-12-01T12:07:49Z	0.0586	0.0070		开机检查不过，删机：[LOW_DISK] 网络盘剩 24 GB，少于 30 GB，不开训练（已用 176 GB，配额 200 GB）；先清盘
+2026-12-01T12:15:51Z	pod_create	o2y7aznhco2k57	cpu3c x4	US-MO-1	0.1200	2026-12-01T12:15:51Z					max_hours=5.5
+2026-12-01T14:30:07Z	pod_create	q6xpwzjlf1cl8n	cpu3c x4	US-MO-1	0.1200	2026-12-01T14:30:07Z					max_hours=5.5
+2026-12-01T16:32:27Z	pod_delete	o2y7aznhco2k57	cpu3c x4	US-MO-1	0.1200	2026-12-01T12:15:51Z	2026-12-01T16:32:27Z	4.2767	0.5132		phase2 orig a-s0 a-s1 a-s2 done; b-s2 stopped by volume-full ledger incident 16:23Z
+2026-12-01T17:44:55Z	volume_resize	bzpbedqdsi		US-MO-1	0.024306	2026-12-01T17:44:55Z					200 → 250 GB ≈ 17.5 USD/月
+2026-12-01T17:54:10Z	pod_create	dsfi24oki0alb7	cpu3c x4	US-MO-1	0.1200	2026-12-01T17:54:10Z					max_hours=2.5
+2026-12-01T18:51:24Z	pod_delete	q6xpwzjlf1cl8n	cpu3c x4	US-MO-1	0.1200	2026-12-01T14:30:07Z	2026-12-01T18:51:24Z	4.3547	0.5226		机 6：b-s0 完、b-s1 重跑完；日志已取回 jobs-m6
+2026-12-01T19:16:09Z	pod_delete	dsfi24oki0alb7	cpu3c x4	US-MO-1	0.1200	2026-12-01T17:54:10Z	2026-12-01T19:16:09Z	1.3664	0.1640		机 7：b-s2 完，账本补齐并合并，成绩单已取回
+2026-12-01T19:16:21Z	pod_create	xy17lra1ofmb5c	cpu3c x4	US-MO-1	0.1200	2026-12-01T19:16:21Z					max_hours=2.5
+2026-12-01T20:45:21Z	pod_delete	xy17lra1ofmb5c	cpu3c x4	US-MO-1	0.1200	2026-12-01T19:16:21Z	2026-12-01T20:45:21Z	1.4833	0.1780		b-s1 第三次跑完，成绩单与 /root/jobs 已取回（sha 6df1a640），完整性检查过

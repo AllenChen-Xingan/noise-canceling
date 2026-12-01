@@ -1,0 +1,55 @@
+# 账本 json 变 0 字节后重建（大总管 12-01 定）：快照 + 快照之后的逐笔明细 booked_usd。
+# 用法：python3 rebuild-ledger.py <快照 json> <明细 jsonl> <起点时间 ISO> <目标 json> <核对次数> <核对金额> [--do]
+#   起点时间：明细里 at >= 它的行算快照之后。核对次数/金额来自另一个独立锚点，对不上就停。
+# 不带 --do 只打印；带 --do 才写：目标已存在就拒绝；写 .tmp → fsync → 读回长度与内容一致 → 改名 → 再读回核对。
+import json, os, sys, time
+
+snap_f, det_f, since, out = sys.argv[1:5]
+want_calls, want_usd = int(sys.argv[5]), float(sys.argv[6])
+do = "--do" in sys.argv[7:]
+
+
+def fail(msg):
+    print("停：" + msg, flush=True)
+    sys.exit(2)
+
+
+snap = json.load(open(snap_f))
+rows = [json.loads(l) for l in open(det_f)]
+ats = [r["at"] for r in rows]
+if ats != sorted(ats):
+    fail("明细时间不是升序")
+after = [r for r in rows if r["at"] >= since]
+bad = [r for r in after if r.get("status") != 200 or r.get("attempt") != 1]
+calls = snap["calls"] + len(after)
+usd = round(snap["spent_usd"] + sum(r["booked_usd"] for r in after), 9)
+offset = calls - len(rows)  # 账本次数 − 明细行数（明细开始记之前的历史次数），写后要不变
+print(f"快照 {snap['calls']} 次 {snap['spent_usd']:.6f} 美元；明细共 {len(rows)} 行，起点后 {len(after)} 行"
+      f"（非 200 或重试 {len(bad)} 行）")
+print(f"重建 {calls} 次 {usd:.6f} 美元；另一锚点 {want_calls} 次 {want_usd:.6f} 美元；次数 − 明细行数 = {offset}")
+if calls != want_calls or abs(usd - want_usd) > 1e-6:
+    fail("和另一锚点对不上")
+if not do:
+    sys.exit(0)
+if os.path.exists(out):
+    fail(f"{out} 已存在，不覆盖")
+led = dict(snap)
+led.update(calls=calls, spent_usd=usd, reserved_usd=0.0)
+led.setdefault("adjustments", []).append({
+    "at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime()), "kind": "rebuild-after-zero-file",
+    "snapshot_calls": snap["calls"], "snapshot_spent_usd": snap["spent_usd"], "detail_since": since,
+    "detail_rows": len(after), "note": "网络盘到配额后账本被 0 字节文件盖掉，用快照 + 逐笔明细重建（大总管 2026-12-01 定，issue #241）"})
+text = json.dumps(led, indent=2, ensure_ascii=False)
+tmp = out + ".tmp"
+with open(tmp, "w") as f:
+    f.write(text)
+    f.flush()
+    os.fsync(f.fileno())
+if open(tmp).read() != text:
+    os.remove(tmp)
+    fail("读回的临时文件和要写的不一致（盘还在吞写？）")
+os.rename(tmp, out)
+back = json.load(open(out))
+if (back["calls"], round(back["spent_usd"], 9), back["calls"] - len(rows)) != (calls, usd, offset):
+    fail(f"写后读回不一致：{back['calls']} 次 {back['spent_usd']}")
+print(f"已写 {out}：{back['calls']} 次 {back['spent_usd']:.6f} 美元，{os.path.getsize(out)} 字节；次数 − 明细行数 = {offset}")

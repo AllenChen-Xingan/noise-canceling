@@ -1,0 +1,38 @@
+# 成绩单完整性检查（大总管 12-01 定）：识别中途停发（meta.asr.halted 非空）或段数不对，就算失败。
+# 用法：python3 card-check.py <runs 目录> <RUN> [<RUN> ...]   全过退出 0，任一不过退出 1。
+# 每份：合并后 clips.jsonl = 480 行、只有一个系统；每片：meta.halted 与 meta.asr.halted 为空、meta.asr 没有 error、
+#       clips_scored = 120、missing 为空、识别段数 checked = 360、识别后端 clips = 120。
+import json, sys
+
+ROWS, SHARDS, PER_SHARD, CHECKED = 480, 4, 120, 360
+runs_dir, runs = sys.argv[1], sys.argv[2:]
+bad_any = False
+for r in runs:
+    bad = []
+    rows = [json.loads(l) for l in open(f"{runs_dir}/{r}/clips.jsonl")]
+    systems = {x.get("system") for x in rows}
+    if len(rows) != ROWS:
+        bad.append(f"合并后 {len(rows)} 行 ≠ {ROWS}")
+    if len(systems) != 1:
+        bad.append(f"系统不唯一：{systems}")
+    calls = 0
+    for i in range(SHARDS):
+        j = json.load(open(f"{runs_dir}/{r}-s{i}/scorecard.json"))
+        m, a = j["meta"], j["meta"].get("asr") or {}
+        calls += a.get("calls") or 0
+        cs = j.get("clips_scored")
+        cs = len(cs) if isinstance(cs, (list, dict)) else cs
+        be = sum((b or {}).get("clips", 0) for b in (a.get("backends") or {}).values())
+        for cond, msg in ((m.get("halted") is not None, f"meta.halted={m.get('halted')!r}"),
+                          (a.get("halted") is not None, f"meta.asr.halted={a.get('halted')!r}"),
+                          (bool(a.get("error")), f"meta.asr.error={a.get('error')!r}"),
+                          (cs != PER_SHARD, f"clips_scored={cs} ≠ {PER_SHARD}"),
+                          (bool(j.get("missing")), f"missing={j.get('missing')!r}"),
+                          (a.get("checked") != CHECKED, f"识别段数 checked={a.get('checked')} ≠ {CHECKED}"),
+                          (be != PER_SHARD, f"识别后端 clips={be} ≠ {PER_SHARD}")):
+            if cond:
+                bad.append(f"第 {i} 片 {msg}")
+    print(("过  " if not bad else "不过 ") + f"{r}：{len(rows)} 行，系统 {','.join(map(str, systems))}，识别 {calls} 次"
+          + ("" if not bad else "\n     - " + "\n     - ".join(bad)))
+    bad_any |= bool(bad)
+sys.exit(1 if bad_any else 0)
