@@ -12,6 +12,8 @@
 - 听测目录里每对恰好三个文件：`pair{i}-input.wav` · `pair{i}-X.wav` · `pair{i}-Y.wav`
 - 答案表里记：种子 · 每个文件改名 → 模型 · 片段名 · 每个文件的 sha256（事后核对人手上那份没变）
 - 答案表路径落在听测目录里（含子目录）时直接拒绝：那是踩过的坑
+- **绝不覆盖**（CLAUDE.md 五.1）：听测目录已存在（空目录也算）或答案表已存在就拒绝退出，不写一个字；
+  所有源文件先查一遍，缺一个就什么都不写
 """
 from __future__ import annotations
 
@@ -59,26 +61,37 @@ def run(src, clips, model_names, *, seed: int, listen_dir, key) -> dict:
     clips = list(clips)
     if not clips:
         raise ValueError("片段列表是空的")
-    listen_dir.mkdir(parents=True, exist_ok=True)
+    # 绝不覆盖：人可能已经在这个目录里听、或旧 build 的答案表还在（CLAUDE.md 五.1 揭盲表丢失之坑）
+    if listen_dir.exists():
+        raise FileExistsError(f"听测目录已存在，拒绝覆盖：{listen_dir}（换一个新的目录）")
+    if key.exists():
+        raise FileExistsError(f"答案表已存在，拒绝覆盖：{key}（换一个新的路径）")
+    # 先把每一对的源文件全查一遍：缺一个就一个字都不写，不留半个听测目录
     rng = random.Random(seed)
-    pairs = []
+    plan = []
     for i, clip in enumerate(clips, start=1):
         x, y = (models[1], models[0]) if rng.random() < 0.5 else (models[0], models[1])
         sources = {"input": src / "input" / f"{clip}.wav", "X": src / x / f"{clip}.wav",
                    "Y": src / y / f"{clip}.wav"}
+        for side in SIDES:
+            if not sources[side].exists():
+                raise FileNotFoundError(f"缺文件：{sources[side]}")
+        plan.append((i, clip, x, y, sources))
+    listen_dir.mkdir(parents=True, exist_ok=False)
+    pairs = []
+    for i, clip, x, y, sources in plan:
         files = {}
         for side in SIDES:
-            s = sources[side]
-            if not s.exists():
-                raise FileNotFoundError(f"缺文件：{s}")
             dst = listen_dir / pair_name(i, side)
-            shutil.copyfile(s, dst)
+            shutil.copyfile(sources[side], dst)
             files[dst.name] = sha256_file(dst)
         pairs.append({"pair": i, "clip": clip, "x": x, "y": y, "files": files})
+    key.parent.mkdir(parents=True, exist_ok=True)
+    if key.exists():  # 查过之后再被别的进程写出来：仍然不覆盖
+        raise FileExistsError(f"答案表已存在，拒绝覆盖：{key}（换一个新的路径）")
     out = {"seed": seed, "models": models, "clips": clips, "listen_dir": str(listen_dir),
            "question": "每对三个文件：input 是输入，X / Y 是两版降噪；哪一版更像同一个人、更干净？",
            "pairs": pairs}
-    key.parent.mkdir(parents=True, exist_ok=True)
     key.write_text(json.dumps(out, ensure_ascii=False, indent=2))
     return out
 
@@ -97,7 +110,6 @@ def main(argv=None) -> int:
     out = run(a.src, clips, models, seed=a.seed, listen_dir=a.listen_dir, key=a.key)
     print(f"写好了 {len(out['pairs'])} 对，听测目录 {out['listen_dir']}，答案表 {a.key}")
     return 0
-
 
 if __name__ == "__main__":
     sys.exit(main())

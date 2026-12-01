@@ -103,6 +103,30 @@ def test_probe_json_keys_and_noclip_fraction(tmp_path, setup):
     assert json.loads(p.read_text())["configs"]["a_clip"]["clip"] == 3.0
 
 
+def test_warmup_slice_never_falls_back_to_all_rows(tmp_path, setup):
+    """warmup 后面的切片：有几步就只用几步（不退回全部步）。"""
+    cfg, device, _, batches, _, cal = setup
+    specs = [{"name": "w", "lr": 1e-4, "clip": 3.0}]
+    row = sp.probe(cfg, steps=3, specs=specs, warmup=1, seed=0,
+                   batch_list=batches, calib=(batches, cal))["configs"]["w"]
+    assert row["steps"] == 3 and row["warm_rows"] == 2
+    assert row["clip_frac_warm"] is not None
+
+
+def test_warmup_beyond_steps_writes_null(tmp_path, setup):
+    """steps=3、warmup=5：切片是空的 → 那些统计写 null，不许拿全部步充数。"""
+    cfg, device, _, batches, _, cal = setup
+    specs = [{"name": "w", "lr": 1e-4, "clip": 3.0}]
+    row = sp.probe(cfg, steps=3, specs=specs, warmup=5, seed=0,
+                   batch_list=batches, calib=(batches, cal))["configs"]["w"]
+    assert row["steps"] == 3 and row["warmup"] == 5 and row["warm_rows"] == 0
+    assert row["clip_frac_warm"] is None
+    assert row["update"] == {"p10": None, "p50": None, "p90": None}
+    # 全部步的统计仍然有（它们不用 warmup 切片）
+    assert row["clip_frac"] is not None
+    assert row["update_all"]["p50"] is not None
+
+
 def test_same_batches_for_every_config(setup):
     """两种配置跑的是同一批数据：梯度范数第一步完全相同（模型起点也相同）。"""
     cfg, device, _, batches, _, cal = setup

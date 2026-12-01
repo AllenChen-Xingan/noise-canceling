@@ -60,8 +60,9 @@ def test_key_maps_x_and_y_by_sha(tmp_path):
 
 def test_order_is_reproducible_and_differs_by_seed(tmp_path):
     src = _src(tmp_path)
-    a = lpk.run(src, CLIPS, MODELS, seed=1, listen_dir=tmp_path / "l1", key=tmp_path / "k1.json")
-    b = lpk.run(src, CLIPS, MODELS, seed=1, listen_dir=tmp_path / "l2", key=tmp_path / "k2.json")
+    # 每次跑一个**新**目录：同一个目录再跑会被拒绝（绝不覆盖）
+    a = lpk.run(src, CLIPS, MODELS, seed=1, listen_dir=tmp_path / "la", key=tmp_path / "ka.json")
+    b = lpk.run(src, CLIPS, MODELS, seed=1, listen_dir=tmp_path / "lb", key=tmp_path / "kb.json")
     assert [r["x"] for r in a["pairs"]] == [r["x"] for r in b["pairs"]]
     xs = {tuple(r["x"] for r in lpk.run(src, CLIPS, MODELS, seed=s, listen_dir=tmp_path / f"l{s}",
                                        key=tmp_path / f"k{s}.json")["pairs"]) for s in range(8)}
@@ -81,3 +82,53 @@ def test_requires_exactly_two_models(tmp_path):
     src = _src(tmp_path)
     with pytest.raises(ValueError, match="两个"):
         lpk.run(src, CLIPS, ["orig"], seed=1, listen_dir=tmp_path / "l", key=tmp_path / "k.json")
+
+
+# ---------- 绝不覆盖：听测目录或答案表已存在就拒绝，且一个字都不写（CLAUDE.md 五.1） ----------
+
+def _tree(d):
+    return {p.name: _sha(p) for p in sorted(d.rglob("*")) if p.is_file()}
+
+
+def test_refuses_existing_listen_dir_and_keeps_files(tmp_path):
+    """同一个听测目录跑第二次：拒绝，第一次的 wav 逐个 sha256 不变。"""
+    src = _src(tmp_path)
+    listen, key = tmp_path / "listen", tmp_path / "key.json"
+    lpk.run(src, CLIPS, MODELS, seed=1, listen_dir=listen, key=key)
+    before = _tree(listen)
+    with pytest.raises(FileExistsError, match="听测目录"):
+        lpk.run(src, CLIPS, MODELS, seed=2, listen_dir=listen, key=tmp_path / "key2.json")
+    assert _tree(listen) == before
+    assert not (tmp_path / "key2.json").exists()
+
+
+def test_refuses_even_empty_listen_dir(tmp_path):
+    """已有的空目录也算占用：不许往里写（人可能已经打开着这个目录）。"""
+    src = _src(tmp_path)
+    listen = tmp_path / "listen"
+    listen.mkdir()
+    with pytest.raises(FileExistsError, match="听测目录"):
+        lpk.run(src, CLIPS, MODELS, seed=1, listen_dir=listen, key=tmp_path / "key.json")
+    assert list(listen.iterdir()) == []
+    assert not (tmp_path / "key.json").exists()
+
+
+def test_refuses_existing_key_file(tmp_path):
+    """答案表已存在（旧 build 的答案）：拒绝，不覆盖，也不留半个听测目录。"""
+    src = _src(tmp_path)
+    key = tmp_path / "key.json"
+    key.write_text("{\"old\": 1}")
+    with pytest.raises(FileExistsError, match="答案表"):
+        lpk.run(src, CLIPS, MODELS, seed=1, listen_dir=tmp_path / "listen", key=key)
+    assert key.read_text() == "{\"old\": 1}"
+    assert not (tmp_path / "listen").exists()
+
+
+def test_refuses_missing_source_before_writing_anything(tmp_path):
+    """缺一个源 wav：先查完全部源文件，再决定写不写——听测目录和答案表都不留。"""
+    src = _src(tmp_path)
+    (src / "a_s1" / "c2.wav").unlink()
+    with pytest.raises(FileNotFoundError, match="缺文件"):
+        lpk.run(src, CLIPS, MODELS, seed=1, listen_dir=tmp_path / "listen", key=tmp_path / "key.json")
+    assert not (tmp_path / "listen").exists()
+    assert not (tmp_path / "key.json").exists()

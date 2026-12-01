@@ -10,7 +10,8 @@
 - 训练逻辑一行不抄：模型 `train.build_model`、损失 `train.loss_cfg` + `losses.TrainLoss`（权重按 `train.calibrate` 标定）、
   优化器 `torch.optim.Adam`、调度 `train._lr_lambda`、裁剪判据 `trainlog.ClipStats`。本文件只加「量更新」这一件事。
 - 默认 `--warmup-steps 0`：探针要量**稳态**步长，不走正式训练的 500 步爬升（要复现爬升就传 `--warmup-steps 500`）。
-- 更新范数的分位数只看 warmup（`--warmup`，默认 50 步）之后，梯度范数看全部步。
+- 更新范数的分位数只看 warmup（`--warmup`，默认 50 步）之后；warmup 之后一步不剩时那些统计写 null（不退回全部步）。
+  梯度范数看全部步。
 - 只出读数，不判成败；结论由人按这些数字写。
 """
 from __future__ import annotations
@@ -138,13 +139,13 @@ def run_config(cfg, spec: dict, batches: list[dict], warmup: int, crit, device, 
         if progress is not None:
             progress(i, rows[-1])
     theta_n = flat_params(model)
-    warm_rows = rows[warmup:] if len(rows) > warmup else rows  # warmup 超过步数时按全部步算
+    warm_rows = rows[warmup:]  # 一定按 warmup 切：切完为空就写 null，不拿全部步充数
     gn = [r["grad_norm"] for r in rows]
     drift_denom = float(torch.linalg.vector_norm(theta0))
     row = {"name": spec["name"], "lr": spec["lr"], "clip": spec["clip"],
            "steps": len(rows), "warmup": warmup, "warm_rows": len(warm_rows),
            "clip_frac": _mean(r["clipped"] for r in rows),
-           "clip_frac_warm": _mean(r["clipped"] for r in warm_rows),
+           "clip_frac_warm": _mean(r["clipped"] for r in warm_rows) if warm_rows else None,
            "grad_norm": pctl(gn) | {"max": max(gn) if gn else None},
            "grad_norm_first": gn[0] if gn else None,
            "update": pctl(r["update"] for r in warm_rows),
